@@ -1,6 +1,7 @@
 """Weekly collector for the UN Jobs Explorer.
 
-Pulls every open job from the UN Careers public job list (careers.un.org),
+Pulls every open job from the UN Careers public job list (careers.un.org,
+UN Secretariat) and from the agencies' own careers sites (see agencies.py),
 turns each one into a row for the dashboard and writes:
   docs/data/jobs.json        what the website loads
   docs/data/jobs.csv         one row per job
@@ -12,6 +13,8 @@ Run:  python collector/collect.py
 Only uses the Python standard library.
 """
 import json, re, sys, html, collections, csv, time, os, urllib.request, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import agencies
 
 API = 'https://careers.un.org/api/public/opening/jo/list/filteredV2/en'
 PER_PAGE = 100
@@ -170,6 +173,22 @@ def langs(t):
         if re.search(name, t): out.append(name)
     return ', '.join(out)
 
+def find_skills(req_txt, resp, base):
+    found = []
+    for k, rx in SKRE.items():
+        mreq = rx.search(req_txt); mresp = rx.search(resp)
+        if not (mreq or mresp): continue
+        lvl = base
+        if mreq:
+            # look at the sentence it sits in: desirable/asset lowers the bar, required raises the core skill
+            st = req_txt.rfind('.', 0, mreq.start()) + 1; en = req_txt.find('.', mreq.end()); sent = req_txt[st:en if en > 0 else None]
+            if re.search(r'desirable|an asset|advantage', sent, re.I): lvl = max(1, base - 1)
+            elif re.search(r'required|is required|must', sent, re.I): lvl = min(4, base + 1)
+        hits = len(rx.findall(resp)) + 2 * len(rx.findall(req_txt))
+        found.append((hits, k, lvl))
+    found.sort(key=lambda x: -x[0])
+    return found[:7]
+
 def transform(L):
     jobs, unknown = [], collections.Counter()
     for j in L:
@@ -180,20 +199,7 @@ def transform(L):
         grade = j['jobLevel']; base = base_level(grade)
         req_txt = ' '.join(s.get(k, '') for k in ('Education', 'Work Experience', 'Job - Specific Qualification', 'Qualifications/special skills'))
         resp = s.get('Responsibilities') or s.get('Duties and Responsibilities', '')
-        found = []
-        for k, rx in SKRE.items():
-            mreq = rx.search(req_txt); mresp = rx.search(resp)
-            if not (mreq or mresp): continue
-            lvl = base
-            if mreq:
-                # look at the sentence it sits in: desirable/asset lowers the bar, required raises the core skill
-                st = req_txt.rfind('.', 0, mreq.start()) + 1; en = req_txt.find('.', mreq.end()); sent = req_txt[st:en if en > 0 else None]
-                if re.search(r'desirable|an asset|advantage', sent, re.I): lvl = max(1, base - 1)
-                elif re.search(r'required|is required|must', sent, re.I): lvl = min(4, base + 1)
-            hits = len(rx.findall(resp)) + 2 * len(rx.findall(req_txt))
-            found.append((hits, k, lvl))
-        found.sort(key=lambda x: -x[0])
-        found = found[:7]
+        found = find_skills(req_txt, resp, base)
         city = city_raw.title().replace('Fo ', 'Field office ').replace('Hq ', 'HQ ')
         jobs.append({
             'id': str(j['jobId']), 'title': j['jobTitle'], 'org': org(j['dept']['name']), 'orgFull': j['dept']['name'],
@@ -205,20 +211,82 @@ def transform(L):
             'skills': [f[1] for f in found], 'req': [f[2] for f in found],
             'sum': (resp or s.get('Org. Setting and Reporting', ''))[:420],
             'url': f"https://careers.un.org/jobSearchDescription/{j['jobId']}?language=en",
-        'work': work_type(s.get('Work Location', '')),
+            'work': work_type(s.get('Work Location', '')), 'source': 'UN Careers',
         })
     return jobs, unknown
 
+
+# ---- agency jobs (WFP, UNHCR, UNDP, WHO ...) ------------------------------------
+R_AF, R_AM, R_AP, R_EU, R_ME = 'Africa', 'Americas', 'Asia-Pacific', 'Europe', 'Middle East'
+REGION = {}
+for r, names in {
+    R_AF: 'Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cabo Verde|Cape Verde|Cameroon|Central African Republic|Chad|Comoros|Congo|DR Congo|Djibouti|Egypt|Equatorial Guinea|Eritrea|Eswatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Ivory Coast|Côte d\'Ivoire|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Mauritius|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|Sao Tome and Principe|Senegal|Seychelles|Sierra Leone|Somalia|South Africa|South Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|Zambia|Zimbabwe|Abyei Area|Western Sahara',
+    R_AM: 'Argentina|Bahamas|Barbados|Belize|Bolivia|Brazil|Canada|Chile|Colombia|Costa Rica|Cuba|Dominica|Dominican Republic|Ecuador|El Salvador|Grenada|Guatemala|Guyana|Haiti|Honduras|Jamaica|Mexico|Nicaragua|Panama|Paraguay|Peru|Saint Lucia|Suriname|Trinidad and Tobago|United States|Uruguay|Venezuela|Antigua and Barbuda|Saint Vincent and the Grenadines|Saint Kitts and Nevis',
+    R_AP: 'Afghanistan|Australia|Bangladesh|Bhutan|Brunei|Cambodia|China|Fiji|India|Indonesia|Japan|Kazakhstan|Kiribati|Kyrgyzstan|Laos|Lao PDR|Malaysia|Maldives|Marshall Islands|Micronesia|Mongolia|Myanmar|Nauru|Nepal|New Zealand|North Korea|DPR Korea|Pakistan|Palau|Papua New Guinea|Philippines|Republic of Korea|Samoa|Singapore|Solomon Islands|Sri Lanka|Tajikistan|Thailand|Timor-Leste|Tonga|Turkmenistan|Tuvalu|Uzbekistan|Vanuatu|Viet Nam|Vietnam',
+    R_EU: 'Albania|Armenia|Austria|Azerbaijan|Belarus|Belgium|Bosnia and Herzegovina|Bulgaria|Croatia|Cyprus|Czechia|Denmark|Estonia|Finland|France|Georgia|Germany|Greece|Hungary|Iceland|Ireland|Italy|Kosovo|Latvia|Lithuania|Luxembourg|Malta|Moldova|Montenegro|Netherlands|North Macedonia|Norway|Poland|Portugal|Romania|Russia|Serbia|Slovakia|Slovenia|Spain|Sweden|Switzerland|Türkiye|Ukraine|United Kingdom|Monaco|San Marino|Holy See',
+    R_ME: 'Bahrain|Iran|Iraq|Israel|Jordan|Kuwait|Lebanon|Oman|Qatar|Saudi Arabia|State of Palestine|Syria|United Arab Emirates|Yemen|Jerusalem',
+}.items():
+    for n in names.split('|'): REGION[n.lower()] = r
+
+COUNTRY_FIX = {  # spellings the agency systems use -> the names the dashboard uses
+    'congo, democratic republic of the': 'DR Congo', 'congo, the dem. rep.of': 'DR Congo', 'democratic republic of the congo': 'DR Congo',
+    'congo, republic of the': 'Congo', 'republic of the congo': 'Congo', "cote d'ivoire": "Côte d'Ivoire", "cote d'ivoire, the rep.of": "Côte d'Ivoire",
+    'united states of america': 'United States', 'usa': 'United States', 'us': 'United States', 'united kingdom of great britain and northern ireland': 'United Kingdom', 'uk': 'United Kingdom',
+    'turkey': 'Türkiye', 'turkiye': 'Türkiye', 'syrian arab republic': 'Syria', 'iran, islamic republic of': 'Iran', 'iran (islamic republic of)': 'Iran',
+    'korea, republic of': 'Republic of Korea', 'south korea': 'Republic of Korea', "korea, democratic people's republic of": 'DPR Korea',
+    "lao people's democratic republic": 'Lao PDR', 'laos': 'Lao PDR', 'viet nam': 'Viet Nam', 'vietnam': 'Viet Nam', 'russian federation': 'Russia',
+    'tanzania, united republic of': 'Tanzania', 'united republic of tanzania': 'Tanzania', 'moldova, republic of': 'Moldova', 'republic of moldova': 'Moldova',
+    'venezuela, bolivarian republic of': 'Venezuela', 'venezuela (bolivarian republic of)': 'Venezuela', 'bolivia, plurinational state of': 'Bolivia', 'bolivia (plurinational state of)': 'Bolivia',
+    'palestine, state of': 'State of Palestine', 'palestine': 'State of Palestine', 'occupied palestinian territory': 'State of Palestine',
+    'czech republic': 'Czechia', 'swaziland': 'Eswatini', 'cape verde': 'Cabo Verde', 'micronesia, federated states of': 'Micronesia',
+    'macedonia, the former yugoslav republic of': 'North Macedonia', 'libyan arab jamahiriya': 'Libya', 'gambia, the': 'Gambia',
+}
+REMOTE_RX = re.compile(r'home[- ]?based|remote|multiple|various|virtual', re.I)
+
+def place(city, country):
+    """Clean (city, country, region) for an agency job."""
+    c = re.sub(r'\s+', ' ', country or '').strip()
+    c = COUNTRY_FIX.get(c.lower(), c)
+    # 'Congo, The Dem. Rep.Of' style names: try the part before the comma
+    if c.lower() not in REGION and ',' in c:
+        head = c.split(',')[0].strip()
+        c = COUNTRY_FIX.get(c.lower(), head if head.lower() in REGION else c)
+    if REMOTE_RX.search(city or '') and not c: return 'Home-based', 'Remote', 'Remote'
+    region = REGION.get(c.lower(), 'Unknown')
+    return (city or c or 'Unknown').strip(), (c or 'Unknown'), region
+
+HEAD_RX = re.compile(r'(?:qualifications|requirements|competencies|education(?:al)? (?:background|requirements)?|required skills|minimum qualifications|what you will bring|to qualify|recruitment qualifications)\b', re.I)
+
+def transform_agency(L):
+    out, unknown = [], collections.Counter()
+    for j in L:
+        t = text(j.pop('html', ''))
+        m = HEAD_RX.search(t, 200)  # skip the very top, which is often a heading list
+        resp, req_txt = (t[:m.start()], t[m.start():]) if m else (t, t)
+        city, country, region = place(j['city'], j['country'])
+        if region == 'Unknown': unknown[f"{j['org']}: {j['country'] or j['city']}"] += 1
+        base = base_level(j['grade']) if j['grade'] else 2
+        found = find_skills(req_txt, resp, base)
+        edu = re.search(r'[^.]*\b(?:degree|university|diploma|bachelor|master)\b[^.]*\.', req_txt, re.I)
+        lang_txt = ' '.join(re.findall(r'[^.]*\b(?:language|fluen|proficien)\w*[^.]*\.', req_txt, re.I))
+        exp_txt = ' '.join(re.findall(r'[^.]*\byears?\b[^.]*\.', req_txt, re.I))
+        req_l, des_l = langs_split(lang_txt)
+        out.append({**j, 'city': city, 'country': country, 'region': region,
+            'edu': (edu.group(0).strip() if edu else '')[:220], 'exp': years(exp_txt), 'lang': langs(lang_txt),
+            'langReq': req_l, 'langDes': des_l, 'skills': [f[1] for f in found], 'req': [f[2] for f in found],
+            'sum': re.sub(r'^\W+', '', resp)[:420] or t[:420]})
+    return out, unknown
+
 LV = ['', 'Beginner', 'Intermediate', 'Advanced', 'Expert']
 
-def write(jobs, raw_total):
+def write(jobs, sources):
     os.makedirs(OUT_DIR, exist_ok=True)
     today = datetime.date.today().isoformat()
     jobs = [j for j in jobs if j['deadline'] >= today]
     json.dump(jobs, open(os.path.join(OUT_DIR, 'jobs.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     with open(os.path.join(OUT_DIR, 'jobs.csv'), 'w', newline='', encoding='utf-8-sig') as f:
-        w = csv.writer(f); w.writerow(['job_id','title','organization','organization_full','duty_station','country','region','grade','grade_category','job_network','job_family','posted_date','deadline','url'])
-        for j in jobs: w.writerow([j['id'],j['title'],j['org'],j['orgFull'],j['city'],j['country'],j['region'],j['grade'],j['cat'],j['network'],j['family'],j['posted'],j['deadline'],j['url']])
+        w = csv.writer(f); w.writerow(['job_id','title','organization','organization_full','duty_station','country','region','grade','grade_category','job_network','job_family','posted_date','deadline','url','source','work_type'])
+        for j in jobs: w.writerow([j['id'],j['title'],j['org'],j['orgFull'],j['city'],j['country'],j['region'],j['grade'],j['cat'],j['network'],j['family'],j['posted'],j['deadline'],j['url'],j['source'],j['work']])
     with open(os.path.join(OUT_DIR, 'job_details.csv'), 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(['job_id','summary','education','min_years_experience','languages'])
         for j in jobs: w.writerow([j['id'],j['sum'],j['edu'],j['exp'],j['lang']])
@@ -226,7 +294,9 @@ def write(jobs, raw_total):
         w = csv.writer(f); w.writerow(['job_id','skill','required_level','required_level_name'])
         for j in jobs:
             for s, l in zip(j['skills'], j['req']): w.writerow([j['id'], s, l, LV[l]])
-    meta = {'updated': today, 'jobs': len(jobs), 'sources': [{'name': 'UN Careers', 'url': 'https://careers.un.org', 'jobs': len(jobs)}]}
+    open_by = collections.Counter(j['source'] for j in jobs)
+    for src in sources: src['jobs'] = open_by.get(src['name'], 0)
+    meta = {'updated': today, 'jobs': len(jobs), 'sources': sources}
     json.dump(meta, open(os.path.join(OUT_DIR, 'meta.json'), 'w'), indent=1)
     return meta
 
@@ -235,4 +305,23 @@ if __name__ == '__main__':
     raw = fetch_all(limit)
     jobs, unknown = transform(raw)
     if unknown: print('Duty stations with no country yet (add them to CITY):', dict(unknown))
-    print(write(jobs, len(raw)))
+    sources = [{'name': 'UN Careers', 'url': 'https://careers.un.org'}]
+    araw, report = agencies.all_agencies(limit)
+    ajobs, aunknown = transform_agency(araw)
+    if aunknown: print('Agency countries with no region yet (add them to REGION or COUNTRY_FIX):', dict(aunknown))
+    sources += report
+    # an agency whose site failed this week keeps last week's still-open jobs instead of vanishing
+    failed = {r['name'] for r in report if r.get('error')}
+    if failed:
+        try:
+            prev = json.load(open(os.path.join(OUT_DIR, 'jobs.json'), encoding='utf-8'))
+            kept = [j for j in prev if j.get('source') in failed]
+            print(f'Kept {len(kept)} jobs from last run for: {sorted(failed)}')
+            ajobs += kept
+        except (OSError, ValueError):
+            pass
+    seen = set(); merged = []
+    for j in jobs + ajobs:
+        if j['id'] in seen: continue
+        seen.add(j['id']); merged.append(j)
+    print(json.dumps(write(merged, sources), indent=1))
