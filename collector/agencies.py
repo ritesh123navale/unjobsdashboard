@@ -29,7 +29,7 @@ ORACLE = [
 ]
 
 
-def _req(url, data=None, headers=None, tries=3):
+def _req(url, data=None, headers=None, tries=5):
     h = {'User-Agent': UA, 'Accept': 'application/json', 'Accept-Language': 'en-US'}
     h.update(headers or {})
     if data is not None:
@@ -40,8 +40,9 @@ def _req(url, data=None, headers=None, tries=3):
                 return json.load(r)
         except Exception as e:
             print(f'  {url[:110]} attempt {attempt + 1} failed: {e}', file=sys.stderr)
-            if getattr(e, 'code', 0) in (400, 401, 403, 404): break
-            time.sleep(4 * (attempt + 1))
+            code = getattr(e, 'code', 0)
+            if code in (400, 401, 403, 404): break
+            time.sleep((30 if code == 429 else 4) * (attempt + 1))  # 429 = too many requests: back off longer
     raise RuntimeError(f'could not fetch {url[:110]}')
 
 
@@ -62,7 +63,7 @@ def grade_from(*texts):
 
 def category_from(grade, title, extra=''):
     t = f'{title} {extra}'.lower()
-    if re.search(r'\bintern', t): return 'Intern'
+    if re.search(r'\binterns?(hip)?s?\b', t): return 'Intern'
     if re.search(r'consultan|individual contract|\bic\b', t) or grade.startswith(('IICA', 'LICA', 'IPSA', 'NPSA')):
         return 'Consultant' if 'consult' in t or grade.startswith(('IICA', 'LICA')) else 'Personnel service agreement'
     if re.search(r'volunteer', t): return 'Volunteer'
@@ -100,10 +101,11 @@ def deadline_in(text):
 # ---- Workday ---------------------------------------------------------------------
 def workday(org, full, host, tenant, site, limit=None):
     base = f'{host}/wday/cxs/{tenant}/{site}'
+    hdr = {'Origin': host, 'Referer': f'{host}/{site}' if 'myworkdayjobs' in host else f'{host}/recruiting/{tenant}/{site}'}
     posts, offset, total = [], 0, None
     while True:
-        d = _req(f'{base}/jobs', {'appliedFacets': {}, 'limit': 20, 'offset': offset, 'searchText': ''})
-        if total is None: total = d.get('total', 0)  # Workday only sends the total on the first page
+        d = _req(f'{base}/jobs', {'appliedFacets': {}, 'limit': 20, 'offset': offset, 'searchText': ''}, hdr)
+        if total is None: total = d.get('total', 0); print(f'  {total} listed')  # Workday only sends the total on the first page
         page = d.get('jobPostings') or []
         posts += page; offset += 20
         if not page or offset >= total or (limit and len(posts) >= limit): break
@@ -112,7 +114,7 @@ def workday(org, full, host, tenant, site, limit=None):
     for p in posts[:limit] if limit else posts:
         if not p.get('externalPath'): continue
         try:
-            i = _req(base + p['externalPath'])['jobPostingInfo']
+            i = _req(base + p['externalPath'], headers=hdr)['jobPostingInfo']
         except RuntimeError:
             continue
         time.sleep(PAUSE)
@@ -147,6 +149,7 @@ def oracle(org, full, host, site, limit=None):
         item = (d.get('items') or [{}])[0]
         page = item.get('requisitionList') or []
         total = item.get('TotalJobsCount') or 0
+        if offset == 0: print(f'  {total} listed')
         reqs += page; offset += 100
         if not page or offset >= total or (limit and len(reqs) >= limit): break
         time.sleep(PAUSE)
@@ -203,3 +206,16 @@ def _run(jobs, report, org, full, host, fn, args, limit):
         print(f'  skipped: {e}', file=sys.stderr)
         report.append({'name': f'{org} careers', 'url': host, 'jobs': 0, 'error': str(e)[:200]})
     return jobs, report
+
+
+def discover_oracle_sites(host='https://estm.fa.em2.oraclecloud.com', sites=None):
+    """One-off helper: list which Oracle career sites on a host have open jobs (prints site, count, sample titles)."""
+    for s in sites or [f'CX_{n}' for n in list(range(1, 21)) + list(range(10000, 10011))]:
+        try:
+            d = _req(f'{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
+                     f'&finder=findReqs;siteNumber={s},limit=3,offset=0', tries=1)
+            it = (d.get('items') or [{}])[0]
+            print('SITE', s, it.get('TotalJobsCount'), [r.get('Title') for r in it.get('requisitionList') or []])
+        except Exception as e:
+            print('SITE', s, 'error', str(e)[:80])
+        time.sleep(PAUSE)

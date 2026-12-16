@@ -239,28 +239,44 @@ COUNTRY_FIX = {  # spellings the agency systems use -> the names the dashboard u
     'venezuela, bolivarian republic of': 'Venezuela', 'venezuela (bolivarian republic of)': 'Venezuela', 'bolivia, plurinational state of': 'Bolivia', 'bolivia (plurinational state of)': 'Bolivia',
     'palestine, state of': 'State of Palestine', 'palestine': 'State of Palestine', 'occupied palestinian territory': 'State of Palestine',
     'czech republic': 'Czechia', 'swaziland': 'Eswatini', 'cape verde': 'Cabo Verde', 'micronesia, federated states of': 'Micronesia',
-    'macedonia, the former yugoslav republic of': 'North Macedonia', 'libyan arab jamahiriya': 'Libya', 'gambia, the': 'Gambia',
+    'macedonia, the former yugoslav republic of': 'North Macedonia', 'micronesia (federated states of)': 'Micronesia', 'federated states of': 'Micronesia', 'libyan arab jamahiriya': 'Libya', 'gambia, the': 'Gambia',
 }
 REMOTE_RX = re.compile(r'home[- ]?based|remote|multiple|various|virtual', re.I)
 
+ISO2 = dict(x.split(' ', 1) for x in "AF Afghanistan|AL Albania|DZ Algeria|AO Angola|AR Argentina|AM Armenia|AU Australia|AT Austria|AZ Azerbaijan|BS Bahamas|BH Bahrain|BD Bangladesh|BB Barbados|BY Belarus|BE Belgium|BZ Belize|BJ Benin|BT Bhutan|BO Bolivia|BA Bosnia and Herzegovina|BW Botswana|BR Brazil|BN Brunei|BG Bulgaria|BF Burkina Faso|BI Burundi|CV Cabo Verde|KH Cambodia|CM Cameroon|CA Canada|CF Central African Republic|TD Chad|CL Chile|CN China|CO Colombia|KM Comoros|CG Congo|CD DR Congo|CR Costa Rica|CI Côte d\'Ivoire|HR Croatia|CU Cuba|CY Cyprus|CZ Czechia|DK Denmark|DJ Djibouti|DM Dominica|DO Dominican Republic|EC Ecuador|EG Egypt|SV El Salvador|GQ Equatorial Guinea|ER Eritrea|EE Estonia|SZ Eswatini|ET Ethiopia|FJ Fiji|FI Finland|FR France|GA Gabon|GM Gambia|GE Georgia|DE Germany|GH Ghana|GR Greece|GD Grenada|GT Guatemala|GN Guinea|GW Guinea-Bissau|GY Guyana|HT Haiti|HN Honduras|HU Hungary|IS Iceland|IN India|ID Indonesia|IR Iran|IQ Iraq|IE Ireland|IL Israel|IT Italy|JM Jamaica|JP Japan|JO Jordan|KZ Kazakhstan|KE Kenya|KI Kiribati|KP DPR Korea|KR Republic of Korea|XK Kosovo|KW Kuwait|KG Kyrgyzstan|LA Lao PDR|LV Latvia|LB Lebanon|LS Lesotho|LR Liberia|LY Libya|LT Lithuania|LU Luxembourg|MG Madagascar|MW Malawi|MY Malaysia|MV Maldives|ML Mali|MT Malta|MH Marshall Islands|MR Mauritania|MU Mauritius|MX Mexico|FM Micronesia|MD Moldova|MN Mongolia|ME Montenegro|MA Morocco|MZ Mozambique|MM Myanmar|NA Namibia|NR Nauru|NP Nepal|NL Netherlands|NZ New Zealand|NI Nicaragua|NE Niger|NG Nigeria|MK North Macedonia|NO Norway|OM Oman|PK Pakistan|PW Palau|PS State of Palestine|PA Panama|PG Papua New Guinea|PY Paraguay|PE Peru|PH Philippines|PL Poland|PT Portugal|QA Qatar|RO Romania|RU Russia|RW Rwanda|LC Saint Lucia|WS Samoa|ST Sao Tome and Principe|SA Saudi Arabia|SN Senegal|RS Serbia|SC Seychelles|SL Sierra Leone|SG Singapore|SK Slovakia|SI Slovenia|SB Solomon Islands|SO Somalia|ZA South Africa|SS South Sudan|ES Spain|LK Sri Lanka|SD Sudan|SR Suriname|SE Sweden|CH Switzerland|SY Syria|TJ Tajikistan|TZ Tanzania|TH Thailand|TL Timor-Leste|TG Togo|TO Tonga|TT Trinidad and Tobago|TN Tunisia|TR Türkiye|TM Turkmenistan|TV Tuvalu|UG Uganda|UA Ukraine|AE United Arab Emirates|GB United Kingdom|US United States|UY Uruguay|UZ Uzbekistan|VU Vanuatu|VE Venezuela|VN Viet Nam|YE Yemen|ZM Zambia|ZW Zimbabwe".split('|'))
+
 def place(city, country):
-    """Clean (city, country, region) for an agency job."""
+    """Clean (city, country, region) for an agency job. country may be a name, 'Name, qualifier' or an ISO code."""
     c = re.sub(r'\s+', ' ', country or '').strip()
+    if re.fullmatch(r'[A-Z]{2}', c): c = ISO2.get(c, '')
     c = COUNTRY_FIX.get(c.lower(), c)
-    # 'Congo, The Dem. Rep.Of' style names: try the part before the comma
-    if c.lower() not in REGION and ',' in c:
+    if c.lower() not in REGION and ',' in c:  # 'Congo, The Dem. Rep.Of' style: try the part before the comma
         head = c.split(',')[0].strip()
-        c = COUNTRY_FIX.get(c.lower(), head if head.lower() in REGION else c)
+        if head.lower() in REGION: c = head
     if REMOTE_RX.search(city or '') and not c: return 'Home-based', 'Remote', 'Remote'
     region = REGION.get(c.lower(), 'Unknown')
     return (city or c or 'Unknown').strip(), (c or 'Unknown'), region
 
 HEAD_RX = re.compile(r'(?:qualifications|requirements|competencies|education(?:al)? (?:background|requirements)?|required skills|minimum qualifications|what you will bring|to qualify|recruitment qualifications)\b', re.I)
 
+SENT_RX = re.compile(r'(?<=[.!?])\s+')
+
+def boilerplate(L):
+    """Sentences that repeat across many jobs of one source (anti-fraud notes, diversity statements ...)."""
+    per_src = collections.defaultdict(collections.Counter); n = collections.Counter()
+    for j in L:
+        n[j['source']] += 1
+        for snt in set(SENT_RX.split(text(j.get('html', '')))):
+            if len(snt) > 40: per_src[j['source']][snt] += 1
+    return {src: {snt for snt, c in cnt.items() if c >= max(3, 0.25 * n[src])} for src, cnt in per_src.items()}
+
 def transform_agency(L):
     out, unknown = [], collections.Counter()
+    bp = boilerplate(L)
     for j in L:
         t = text(j.pop('html', ''))
+        common = bp.get(j['source'], ())
+        if common: t = ' '.join(snt for snt in SENT_RX.split(t) if snt not in common)
         m = HEAD_RX.search(t, 200)  # skip the very top, which is often a heading list
         resp, req_txt = (t[:m.start()], t[m.start():]) if m else (t, t)
         city, country, region = place(j['city'], j['country'])
@@ -301,6 +317,7 @@ def write(jobs, sources):
     return meta
 
 if __name__ == '__main__':
+    if os.environ.get('DISCOVER', '1') == '1': agencies.discover_oracle_sites()  # TEMP: remove before merge
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
     raw = fetch_all(limit)
     jobs, unknown = transform(raw)
