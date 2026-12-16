@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Search every open UN Secretariat job, filter like a Power BI report, and match jobs to your skills or resume.">
+<title>UN Jobs Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a Power BI report page the person asked for
+   IDEA a Power BI report: slicer pane on the left, KPI cards, visuals that cross-filter, report tabs at the bottom-ish (here top)
+   PICTURE the live report itself: bars by organization, grade, region, deadlines, skills, plus a skills-match table
+   COLOUR Power BI default theme: #118DFF blue, #12239E navy, #E66C37 orange, #6B007B purple, on #f3f2f1 canvas with white visuals
+   TYPE Open Sans 700 + Open Sans (Segoe UI stand-in)
+   LAYOUT laptop: slicer rail left, visuals grid right; phone: slicers fold into a details drawer above the visuals */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2f1,#1b1a19);--card:light-dark(#fff,#252423);--ink:light-dark(#252423,#f3f2f1);--mute:light-dark(#605e5c,#b3b0ad);--line:light-dark(#e1dfdd,#3b3a39);--blue:#118DFF;--navy:light-dark(#12239E,#8ea2ff);--orange:#E66C37;--purple:light-dark(#6B007B,#d57ee3);--green:light-dark(#107c10,#6ccb5f);--chip:light-dark(#deecf9,#1f3b57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Open Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;margin:0}
+.top{background:light-dark(#252423,#111);color:#fff;padding:10px max(16px,2vw);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+.top .note{font-size:13px;color:#c8c6c4;margin-left:auto}
+.tabs{display:flex;gap:2px;padding:0 max(16px,2vw);background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mute);font:600 14px inherit;font-family:inherit;padding:12px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.wrap{padding:14px max(16px,2vw) 32px}
+.report{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain}
+.pane>summary{font-size:15px;padding-bottom:4px}
+details.sl{border-top:1px solid var(--line);margin-top:0;padding:8px 0}
+details.sl>summary{font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;list-style:none}
+details.sl>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.sl>summary::before,details.sub>summary::before{content:'\25B8';color:var(--mute);font-size:11px;width:10px;transition:transform .15s}
+details[open].sl>summary::before,details[open].sub>summary::before{transform:rotate(90deg)}
+.sel{margin-left:auto;font-weight:400;color:var(--blue);font-size:12px}
+.sl summary button{font:12px inherit;font-family:inherit;border:0;background:none;color:var(--blue);cursor:pointer;padding:0 0 0 6px}
+details.sl .list{max-height:240px;overflow:auto;margin-top:6px}
+details.sub{margin-left:2px}
+details.sub>summary{display:flex;align-items:center;gap:4px;font-size:13px;padding:2px 0;cursor:pointer;list-style:none}
+details.sub>summary span{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+details.sub label{padding-left:30px}
+.row.cat{font-weight:700}
+.row.cat .lab::before{content:'\25B8  ';color:var(--mute)}
+.row.cat.open .lab::before{content:'\25BE  '}
+.row.kid .lab{padding-left:16px;font-weight:400}
+.row.kid .bar{opacity:.75}
+#c-skill .row{grid-template-columns:minmax(0,17em) minmax(0,1fr) 2.2em}
+@media(max-width:600px){#c-skill .row{grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em}}
+.pane>summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.pane>summary::-webkit-details-marker{display:none}
+.sl{margin-top:12px}
+.sl h3{font-size:13px;margin:0 0 4px;font-weight:700;display:flex;justify-content:space-between}
+.sl h3 button{font:12px inherit;font-family:inherit;border:0;background:none;color:var(--blue);cursor:pointer;padding:0}
+.sl label{display:flex;gap:6px;align-items:center;font-size:13px;padding:2px 0;cursor:pointer}
+.sl label span{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.sl .list{max-height:132px;overflow:auto}
+.sl select,.sl input[type=search]{width:100%;font:14px inherit;font-family:inherit;padding:6px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink)}
+.reset{margin-top:14px;width:100%;padding:8px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:3px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:var(--navy)}
+.kpi small{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vis{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px}
+.vis h2{font-size:14px;margin:0 0 8px;font-weight:700}
+.vis.wide{grid-column:1/-1}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:13px;padding:2px 0;cursor:pointer;border-radius:3px}
+.row:hover{background:var(--chip)}
+.row.on{background:var(--chip);font-weight:700}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:16px;border-radius:2px;background:var(--blue)}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:16px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;cursor:pointer}
+.cols i{display:block;width:100%;background:var(--orange);border-radius:2px 2px 0 0;position:relative}
+.cols i::after{content:attr(data-v);position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;color:var(--ink)}
+.cols span{margin-top:4px;color:var(--mute);white-space:nowrap}
+.match textarea{width:100%;font:16px inherit;font-family:inherit;padding:8px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);min-height:64px}
+.match .hint{font-size:13px;color:var(--mute);margin:6px 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;background:light-dark(#f8f8f8,#2d2c2b);font-weight:700;padding:7px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;background:var(--chip);border-radius:10px;padding:1px 8px;margin:1px 2px 1px 0;font-size:12px;white-space:nowrap}
+.pill.hit{background:var(--green);color:#fff}
+.pill.rel{background:light-dark(#c7e9c0,#2f5b2a)}
+.pill.low{background:light-dark(#fde2c8,#6b3a14)}
+.pill.miss{background:light-dark(#fde7e9,#4a1518);color:light-dark(#a4262c,#ff9b9f);border:1px solid light-dark(#f1aeb5,#8a2a30)}
+.pill.hit::before{content:'\2713  ';font-weight:700}
+.pill.rel::before{content:'\2248  ';font-weight:700}
+.pill.low::before{content:'\2193  ';font-weight:700}
+.pill.miss::before{content:'\2715  ';font-weight:700}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dr input{width:100%;font:13px inherit;font-family:inherit;padding:5px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink)}
+.sl input[type=range]{width:100%;accent-color:var(--blue)}
+.pre{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pre button,.pick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;font:12px inherit;font-family:inherit;padding:4px 8px;cursor:pointer}
+.pre button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.today{font-size:12px;color:var(--mute);margin-top:4px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick input{flex:1 1 200px;font:16px inherit;font-family:inherit;padding:7px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink)}
+.pick select{font:14px inherit;font-family:inherit;padding:6px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink)}
+.pick button{font-size:14px;background:var(--blue);color:#fff;border-color:var(--blue);padding:7px 14px}
+#mysk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.my{display:flex;align-items:center;gap:4px;background:var(--chip);border-radius:14px;padding:2px 4px 2px 10px;font-size:13px}
+.my select{font:12px inherit;font-family:inherit;border:0;background:transparent;color:var(--ink)}
+.about{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:10px;font-size:13px}
+.about input{width:64px;font:16px inherit;font-family:inherit;padding:5px;margin-left:6px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink)}
+.lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.lg label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#mt td.skl{min-width:230px}
+.about .lg input{width:auto;margin:0;padding:0}
+.brk{display:block;font-size:12px;color:var(--mute);white-space:nowrap;margin-top:2px}
+.flag{display:block;font-size:12px;color:var(--orange);font-weight:600}
+.srcs{font-size:13px;color:var(--mute);margin-top:10px}
+#st tr.hl td{background:var(--chip)}
+.sal{white-space:nowrap}
+.sal small{display:block;color:var(--mute);font-size:12px}
+.cvrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.up{display:inline-block;border:1px solid var(--blue);color:var(--blue);background:var(--card);border-radius:3px;padding:7px 14px;font-weight:600;cursor:pointer}
+.up:hover{background:var(--chip)}
+.up.busy{opacity:.6;pointer-events:none}
+.cvnote{font-size:13px;color:var(--mute)}
+.cvmsg{margin-top:8px;font-size:13px;background:var(--chip);border-radius:3px;padding:8px 10px}
+.cvmsg.err{background:light-dark(#fde7e9,#5a1d1d)}
+.my button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px;padding:0 4px}
+.meter{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.meter i{display:block;height:8px;width:60px;background:var(--line);border-radius:4px;overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--green)}
+.soon{color:var(--orange);font-weight:700}
+a{color:var(--blue)}
+.schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}
+.schema .vis p{margin:0;color:var(--mute);font-size:13px}
+code{font-size:12px;background:var(--chip);padding:0 4px;border-radius:3px}
+.empty{color:var(--mute);padding:12px 0}
+@media(max-width:860px){.report{grid-template-columns:minmax(0,1fr)}.pane{position:static;max-height:none}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;text-align:left;color:var(--mute)}.top .note{margin-left:0}}
+</style>
+</head>
+<body>
+
+
+<div class="top"><h1>UN Jobs Explorer</h1><div class="note" id="note">Loading open UN jobs…</div></div>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="dash">Dashboard</button>
+  <button role="tab" aria-selected="false" data-t="jobs">Jobs table</button>
+  <button role="tab" aria-selected="false" data-t="det">Job details table</button>
+  <button role="tab" aria-selected="false" data-t="sal">Salary guide</button>
+</nav>
+
+<div class="wrap">
+  <div class="report">
+    <details class="pane" id="pane" open>
+      <summary>Filters <span id="fcount" style="color:var(--mute);font-weight:400"></span></summary>
+      <div class="sl"><h3>Search title</h3><input type="search" id="q" placeholder="e.g. data, finance"></div>
+      <div id="slicers" style="margin-top:10px"></div>
+      <details class="sl"><summary>Expiry and posting dates</summary>
+      <div class="sl" style="margin-top:8px"><h3>Expiry date (between)</h3><div class="dr"><input type="date" id="d1" aria-label="Expiry from"><input type="date" id="d2" aria-label="Expiry to"></div></div>
+      <div class="sl" style="margin-top:8px"><h3>Days until expiry <span id="dlv"></span></h3><input type="range" id="dmax" min="0" max="30" value="30" aria-label="Maximum days until expiry"><div class="pre" id="pre"><button data-d="0">Today</button><button data-d="3">3 days</button><button data-d="7">7 days</button><button data-d="14">14 days</button><button data-d="30" id="anyd">Any</button></div><div class="today">Counted from today</div></div>
+      <div class="sl" style="margin-top:8px"><h3>Posted</h3><select id="pd"><option value="999">Any time</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></div>
+      </details>
+      <details class="sl"><summary>Experience required</summary>
+      <div class="sl"><select id="exp"><option value="99">Any</option><option value="2">Up to 2</option><option value="5">Up to 5</option><option value="7">Up to 7</option><option value="10">Up to 10</option></select></div>
+      </details>
+      <button class="reset" id="reset">Clear all filters</button>
+    </details>
+
+    <main>
+      <section id="v-dash">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid">
+          <div class="vis wide match">
+            <h2>Skills match</h2>
+            <div class="pick"><input list="sklist" id="skin" placeholder="Add a skill, e.g. PostgreSQL" aria-label="Skill"><select id="lvin" aria-label="Your level"><option value="1">Beginner</option><option value="2" selected>Intermediate</option><option value="3">Advanced</option><option value="4">Expert</option></select><button id="add">Add skill</button></div>
+            <datalist id="sklist"></datalist>
+            <div class="cvrow"><label class="up" for="cv">Upload your resume</label><input type="file" id="cv" accept=".pdf,.docx,.txt" hidden><span class="cvnote">PDF, Word or text. Read inside your browser only; it is never uploaded or stored.</span></div>
+            <div id="cvmsg" class="cvmsg" hidden></div>
+            <div id="mysk"></div>
+            <div class="about"><label>Years of work experience <input type="number" id="yrs" min="0" max="45" value="5" inputmode="numeric"></label><span class="lg"><b>Languages you work in</b> <span id="mylang"></span></span></div>
+            <div class="hint"><b>How the job match works:</b> skills count for 60% (the job's core skills count double; a related skill such as PostgreSQL for SQL gets 70% credit), years of experience for 25% and required languages for 15%. If you are missing a must-have (less than half the years asked for, or a required language), or the role is far below your experience (an internship or junior post), the score is capped at 60%. Skills are read from the job text by keyword, so a score is a guide, not a verdict. <span class="pill hit">exact</span><span class="pill rel">related</span><span class="pill low">level too low</span><span class="pill miss">missing</span></div>
+            <div class="scroll"><table class="stack"><thead><tr><th>Job match</th><th>Title</th><th>Organization</th><th>Duty station</th><th>Grade</th><th>Salary (USD/yr)</th><th>Deadline</th><th>Skills needed</th></tr></thead><tbody id="mt"></tbody></table></div>
+          </div>
+          <div class="vis"><h2>Open jobs by organization (top 12)</h2><div id="c-org"></div></div>
+          <div class="vis"><h2>Open jobs by region</h2><div id="c-reg"></div></div>
+          <div class="vis"><h2>Open jobs by grade</h2><div id="c-grade"></div></div>
+          <div class="vis"><h2>Deadlines by week</h2><div class="cols" id="c-week"></div></div>
+          <div class="vis wide"><h2>Skills asked for, by skill area <small style="font-weight:400;color:var(--mute)">· click an area to open it, click a skill to filter</small></h2><div id="c-skill"></div></div>
+        </div>
+      </section>
+
+      <section id="v-jobs" hidden>
+        <div class="schema">
+          <div class="vis"><h2>jobs (one row per vacancy)</h2><p>From the UN Careers public job list (5 requests of 100, all open jobs). <code>job_id</code> is the UN job opening number. Country and region are mapped from the duty station; days left is counted from today.</p></div>
+        </div>
+        <div class="scroll"><table class="stack"><thead><tr><th>job_id</th><th>Title</th><th>Organization</th><th>Duty station</th><th>Country</th><th>Region</th><th>Grade</th><th>Salary (USD/yr)</th><th>Category</th><th>Job network</th><th>Posted</th><th>Deadline</th><th>Days left</th><th>URL</th></tr></thead><tbody id="jt"></tbody></table></div>
+      </section>
+
+      <section id="v-sal" hidden>
+        <div class="schema">
+          <div class="vis"><h2>UN salary by grade</h2><p>Annual <b>net base salary</b> in US dollars for internationally recruited staff, from the ICSC salary scale effective January 2026. Take-home pay is higher: <b>post adjustment</b> is added on top and depends on the duty station's cost of living (for example it is much higher in Geneva or New York than in Nairobi). Staff may also get rental subsidy, dependency, education and hardship allowances.</p></div>
+          <div class="vis"><h2>Grades on a local scale</h2><p><b>General Service (G)</b> and <b>National Officer (NO)</b> pay is set separately for each duty station, so it differs by country. <b>Consultants</b> are paid per contract, usually a daily or monthly fee stated in the posting. <b>Interns</b> are generally unpaid; some offices give a stipend. <b>UNRWA area staff</b> (numbered grades) use UNRWA's own local scales.</p></div>
+        </div>
+        <div class="scroll"><table class="stack"><thead><tr><th>Grade</th><th>Typical role</th><th>Net base, step I</th><th>Net base, top step</th><th>Open jobs now</th></tr></thead><tbody id="st"></tbody></table></div>
+        <p class="srcs">Sources: <a href="https://icsc.un.org/Home/DataSalaryScales">ICSC salary scales</a> (January 2026 file) · <a href="https://icsc.un.org/Home/PostAdjustment">ICSC post adjustment</a> · <a href="https://onehr.un.org/salary-survey/#/salary_scale">Local salary scales (General Service and National Officer)</a></p>
+      </section>
+
+      <section id="v-det" hidden>
+        <div class="schema">
+          <div class="vis"><h2>job_details (one row per vacancy, joined on job_id)</h2><p>From the full job text in the same response. Education, years of experience and languages are pulled from their sections. Skills come from a list of about 60 skills matched against the duties and requirements; the level needed is estimated from the grade, raised when the text says "required" and lowered when it says "desirable".</p></div>
+          <div class="vis"><h2>job_skills (one row per job and skill)</h2><p>The long table that powers the skills slicer and matching, e.g. <code>289054 · Humanitarian affairs · Advanced</code>. In Power BI it links to jobs on job_id.</p></div>
+        </div>
+        <div class="scroll"><table class="stack"><thead><tr><th>job_id</th><th>Summary</th><th>Education</th><th>Years exp.</th><th>Languages</th><th>Extracted skills</th><th>Apply at</th></tr></thead><tbody id="dt"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+{
+const TODAY=new Date(new Date().toDateString());
+let J=[];
+const prep=d=>d.map(j=>({...j,days:Math.round((new Date(j.deadline)-TODAY)/864e5)}));
+const SK_CAT=s=>/python|sql|power bi|excel|sap|javascript|azure|devops|gis|stata|^r$|kobo|workday|adobe|machine/i.test(s)?'Technical':/english|french/i.test(s)?'Language':'Domain';
+const DIMS=[["work","Work type (remote / on site)"],["org","Organization"],["cat","Grade category"],["grade","Grade"],["network","Job network"]];
+const TREES=[["country","Region and country"],["skill","Skill area and skill"]];
+const F={};DIMS.concat(TREES).forEach(d=>F[d[0]]=new Set());
+const OPEN=new Set(['work']),SKOPEN=new Set();
+const AREAS={'Data and technology':['Data analysis','Statistics','Research','Information management','GIS','Database management','Excel','Power BI','Tableau','Python','R','SQL','Software development','Cybersecurity','ICT','Umoja/ERP','Machine learning'],
+'Management and coordination':['Project management','Programme management','M&E','Evaluation','Coordination','Capacity building','Risk management','Event management'],
+'Finance and operations':['Budget management','Finance','Accounting','Audit','Procurement','Supply chain','Human resources','Administration','Security management','Engineering'],
+'Policy, law and rights':['Policy analysis','Law','Human rights','Political affairs','Humanitarian affairs','Gender','Crime prevention'],
+'Communication and partnerships':['Communications','Media relations','Social media','Editing','Translation','Report writing','Stakeholder engagement','Resource mobilization','Negotiation'],
+'Sector expertise':['Climate change','Environment','Disaster risk reduction','Sustainable development','Urban planning','Education','Public health','Economics','Trade','Investment','Aviation']};
+const AREA={};Object.entries(AREAS).forEach(([a,l])=>l.forEach(x=>AREA[x]=a));
+const parentOf=(k,v)=>k==='skill'?(AREA[v]||'Other'):((J.find(j=>j.country===v)||{}).region||'Other');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=(j,k)=>k==='skill'?j.skills:[j[k]];
+const pass=(j,skip)=>{
+  if($('q').value&&!j.title.toLowerCase().includes($('q').value.toLowerCase()))return false;
+  if(j.days>+$('dmax').value||j.days<0)return false;
+  if($('d1').value&&j.deadline<$('d1').value)return false;
+  if($('d2').value&&j.deadline>$('d2').value)return false;
+  if((TODAY-new Date(j.posted))/864e5>+$('pd').value)return false;
+  if(j.exp>+$('exp').value)return false;
+  for(const [k] of DIMS.concat(TREES)){if(k===skip||!F[k].size)continue;if(!val(j,k).some(v=>F[k].has(v)))return false}
+  return true};
+const count=(rows,k)=>{const m={};rows.forEach(j=>val(j,k).forEach(v=>m[v]=(m[v]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+// required level per job skill: senior grades ask more, the first two skills are the core ones
+const LV=['','Beginner','Intermediate','Advanced','Expert'];
+// aliases count as the same skill; related skills earn 80%
+const ALIAS={'postgresql':'SQL','postgres':'SQL','mysql':'SQL','sql server':'SQL','t-sql':'SQL','monitoring and evaluation':'M&E','monitoring & evaluation':'M&E','spreadsheets':'Excel','sap':'Umoja/ERP','erp':'Umoja/ERP','umoja':'Umoja/ERP','arcgis':'GIS','qgis':'GIS','fundraising':'Resource mobilization','training':'Capacity building','legal':'Law','hr':'Human resources','recruitment':'Human resources','logistics':'Supply chain','it':'ICT','budgeting':'Budget management','partnerships':'Stakeholder engagement','writing':'Report writing','ai':'Machine learning','javascript':'Software development'};
+const RELATED=[['Power BI','Tableau','Data analysis','Excel'],['Python','R','SQL','Statistics'],['Data analysis','Statistics','Research','Economics'],['Procurement','Supply chain'],['Report writing','Editing','Communications'],['Project management','Programme management','Coordination'],['M&E','Evaluation'],['Budget management','Finance','Accounting','Audit'],['Political affairs','Humanitarian affairs','Human rights'],['Climate change','Environment','Sustainable development','Disaster risk reduction'],['Communications','Media relations','Social media'],['Database management','SQL','Information management'],['Software development','ICT','Python'],['Stakeholder engagement','Resource mobilization','Negotiation']];
+const canon=s=>{const l=s.trim().toLowerCase();const all=[...new Set(J.flatMap(j=>j.skills).concat(RELATED.flat()))];return ALIAS[l]||all.find(x=>x.toLowerCase()===l)||s.trim()};
+let MY=[['PostgreSQL',3],['Python',2],['Data analysis',3],['Report writing',3],['Project management',2],['Communications',2]];
+const mineMap=()=>{const m={};MY.forEach(([s,l])=>{const c=canon(s);m[c]=Math.max(m[c]||0,l)});return m};
+const SAL={'P-1':[43834,60931,'Entry professional'],'P-2':[56046,76189,'Associate officer'],'P-3':[71335,95588,'Officer'],'P-4':[86027,112232,'Senior officer / specialist'],'P-5':[103165,126441,'Chief of section'],'D-1':[117953,145310,'Director'],'D-2':[130477,153845,'Senior director']};
+const k$=n=>'$'+Math.round(n/1000)+'k';
+const salInfo=j=>{const g=j.grade;if(SAL[g])return {txt:`${k$(SAL[g][0])}–${k$(SAL[g][1])}`,note:'net base + post adj.',g};
+  if(/^G-/.test(g))return {txt:'Local scale',note:'General Service',g:'G'};if(/^NO-/.test(g))return {txt:'Local scale',note:'National Officer',g:'NO'};
+  if(/^FS-/.test(g))return {txt:'FS scale',note:'Field Service',g:'FS'};if(j.cat==='Consultant')return {txt:'Per contract',note:'see posting',g:'CON'};
+  if(j.cat==='Intern')return {txt:'Usually unpaid',note:'internship',g:'I'};if(j.org==='UNRWA')return {txt:'UNRWA scale',note:'UNRWA area staff',g:'LOCAL'};return {txt:'See posting',note:'own scale',g:'OTHER'}};
+const salCell=j=>{const s=salInfo(j);return `<a class="sal" href="#salary" data-sal="${esc(s.g)}">${esc(s.txt)}<small>${esc(s.note)}</small></a>`};
+function salTable(){const n=g=>J.filter(j=>salInfo(j).g===g).length;
+  const rows=Object.entries(SAL).map(([g,[a,b,r]])=>[g,r,'$'+a.toLocaleString('en-US'),'$'+b.toLocaleString('en-US'),n(g)]).concat([
+   ['G','General Service (G-1 to G-7)','Local scale','Local scale',n('G')],['NO','National Officer (NO-A to NO-D)','Local scale','Local scale',n('NO')],['FS','Field Service (FS-4 to FS-7)','FS scale','FS scale',n('FS')],
+   ['CON','Consultant / individual contractor','Per contract','Per contract',n('CON')],['I','Intern','Usually unpaid','',n('I')],['LOCAL','UNRWA area staff','UNRWA scale','',n('LOCAL')],['OTHER','Other scales (e.g. technical cooperation, UPU)','See posting','',n('OTHER')]]);
+  $('st').innerHTML=rows.map(([g,r,a,b,c])=>`<tr data-g="${g}"><td data-l="Grade"><b>${esc(g)}</b></td><td data-l="Typical role">${esc(r)}</td><td data-l="Step I" class="num">${esc(a)}</td><td data-l="Top step" class="num">${esc(b)}</td><td data-l="Open jobs" class="num">${c}</td></tr>`).join('')}
+const LANGS=['English','French','Spanish','Arabic','Russian','Chinese','Portuguese'];
+let MYLANG=new Set(['English']);
+const myYears=()=>{const v=$('yrs').value;return v===''?null:+v};
+const score=j=>{const m=mineMap();let got=0,max=0;
+  const st=j.skills.map((s,i)=>{const w=i<3?2:1;max+=w;
+    let lv=m[s],c=1,kind='hit';
+    if(!lv){const g=RELATED.filter(r=>r.includes(s)).flat();const best=Math.max(0,...g.filter(x=>m[x]).map(x=>m[x]));if(best){lv=best;c=.7;kind='rel'}}
+    if(!lv)return 'miss';
+    got+=w*c*Math.min(1,lv/j.req[i]);return lv<j.req[i]?'low':kind});
+  const sk=max?got/max:0;
+  const y=myYears();let ex=null,flags=[];
+  if(y!==null){ex=!j.exp?1:Math.min(1,(y/j.exp)**1.5);if(j.exp&&y<j.exp/2)flags.push(`asks for ${j.exp} years`);if((j.cat==='Intern'&&y>=4)||(j.exp<=2&&y>=j.exp+10)){ex=.5;flags.push(j.cat==='Intern'?'internship':'junior role')}}
+  const req=j.langReq||[],des=j.langDes||[];
+  const rq=req.length?req.filter(l=>MYLANG.has(l)).length/req.length:1;
+  const ln=des.length?.85*rq+.15*des.filter(l=>MYLANG.has(l)).length/des.length:rq;
+  req.filter(l=>!MYLANG.has(l)).forEach(l=>flags.push(`needs ${l}`));
+  let pct=ex===null?(.6*sk+.15*ln)/.75:.6*sk+.25*ex+.15*ln;
+  if(flags.length)pct=Math.min(pct,.6);
+  return {st,pct:Math.round(100*pct),sk:Math.round(100*sk),ex:ex===null?null:Math.round(100*ex),ln:Math.round(100*ln),flags}};
+function langBoxes(){$('mylang').innerHTML=LANGS.map(l=>`<label><input type="checkbox" data-lang="${l}" ${MYLANG.has(l)?'checked':''}>${l}</label>`).join('')}
+function mySkills(){
+  $('mysk').innerHTML=MY.map(([s,l],i)=>`<span class="my">${esc(s)}${canon(s)!==s?` <small style="color:var(--mute)">= ${esc(canon(s))}</small>`:''}<select data-i="${i}" aria-label="Level for ${esc(s)}">${LV.slice(1).map((n,k)=>`<option value="${k+1}" ${k+1===l?'selected':''}>${n}</option>`).join('')}</select><button data-x="${i}" aria-label="Remove ${esc(s)}">×</button></span>`).join('')||'<span class="empty">Add a few skills to see your matches.</span>';
+}
+const CVSK={"Project management": "project management|manag\\w* projects?|project cycle", "Programme management": "programme management|program management|manag\\w* programmes?", "M&E": "monitoring and evaluation|\\bM&E\\b|results-based management|\\bRBM\\b|monitoring (and|&) evaluation", "Evaluation": "\\bevaluations?\\b", "Data analysis": "data analy|analy[sz]\\w* data|analytical skills", "Statistics": "statistic|\\bspss\\b|\\bstata\\b", "Research": "\\bresearch\\b", "Report writing": "report writing|draft\\w* reports?|prepar\\w* reports?|writing skills|drafting", "Policy analysis": "policy (analysis|advice|development|research)|policy", "Budget management": "\\bbudget", "Finance": "\\bfinanc", "Accounting": "accounting|\\bIPSAS\\b", "Procurement": "procurement", "Supply chain": "supply chain|logistic", "Human resources": "human resources|recruitment|\\bHR\\b", "Law": "\\blaw\\b|legal (affairs|advice|analysis|drafting|research|officer)|jurisprudence", "Human rights": "human rights", "Humanitarian affairs": "humanitarian", "Political affairs": "political affairs|political analysis|peace ?building|peace process|conflict", "Climate change": "climate", "Environment": "environment(al)? (management|policy|law|science)|biodiversity|pollution|ecosystem", "Gender": "gender", "Communications": "communications?", "Media relations": "media relations|press release|journalis", "Social media": "social media|digital content|website", "Editing": "\\bedit(ing|or)\\b", "Translation": "translat|interpret", "Stakeholder engagement": "stakeholder|partnership|liaison|outreach", "Resource mobilization": "resource mobili[sz]|fundrais|donor relations", "Coordination": "coordinat", "Negotiation": "negotiat", "Capacity building": "capacity[- ]building|training", "Information management": "information management", "GIS": "\\bGIS\\b|geospatial|mapping|arcgis|qgis", "Database management": "database", "Excel": "\\bexcel\\b|spreadsheet|vba|pivot tables?", "Power BI": "power ?bi|\\bdax\\b|power query", "Tableau": "tableau", "Python": "\\bpython\\b", "R": "\\bR\\b(?= ?(programming|studio|,|\\)| and))|\\brstudio\\b|\\btidyverse\\b|\\bggplot", "SQL": "\\bsql\\b|postgre\\w*|mysql|t-sql|sql server|oracle db", "Software development": "software development|web development|programming|developer|javascript|typescript|java\\b|c#|\\.net|react|node\\.js", "Cybersecurity": "cyber ?security|information security", "ICT": "\\bICT\\b|information technology|IT systems", "Umoja/ERP": "umoja|\\bERP\\b|\\bSAP\\b|\\bsap\\b|oracle (erp|financials)", "Administration": "administrative (support|services|management|work)|office management", "Security management": "security (management|risk|officer|operations)", "Engineering": "engineer", "Urban planning": "urban|housing|human settlements", "Education": "education (programme|sector|policy)|teaching|school", "Public health": "public health|\\bhealth\\b", "Economics": "econom", "Trade": "\\btrade\\b", "Investment": "\\binvestment", "Aviation": "aviation", "Crime prevention": "crime|drug|counter-terrorism|terroris", "Disaster risk reduction": "disaster risk|anticipatory|early warning|preparedness", "Risk management": "risk management", "Audit": "\\baudit", "Sustainable development": "sustainable development|\\bSDGs?\\b", "Event management": "event (management|organi[sz])|conference servic|meetings? (management|servic)", "Machine learning": "machine learning|artificial intelligence|\\bAI\\b|deep learning|\\bnlp\\b|scikit|tensorflow|pytorch"};
+const loadJS=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>no(new Error('Could not load '+src));document.head.appendChild(t)});
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+async function cvText(f){
+  const n=f.name.toLowerCase();
+  if(n.endsWith('.txt'))return await f.text();
+  if(n.endsWith('.docx')){await loadJS(CDN+'mammoth/1.6.0/mammoth.browser.min.js');return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+  if(n.endsWith('.pdf')){
+    await loadJS(CDN+'pdf.js/3.11.174/pdf.min.js');await loadJS(CDN+'pdf.js/3.11.174/pdf.worker.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
+    const doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let out='';
+    for(let i=1;i<=Math.min(doc.numPages,15);i++){const c=await (await doc.getPage(i)).getTextContent();out+=c.items.map(x=>x.str).join(' ')+'\n'}
+    return out}
+  throw new Error('Please use a PDF, Word (.docx) or text file.')}
+function cvSkills(t){
+  const yrs=Math.max(0,...[...t.matchAll(/(\d{1,2})\+?\s*(?:years|yrs)/gi)].map(m=>+m[1]).filter(n=>n<45));
+  return Object.entries(CVSK).map(([k,p])=>{const n=(t.match(new RegExp(p,'gi'))||[]).length;if(!n)return null;
+    let lv=n>=4?3:2;if(yrs>=10&&n>=2)lv=Math.min(4,lv+1);if(yrs&&yrs<2)lv=Math.min(lv,2);return [k,lv,n]}).filter(Boolean)
+    .sort((a,b)=>b[2]-a[2]).slice(0,25).map(([k,l])=>[k,l])}
+$('cv').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;const lab=document.querySelector('.up'),msg=$('cvmsg');
+  lab.classList.add('busy');lab.textContent='Reading…';msg.hidden=true;msg.classList.remove('err');
+  try{const t=await cvText(f);if(t.replace(/\s/g,'').length<50)throw new Error('No text found. A scanned PDF has no readable text; try the Word version.');
+    const found=cvSkills(t);if(!found.length)throw new Error('No skills from our list were found in this file. Add your skills by hand above.');
+    const yr=Math.max(0,...[...t.matchAll(/(\d{1,2})\+?\s*(?:years|yrs)/gi)].map(m=>+m[1]).filter(n=>n<45));if(yr)$('yrs').value=yr;
+    const fl=LANGS.filter(l=>new RegExp('\\b'+l+'\\b','i').test(t));if(fl.length){MYLANG=new Set(fl);langBoxes()}
+    MY=found;msg.textContent=`Found ${found.length} skills${yr?`, ${yr} years of experience`:''}${fl.length?` and ${fl.join(', ')}`:''} in ${f.name}. Levels are a first guess from how often each skill comes up and your years of experience: change any level, remove skills with ×, or add ones we missed.`;render()}
+  catch(err){msg.textContent=err.message;msg.classList.add('err')}
+  finally{msg.hidden=false;lab.classList.remove('busy');lab.textContent='Upload another resume';e.target.value=''}});
+const fillList=()=>$('sklist').innerHTML=[...new Set(J.flatMap(j=>j.skills).concat(RELATED.flat(),Object.keys(ALIAS).map(a=>a.replace(/\b\w/g,c=>c.toUpperCase()))))].sort().map(s=>`<option value="${esc(s)}">`).join('');
+const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const kids=(k,p)=>[...new Set(J.flatMap(j=>val(j,k)))].filter(v=>parentOf(k,v)===p);
+const toggleParent=(k,p)=>{const c=kids(k,p),all=c.every(v=>F[k].has(v));c.forEach(v=>all?F[k].delete(v):F[k].add(v));render()};
+const toggle=(k,v)=>{if(k==='region')return toggleParent('country',v);F[k].has(v)?F[k].delete(v):F[k].add(v);render()};
+
+function slicers(){
+  const head=(k,name)=>`<summary>${name}<span class="sel">${F[k].size?F[k].size+' selected':''}</span>${F[k].size?`<button data-c="${k}">Clear</button>`:''}</summary>`;
+  const box=(k,v,n)=>`<label><input type="checkbox" data-k="${k}" data-v="${esc(v)}" ${F[k].has(v)?'checked':''}>${esc(v)}<span>${n}</span></label>`;
+  const flat=DIMS.map(([k,name])=>{
+    const opts=Object.fromEntries(count(J.filter(j=>pass(j,k)),k));
+    const all=[...new Set(J.flatMap(j=>val(j,k)))].sort((a,b)=>(opts[b]||0)-(opts[a]||0)||a.localeCompare(b));
+    return `<details class="sl" data-o="${k}" ${OPEN.has(k)?'open':''}>${head(k,name)}<div class="list">${all.map(v=>box(k,v,opts[v]||0)).join('')}</div></details>`});
+  const trees=TREES.map(([k,name])=>{
+    const opts=Object.fromEntries(count(J.filter(j=>pass(j,k)),k));
+    const all=[...new Set(J.flatMap(j=>val(j,k)))];
+    const groups={};all.forEach(v=>(groups[parentOf(k,v)]=groups[parentOf(k,v)]||[]).push(v));
+    const order=Object.keys(groups).sort((a,b)=>a==='Other'?1:b==='Other'?-1:a.localeCompare(b));
+    return `<details class="sl" data-o="${k}" ${OPEN.has(k)?'open':''}>${head(k,name)}<div class="list">${order.map(p=>{
+      const c=groups[p].sort((a,b)=>(opts[b]||0)-(opts[a]||0)||a.localeCompare(b));const on=c.filter(v=>F[k].has(v)).length;
+      const n=k==='skill'?J.filter(j=>pass(j,k)&&j.skills.some(x=>c.includes(x))).length:c.reduce((a,v)=>a+(opts[v]||0),0);
+      return `<details class="sub" data-o="${k}:${esc(p)}" ${OPEN.has(k+':'+p)?'open':''}><summary><input type="checkbox" data-p="${k}" data-v="${esc(p)}" ${on&&on===c.length?'checked':''} ${on&&on<c.length?'data-ind="1"':''} aria-label="All of ${esc(p)}">${esc(p)}<span>${n}</span></summary>${c.map(v=>box(k,v,opts[v]||0)).join('')}</details>`}).join('')}</div></details>`});
+  $('slicers').innerHTML=flat.slice(0,1).concat(trees,flat.slice(1)).join('');
+  document.querySelectorAll('[data-ind]').forEach(x=>x.indeterminate=true);
+}
+function skillTree(R){
+  const m={};R.forEach(j=>j.skills.forEach(s=>{const a=AREA[s]||'Other';(m[a]=m[a]||{jobs:new Set(),sk:{}}).jobs.add(j.id);m[a].sk[s]=(m[a].sk[s]||0)+1}));
+  const areas=Object.entries(m).sort((a,b)=>b[1].jobs.size-a[1].jobs.size),max=Math.max(1,...areas.map(a=>a[1].jobs.size));
+  $('c-skill').innerHTML=areas.length?areas.map(([a,o])=>{const op=SKOPEN.has(a);
+    return `<div class="row cat ${op?'open':''}" data-area="${esc(a)}"><span class="lab">${esc(a)}</span><div class="bar" style="width:${100*o.jobs.size/max}%;background:var(--orange)"></div><span class="n">${o.jobs.size}</span></div>`+
+    (op?Object.entries(o.sk).sort((x,y)=>y[1]-x[1]).map(([s,n])=>`<div class="row kid ${F.skill.has(s)?'on':''}" data-k="skill" data-v="${esc(s)}"><span class="lab">${esc(s)}</span><div class="bar" style="width:${100*n/max}%;background:var(--orange)"></div><span class="n">${n}</span></div>`).join(''):'')}).join(''):'<div class="empty">No jobs match these filters.</div>';
+}
+function hbars(el,rows,k,color,limit){const S=F[k]||new Set();
+  const top=rows.slice(0,limit||99),max=Math.max(1,...top.map(r=>r[1]));
+  $(el).innerHTML=top.length?top.map(([v,n])=>`<div class="row ${S.has(v)?'on':''}" data-k="${k}" data-v="${esc(v)}"><span class="lab" title="${esc(v)}">${esc(v)}</span><div class="bar" style="width:${100*n/max}%;background:${color}"></div><span class="n">${n}</span></div>`).join(''):'<div class="empty">No jobs match these filters.</div>';
+}
+function cols(el,rows,k){
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  $(el).innerHTML=rows.map(([v,n])=>`<div ${k?`data-k="${k}" data-v="${esc(v)}"`:''}><i data-v="${n}" style="height:${80*n/max}%;${k&&F[k].has(v)?'background:var(--navy)':''}"></i><span>${esc(v)}</span></div>`).join('');
+}
+function render(){
+  const R=J.filter(j=>pass(j));
+  const dm=+$('dmax').value;
+  const active=Object.values(F).reduce((a,s)=>a+s.size,0)+($('q').value?1:0)+(dm<+$('dmax').max)+!!$('d1').value+!!$('d2').value+($('pd').value!=='999')+($('exp').value!=='99');
+  $('fcount').textContent=active?`${active} active`:'';
+  $('dlv').textContent=dm>=+$('dmax').max?'any':dm===0?'today':`up to ${dm}`;
+  document.querySelectorAll('#pre button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dm));
+  slicers();mySkills();
+  const sc=R.map(j=>score(j).pct),best=sc.filter(p=>p>=70).length;
+  $('kpis').innerHTML=[[R.length,'Open jobs'],[new Set(R.map(j=>j.org)).size,'Organizations'],[new Set(R.map(j=>j.country)).size,'Countries'],[R.filter(j=>j.days<=7).length,'Closing in 7 days'],[best,'Jobs you match 70%+']].map(([n,l])=>`<div class="kpi"><b>${n}</b><small>${l}</small></div>`).join('');
+  hbars('c-org',count(R,'org'),'org','var(--blue)',12);
+  hbars('c-reg',count(R,'region'),'region','var(--purple)');document.querySelectorAll('#c-reg .row').forEach(r=>{const c=kids('country',r.dataset.v);r.classList.toggle('on',c.length&&c.every(v=>F.country.has(v)))});
+  const gr=g=>{const m=g.match(/^([A-Z]+)-?(\d*)/)||[];return ({G:1,NO:2,FS:3,TC:3,P:4,D:5,I:6,CON:7}[m[1]]||8)*100+(+m[2]||+g||0)};
+  hbars('c-grade',count(R,'grade').sort((a,b)=>gr(a[0])-gr(b[0])),'grade','var(--orange)');
+  const wk={'Closes this week':0,'Next week':0,'In 2 weeks':0,'In 3+ weeks':0};
+  R.forEach(j=>{const w=j.days<=6?'Closes this week':j.days<=13?'Next week':j.days<=20?'In 2 weeks':'In 3+ weeks';wk[w]++});
+  cols('c-week',Object.entries(wk));
+  skillTree(R);
+  const M=R.map(j=>({j,...score(j)})).sort((a,b)=>b.pct-a.pct||a.j.days-b.j.days);
+  $('mt').innerHTML=M.length?M.map(({j,st,pct,sk,ex,ln,flags})=>`<tr><td data-l="Match"><div><span class="meter"><i><b style="width:${pct}%"></b></i>${pct}%</span><span class="brk">Skills ${sk} · Exp ${ex===null?'–':ex} · Lang ${ln}</span>${flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</div></td><td data-l="Title"><a href="${esc(j.url)}">${esc(j.title)}</a></td><td data-l="Organization">${esc(j.org)}</td><td data-l="Duty station">${esc(j.city)}</td><td data-l="Grade">${esc(j.grade)}</td><td data-l="Salary">${salCell(j)}</td><td data-l="Deadline" class="${j.days<=7?'soon':''}">${fmt(j.deadline)}</td><td data-l="Skills" class="skl">${j.skills.map((s,i)=>`<span class="pill ${st[i]}" title="${st[i]==='miss'?'You do not have this skill. ':''}Needs ${LV[j.req[i]]}">${esc(s)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No jobs match these filters.</td></tr>';
+  $('jt').innerHTML=R.map(j=>`<tr><td data-l="job_id" class="num">${j.id}</td><td data-l="Title">${esc(j.title)}</td><td data-l="Organization" title="${esc(j.orgFull)}">${esc(j.org)}</td><td data-l="Duty station">${esc(j.city)}</td><td data-l="Country">${esc(j.country)}</td><td data-l="Region">${esc(j.region)}</td><td data-l="Grade">${esc(j.grade)}</td><td data-l="Salary">${salCell(j)}</td><td data-l="Category">${esc(j.cat)}</td><td data-l="Job network">${esc(j.network)}</td><td data-l="Posted" class="num">${j.posted}</td><td data-l="Deadline" class="num">${j.deadline}</td><td data-l="Days left" class="num ${j.days<=7?'soon':''}">${j.days}</td><td data-l="URL"><a href="${esc(j.url)}">careers.un.org</a></td></tr>`).join('');
+  $('dt').innerHTML=R.map(j=>`<tr><td data-l="job_id" class="num">${j.id}</td><td data-l="Summary">${esc(j.sum)}</td><td data-l="Education">${esc(j.edu)}</td><td data-l="Years exp." class="num">${j.exp}</td><td data-l="Languages">${esc((j.langReq||[]).join(", ")||"Not stated")}${(j.langDes||[]).length?` <small style="color:var(--mute)">(desirable: ${esc(j.langDes.join(", "))})</small>`:""}</td><td data-l="Skills">${j.skills.map((s,i)=>`<span class="pill" title="${SK_CAT(s)}">${esc(s)} · ${LV[j.req[i]]}</span>`).join('')}</td><td data-l="Apply at"><a href="${esc(j.url)}">Apply on UN Careers</a></td></tr>`).join('');
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c){e.preventDefault();F[c.dataset.c].clear();render();return}
+  const ar=e.target.closest('[data-area]');if(ar){const a=ar.dataset.area;SKOPEN.has(a)?SKOPEN.delete(a):SKOPEN.add(a);render();return}
+  const pc=e.target.closest('input[data-p]');if(pc){e.stopPropagation()}
+  const r=e.target.closest('.row[data-k],.cols div[data-k]');if(r)toggle(r.dataset.k,r.dataset.v);
+  const t=e.target.closest('.tabs button');if(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b===t));showTab(t.dataset.t)}
+});
+function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['dash','jobs','det','sal'].forEach(v=>$('v-'+v).hidden=v!==t);if(t==='sal')salTable()}
+document.addEventListener('click',e=>{
+  const sl=e.target.closest('a[data-sal]');if(sl){e.preventDefault();showTab('sal');document.querySelectorAll('#st tr').forEach(r=>r.classList.toggle('hl',r.dataset.g===sl.dataset.sal));const h=document.querySelector('#st tr.hl');if(h)h.scrollIntoView({block:'center'});else window.scrollTo(0,0);return}
+  const p=e.target.closest('#pre button');if(p){$('dmax').value=p.dataset.d;render()}
+  const x=e.target.closest('[data-x]');if(x){MY.splice(+x.dataset.x,1);render()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.o){d.open?OPEN.add(d.dataset.o):OPEN.delete(d.dataset.o)}},true);
+document.addEventListener('change',e=>{if(e.target.dataset.lang){e.target.checked?MYLANG.add(e.target.dataset.lang):MYLANG.delete(e.target.dataset.lang);render();return}if(e.target.dataset.p){toggleParent(e.target.dataset.p,e.target.dataset.v);return}if(e.target.dataset.k)toggle(e.target.dataset.k,e.target.dataset.v);else if(e.target.dataset.i){MY[+e.target.dataset.i][1]=+e.target.value;render()}else if(['d1','d2','pd','exp'].includes(e.target.id))render()});
+$('q').addEventListener('input',render);$('yrs').addEventListener('input',render);langBoxes();$('dmax').addEventListener('input',render);
+const addSkill=()=>{const s=$('skin').value.trim();if(!s)return;const i=MY.findIndex(m=>m[0].toLowerCase()===s.toLowerCase());if(i>=0)MY[i][1]=+$('lvin').value;else MY.push([s,+$('lvin').value]);$('skin').value='';render()};
+$('add').addEventListener('click',addSkill);$('skin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSkill()}});
+$('reset').addEventListener('click',()=>{Object.values(F).forEach(x=>x.clear());$('q').value='';$('dmax').value=$('dmax').max;$('d1').value='';$('d2').value='';$('pd').value='999';$('exp').value='99';render()});
+if(matchMedia('(max-width:860px)').matches)$('pane').open=false;
+Promise.all([fetch('data/jobs.json').then(r=>r.json()),fetch('data/meta.json').then(r=>r.json()).catch(()=>({}))]).then(([d,meta])=>{window.META=meta;return d}).then(d=>{J=prep(d);if(location.hash==='#salary')setTimeout(()=>showTab('sal'));$('note').textContent=`Real data: all ${J.length} open UN Secretariat jobs from careers.un.org, updated ${META.updated?new Date(META.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'weekly'} · skills and levels are estimated from the job text`;const mx=Math.max(1,...J.map(j=>j.days));$('dmax').max=mx;$('dmax').value=mx;$('anyd').dataset.d=mx;fillList();render()}).catch(e=>{console.error(e);$('kpis').textContent='Could not load the job data.'});
+}
+</script>
+
+</body>
+</html>

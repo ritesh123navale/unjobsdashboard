@@ -1,0 +1,238 @@
+"""Weekly collector for the UN Jobs Explorer.
+
+Pulls every open job from the UN Careers public job list (careers.un.org),
+turns each one into a row for the dashboard and writes:
+  docs/data/jobs.json        what the website loads
+  docs/data/jobs.csv         one row per job
+  docs/data/job_details.csv  education, experience, languages, summary
+  docs/data/job_skills.csv   one row per job and skill, with the level needed
+  docs/data/meta.json        when it ran and how many jobs it found
+
+Run:  python collector/collect.py
+Only uses the Python standard library.
+"""
+import json, re, sys, html, collections, csv, time, os, urllib.request, datetime
+
+API = 'https://careers.un.org/api/public/opening/jo/list/filteredV2/en'
+PER_PAGE = 100
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'data')
+UA = 'UNJobsExplorer/1.0 (+https://github.com/; weekly public job dashboard)'
+
+def fetch_page(page):
+    body = json.dumps({"filterConfig": {k: [] for k in ["aoe","aoi","el","ct","ds","jn","jf","jc","jle","dept","span"]},
+                       "pagination": {"page": page, "itemPerPage": PER_PAGE, "sortBy": "startDate", "sortDirection": -1}}).encode()
+    req = urllib.request.Request(API, data=body, headers={'Content-Type': 'application/json', 'User-Agent': UA})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)['data']
+        except Exception as e:
+            print(f'page {page} attempt {attempt+1} failed: {e}', file=sys.stderr); time.sleep(5 * (attempt + 1))
+    raise SystemExit(f'Could not fetch page {page}')
+
+def fetch_all(limit=None):
+    jobs, page = [], 0
+    while True:
+        d = fetch_page(page)
+        jobs += d['list']
+        total = d.get('count', 0)
+        print(f'page {page}: {len(d["list"])} jobs (total {total})')
+        if not d['list'] or len(jobs) >= total or (limit and len(jobs) >= limit): break
+        page += 1; time.sleep(2)  # be polite
+    seen, out = set(), []
+    for j in jobs:
+        if j['jobId'] not in seen: seen.add(j['jobId']); out.append(j)
+    return out[:limit] if limit else out
+
+
+CITY = {  # duty station -> (country, region)
+ 'GENEVA':('Switzerland','Europe'),'NEW YORK':('United States','Americas'),'NAIROBI':('Kenya','Africa'),'BANGKOK':('Thailand','Asia-Pacific'),
+ 'ABYEI':('Abyei Area','Africa'),'PARIS':('France','Europe'),'KINSHASA':('DR Congo','Africa'),'BENI':('DR Congo','Africa'),'BEIRUT':('Lebanon','Middle East'),
+ 'PORT-AU-PRINCE':('Haiti','Americas'),'VIENNA':('Austria','Europe'),'RIO DE JANEIRO':('Brazil','Americas'),'BRUSSELS':('Belgium','Europe'),'BONN':('Germany','Europe'),
+ 'MONTREAL':('Canada','Americas'),'ADDIS ABABA':('Ethiopia','Africa'),'SUVA':('Fiji','Asia-Pacific'),'TUNIS':('Tunisia','Africa'),'BENGHAZI':('Libya','Africa'),
+ 'DAKAR':('Senegal','Africa'),'PORT SUDAN':('Sudan','Africa'),'CARACAS':('Venezuela','Americas'),'GUATEMALA CITY':('Guatemala','Americas'),'PANAMA CITY':('Panama','Americas'),
+ 'SAO TOME':('Sao Tome and Principe','Africa'),'ENTEBBE':('Uganda','Africa'),'ABU DHABI':('United Arab Emirates','Middle East'),'KABUL':('Afghanistan','Asia-Pacific'),
+ 'THE HAGUE':('Netherlands','Europe'),'BEIJING':('China','Asia-Pacific'),'BELMOPAN':('Belize','Americas'),'HONIARA':('Solomon Islands','Asia-Pacific'),
+ 'AMMAN':('Jordan','Middle East'),'HQ AMMAN':('Jordan','Middle East'),'FO JORDAN':('Jordan','Middle East'),'FO WEST BANK':('State of Palestine','Middle East'),
+ 'LUSAKA':('Zambia','Africa'),'SANTIAGO':('Chile','Americas'),'PAR - OTHER CITIES':('France','Europe'),'HOME-BASED':('Remote','Remote'),
+}
+COLOMBIA = 'SINCELEJO APARTADO ARAUCA BOGOTA VALLEDUPAR CALI FLORENCIA CUCUTA BARRANCABERMEJA MOCOA PASTO BUENAVENTURA NEIVA YOPAL TIBU OCANA'.split() + ['SAN JOSE DEL GUAVIARE','EL BORDO','SANTANDER QUILICHAO']
+for c in COLOMBIA: CITY[c] = ('Colombia','Americas')
+
+CITY.update({
+ 'JUBA':('South Sudan','Africa'),'WAU':('South Sudan','Africa'),'MALAKAL':('South Sudan','Africa'),'LEB - OTHER CITIES':('Lebanon','Middle East'),'SAIDA/SIDON':('Lebanon','Middle East'),
+ 'TASHKENT':('Uzbekistan','Asia-Pacific'),'GONAIVES':('Haiti','Americas'),'MEXICO CITY':('Mexico','Americas'),'BAKU':('Azerbaijan','Europe'),'HOMS':('Syria','Middle East'),
+ 'DAMASCUS':('Syria','Middle East'),'FO SYRIA':('Syria','Middle East'),'TRIPOLI (LIBYA)':('Libya','Africa'),'SABHA':('Libya','Africa'),'EAST JERUSALEM':('State of Palestine','Middle East'),
+ 'JERUSALEM':('Jerusalem','Middle East'),'ARG - OTHER CITIES':('Argentina','Americas'),'BUENOS AIRES':('Argentina','Americas'),'ATHENS':('Greece','Europe'),'BRINDISI':('Italy','Europe'),
+ 'BERN':('Switzerland','Europe'),'POHNPEI (PONAPE)':('Micronesia','Asia-Pacific'),'TOKYO':('Japan','Asia-Pacific'),'VALENCIA':('Spain','Europe'),'YAOUNDE':('Cameroon','Africa'),
+ 'PRAGUE':('Czechia','Europe'),'YANGON':('Myanmar','Asia-Pacific'),'NEW DELHI':('India','Asia-Pacific'),'NAHARIYA':('Israel','Middle East'),'GEBZE':('Türkiye','Europe'),
+ 'ISTANBUL':('Türkiye','Europe'),'SKOPJE':('North Macedonia','Europe'),'WASHINGTON':('United States','Americas'),'INCHEON CITY':('Republic of Korea','Asia-Pacific'),
+ 'NICOSIA':('Cyprus','Europe'),'BANGUI':('Central African Republic','Africa'),'CAIRO':('Egypt','Africa'),'PHNOM-PENH':('Cambodia','Asia-Pacific'),'KINGSTON':('Jamaica','Americas'),
+ 'HUZHOU (DEQING)':('China','Asia-Pacific'),'PRETORIA':('South Africa','Africa'),'LA PAZ':('Bolivia','Americas'),'OTHER':('Multiple / other','Other'),
+})
+
+CITY.update({'GOMA':('DR Congo','Africa'),'BUNIA':('DR Congo','Africa'),'PORT-AU-PRINCE - LOCAL':('Haiti','Americas'),'BELGRADE':('Serbia','Europe'),'ABUJA':('Nigeria','Africa'),
+ 'TIRANA':('Albania','Europe'),'COLOMBO':('Sri Lanka','Asia-Pacific'),'SAN SALVADOR':('El Salvador','Americas'),'GIBRALTAR':('Gibraltar','Europe'),"N'DJAMENA":('Chad','Africa'),
+ 'BANJUL':('Gambia','Africa'),'TBILISI':('Georgia','Europe'),'KANDAHAR':('Afghanistan','Asia-Pacific'),'JALALABAD':('Afghanistan','Asia-Pacific'),'NAQOURA':('Lebanon','Middle East'),
+ 'BRASILIA':('Brazil','Americas'),'TULKAREM':('State of Palestine','Middle East'),'JENIN':('State of Palestine','Middle East'),'NABLUS':('State of Palestine','Middle East'),
+ 'RAMALLAH':('State of Palestine','Middle East'),'USA - OTHER CITIES':('United States','Americas'),'ASHKHABAD':('Turkmenistan','Asia-Pacific'),'ISLAMABAD':('Pakistan','Asia-Pacific'),
+ 'ALGIERS':('Algeria','Africa'),'JAKARTA':('Indonesia','Asia-Pacific'),'COPENHAGEN':('Denmark','Europe'),'KYIV':('Ukraine','Europe'),'ANTANANARIVO':('Madagascar','Africa')})
+
+ACR = {'United Nations Environment Programme':'UNEP','Office for the Coordination of Humanitarian Affairs':'OCHA','Office of the High Commissioner for Human Rights':'OHCHR',
+ 'Resident Coordinator System':'Resident Coordinator System','United Nations Verification Mission in Colombia':'UN Verification Mission Colombia',
+ 'Economic and Social Commission for Asia and the Pacific':'ESCAP','United Nations Human Settlements Programme':'UN-Habitat','United Nations Relief and Works Agency (UNRWA)':'UNRWA',
+ 'International Civil Aviation Organization':'ICAO','International Trade Centre':'ITC','United Nations Conference on Trade and Development':'UNCTAD','UN Support Office in Haiti':'UNSOH',
+ 'United Nations Office on Drugs and Crime':'UNODC','Office of Counter-Terrorism':'UNOCT','United Nations Support Mission in Libya':'UNSMIL','Department of Safety and Security':'DSS',
+ 'Economic Commission for Europe':'UNECE','Department of Operational Support':'DOS','Department of Peace Operations':'DPO','United Nations Office at Geneva':'UNOG',
+ 'Economic Commission for Africa':'ECA','Regional Service Centre at Entebbe':'RSCE','International Residual Mechanism for Criminal Tribunals':'IRMCT',
+ 'Economic and Social Commission for Western Asia':'ESCWA','United Nations Office at Vienna':'UNOV','Economic Commission for Latin America and the Caribbean':'ECLAC',
+ 'UN Office to the African Union':'UNOAU','United Nations Joint Staff Pension Fund – Office of Investment Management':'UNJSPF'}
+def org(name):
+    if name in ACR: return ACR[name]
+    if name.startswith('UNRWA'): return 'UNRWA'
+    if name.startswith('United Nations Interim Security Force for Abyei'): return 'UNISFA'
+    if name.startswith('Department of Political and Peacebuilding'): return 'DPPA-DPO'
+    if name.startswith('Department of Management Strategy'): return 'DMSPC'
+    return name
+
+CAT = {'Professional and Higher Categories':'Professional','Affiliate Personnel – Consultants/Individual Contractors':'Consultant','General Service and Related Categories':'General Service',
+       'Affiliate Personnel – Internships':'Intern','National Professional Officers':'National Officer','Field Service':'Field Service'}
+def category(j):
+    n = (j.get('jc') or {}).get('name')
+    if n: return CAT.get(n, n)
+    return 'UNRWA area staff' if j['jobLevel'].isdigit() else 'Other'
+
+# canonical skill -> regex (word-ish matches against plain text)
+SK = {
+ 'Project management':r'project management|manag\w* projects?|project cycle','Programme management':r'programme management|program management|manag\w* programmes?',
+ 'M&E':r'monitoring and evaluation|\bM&E\b|results-based management|\bRBM\b','Evaluation':r'\bevaluations?\b','Data analysis':r'data analy|analy[sz]\w* data|analytical skills',
+ 'Statistics':r'statistic','Research':r'\bresearch\b','Report writing':r'report writing|draft\w* reports?|prepar\w* reports?|writing skills|drafting',
+ 'Policy analysis':r'policy (analysis|advice|development|research)|policy','Budget management':r'\bbudget','Finance':r'\bfinanc','Accounting':r'accounting|\bIPSAS\b',
+ 'Procurement':r'procurement','Supply chain':r'supply chain|logistic','Human resources':r'human resources|recruitment|\bHR\b','Law':r'\blaw\b|legal (affairs|advice|analysis|drafting|research|officer)|jurisprudence',
+ 'Human rights':r'human rights','Humanitarian affairs':r'humanitarian','Political affairs':r'political affairs|political analysis|peace ?building|peace process|conflict',
+ 'Climate change':r'climate','Environment':r'environment(al)? (management|policy|law|science)|biodiversity|pollution|ecosystem','Gender':r'gender',
+ 'Communications':r'communications?','Media relations':r'media relations|press release|journalis','Social media':r'social media|digital content|website',
+ 'Editing':r'\bedit(ing|or)\b','Translation':r'translat|interpret','Stakeholder engagement':r'stakeholder|partnership|liaison|outreach',
+ 'Resource mobilization':r'resource mobili[sz]|fundrais|donor relations','Coordination':r'coordinat','Negotiation':r'negotiat','Capacity building':r'capacity[- ]building|training',
+ 'Information management':r'information management','GIS':r'\bGIS\b|geospatial|mapping','Database management':r'database','Excel':r'\bexcel\b|spreadsheet',
+ 'Power BI':r'power ?bi','Tableau':r'tableau','Python':r'\bpython\b','R':r'\bR\b(?= ?(programming|studio|,|\)| and))','SQL':r'\bsql\b',
+ 'Software development':r'software development|web development|programming|developer','Cybersecurity':r'cyber ?security|information security',
+ 'ICT':r'\bICT\b|information technology|IT systems','Umoja/ERP':r'umoja|\bERP\b|\bSAP\b','Administration':r'administrative (support|services|management|work)|office management','Security management':r'security (management|risk|officer|operations)',
+ 'Engineering':r'engineer','Urban planning':r'urban|housing|human settlements','Education':r'education (programme|sector|policy)|teaching|school',
+ 'Public health':r'public health|\bhealth\b','Economics':r'econom','Trade':r'\btrade\b','Investment':r'\binvestment','Aviation':r'aviation','Crime prevention':r'crime|drug|counter-terrorism|terroris',
+ 'Disaster risk reduction':r'disaster risk|anticipatory|early warning|preparedness','Risk management':r'risk management','Audit':r'\baudit','Sustainable development':r'sustainable development|\bSDGs?\b',
+ 'Event management':r'event (management|organi[sz])|conference servic|meetings? (management|servic)','Machine learning':r'machine learning|artificial intelligence|\bAI\b',
+}
+SKRE = {k: re.compile(v, re.I) for k, v in SK.items()}
+
+def text(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
+def sections(h):
+    out = {}
+    for t, c in re.findall(r"jobPostingItemTitle'>([^<]+)</div><div class='jobPostingItemContent'>(.*?)</div></div>", h or '', re.S):
+        out[t.strip()] = text(c)
+    return out
+
+def work_type(wl):
+    """Remote / Hybrid / On site, from the posting's Work Location line."""
+    if re.search(r'home[- ]?based|remote|online|telecommut', wl, re.I):
+        return 'Hybrid' if re.search(r'in person|hybrid|with activities|and/or|travel|on[- ]site', wl, re.I) else 'Remote'
+    return 'On site'
+
+def base_level(grade):
+    g = grade.upper()
+    if g.startswith('D-') or g in ('P-5',): return 4
+    if g in ('P-4','NO-C','NO-D','FS-7'): return 3
+    if g.startswith('I-'): return 1
+    return 2
+
+WORDS = {'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'ten':10,'twelve':12,'fifteen':15}
+def years(we):
+    m = re.search(r'(?:minimum of|at least)\s+(\w+)\s*(?:\(\d+\))?\s*years?', we, re.I) or re.search(r'(\d+)\s*\+?\s*years?', we, re.I)
+    if not m: return 0
+    v = m.group(1).lower()
+    return int(v) if v.isdigit() else WORDS.get(v, 0)
+
+def langs_split(t):
+    """(required, desirable) languages. Sentences that only list the UN working/official languages are skipped."""
+    req, des = [], []
+    for sent in re.split(r'(?<=[.;])\s+', t):
+        if re.search(r'working languages|official languages', sent, re.I): continue
+        soft = re.search(r'desirable|an asset|advantage|preferred|plus', sent, re.I)
+        for name in ['English','French','Spanish','Arabic','Russian','Chinese','Portuguese']:
+            if re.search(name, sent) and name not in req and name not in des:
+                (des if soft else req).append(name)
+    if not req and des: req.append(des.pop(0))
+    return req, des
+
+def langs(t):
+    out = []
+    for name in ['English','French','Spanish','Arabic','Russian','Chinese','Portuguese']:
+        if re.search(name, t): out.append(name)
+    return ', '.join(out)
+
+def transform(L):
+    jobs, unknown = [], collections.Counter()
+    for j in L:
+        s = sections(j.get('jobDescription'))
+        city_raw = (j['dutyStation'][0]['description'] if j['dutyStation'] else 'Unknown').strip()
+        country, region = CITY.get(city_raw.upper(), (None, None))
+        if not country: unknown[city_raw] += 1; country, region = 'Unknown', 'Unknown'
+        grade = j['jobLevel']; base = base_level(grade)
+        req_txt = ' '.join(s.get(k, '') for k in ('Education', 'Work Experience', 'Job - Specific Qualification', 'Qualifications/special skills'))
+        resp = s.get('Responsibilities') or s.get('Duties and Responsibilities', '')
+        found = []
+        for k, rx in SKRE.items():
+            mreq = rx.search(req_txt); mresp = rx.search(resp)
+            if not (mreq or mresp): continue
+            lvl = base
+            if mreq:
+                # look at the sentence it sits in: desirable/asset lowers the bar, required raises the core skill
+                st = req_txt.rfind('.', 0, mreq.start()) + 1; en = req_txt.find('.', mreq.end()); sent = req_txt[st:en if en > 0 else None]
+                if re.search(r'desirable|an asset|advantage', sent, re.I): lvl = max(1, base - 1)
+                elif re.search(r'required|is required|must', sent, re.I): lvl = min(4, base + 1)
+            hits = len(rx.findall(resp)) + 2 * len(rx.findall(req_txt))
+            found.append((hits, k, lvl))
+        found.sort(key=lambda x: -x[0])
+        found = found[:7]
+        city = city_raw.title().replace('Fo ', 'Field office ').replace('Hq ', 'HQ ')
+        jobs.append({
+            'id': str(j['jobId']), 'title': j['jobTitle'], 'org': org(j['dept']['name']), 'orgFull': j['dept']['name'],
+            'city': city, 'country': country, 'region': region, 'grade': grade, 'cat': category(j),
+            'network': (j.get('jn') or {}).get('name') or 'Not stated', 'family': (j.get('jf') or {}).get('Name') or '',
+            'posted': j['startDate'][:10], 'deadline': j['endDate'][:10],
+            'edu': (s.get('Education') or s.get('Qualifications/special skills', ''))[:220], 'exp': years(s.get('Work Experience') or s.get('Qualifications/special skills', '')), 'lang': langs(s.get('Languages', '')),
+            'langReq': langs_split(s.get('Languages', ''))[0], 'langDes': langs_split(s.get('Languages', ''))[1],
+            'skills': [f[1] for f in found], 'req': [f[2] for f in found],
+            'sum': (resp or s.get('Org. Setting and Reporting', ''))[:420],
+            'url': f"https://careers.un.org/jobSearchDescription/{j['jobId']}?language=en",
+        'work': work_type(s.get('Work Location', '')),
+        })
+    return jobs, unknown
+
+LV = ['', 'Beginner', 'Intermediate', 'Advanced', 'Expert']
+
+def write(jobs, raw_total):
+    os.makedirs(OUT_DIR, exist_ok=True)
+    today = datetime.date.today().isoformat()
+    jobs = [j for j in jobs if j['deadline'] >= today]
+    json.dump(jobs, open(os.path.join(OUT_DIR, 'jobs.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(OUT_DIR, 'jobs.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow(['job_id','title','organization','organization_full','duty_station','country','region','grade','grade_category','job_network','job_family','posted_date','deadline','url'])
+        for j in jobs: w.writerow([j['id'],j['title'],j['org'],j['orgFull'],j['city'],j['country'],j['region'],j['grade'],j['cat'],j['network'],j['family'],j['posted'],j['deadline'],j['url']])
+    with open(os.path.join(OUT_DIR, 'job_details.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow(['job_id','summary','education','min_years_experience','languages'])
+        for j in jobs: w.writerow([j['id'],j['sum'],j['edu'],j['exp'],j['lang']])
+    with open(os.path.join(OUT_DIR, 'job_skills.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow(['job_id','skill','required_level','required_level_name'])
+        for j in jobs:
+            for s, l in zip(j['skills'], j['req']): w.writerow([j['id'], s, l, LV[l]])
+    meta = {'updated': today, 'jobs': len(jobs), 'sources': [{'name': 'UN Careers', 'url': 'https://careers.un.org', 'jobs': len(jobs)}]}
+    json.dump(meta, open(os.path.join(OUT_DIR, 'meta.json'), 'w'), indent=1)
+    return meta
+
+if __name__ == '__main__':
+    limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    raw = fetch_all(limit)
+    jobs, unknown = transform(raw)
+    if unknown: print('Duty stations with no country yet (add them to CITY):', dict(unknown))
+    print(write(jobs, len(raw)))
