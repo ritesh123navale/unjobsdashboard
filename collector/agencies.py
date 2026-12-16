@@ -25,7 +25,6 @@ WORKDAY = [
 ORACLE = [
     # (org, full name, host, site number). One Oracle site can carry several agencies.
     ('UNDP', 'United Nations Development Programme', 'https://estm.fa.em2.oraclecloud.com', 'CX_1'),
-    ('WHO', 'World Health Organization', 'https://estm.fa.em2.oraclecloud.com', 'CX_10001'),
 ]
 
 
@@ -42,28 +41,35 @@ def _req(url, data=None, headers=None, tries=5):
             print(f'  {url[:110]} attempt {attempt + 1} failed: {e}', file=sys.stderr)
             code = getattr(e, 'code', 0)
             if code in (400, 401, 403, 404): break
-            time.sleep((30 if code == 429 else 4) * (attempt + 1))  # 429 = too many requests: back off longer
+            time.sleep((15 if code == 429 else 4) * (attempt + 1))  # 429 = too many requests: back off longer
     raise RuntimeError(f'could not fetch {url[:110]}')
 
 
 # ---- helpers shared by all agencies --------------------------------------------
-GRADE_RX = re.compile(r'\b(USG|ASG|D-?[12]|P-?[1-7]|G-?[1-7]|GS-?[1-7]|NO-?[A-E]|NO[A-E]|FS-?[4-7]|SB-?[1-5]|LICA[- ]?\d{1,2}|NPSA[- ]?\d{1,2}|IPSA[- ]?\d{1,2}|PR[1-6]|NB[1-5]|IICA[- ]?\d)\b', re.I)
+GRADE_RX = re.compile(r'(?<![A-Za-z0-9])(USG|ASG|D-?[12]|P-?[1-7]|G-?[1-7]|GS-?[1-7]|NO-?[A-E]|NO[A-E]|FS-?[4-7]|SB-?[1-5]|LICA[- ]?\d{1,2}|NPSA[- ]?\d{1,2}|IPSA[- ]?\d{1,2}|PR[1-6]|NB[1-5]|IICA[- ]?\d|SC[- ]?\d{1,2}|CST[- ]?(?:IV|I{1,3}|[1-4]))\b', re.I)
+
+ROMAN = {'I': '1', 'II': '2', 'III': '3', 'IV': '4'}
 
 def grade_from(*texts):
     for t in texts:
+        m = re.search(r'service contract\W+level\W*(\d{1,2})', t or '', re.I)
+        if m: return f'SC-{m.group(1)}'
         m = GRADE_RX.search(t or '')
         if m:
             g = m.group(1).upper().replace(' ', '-')
             g = re.sub(r'^(NO)-?([A-E])$', r'NO-\2', g)
             g = re.sub(r'^(GS)-?(\d)$', r'G-\2', g)
             g = re.sub(r'^([DPGF]S?|SB)-?(\d)$', r'\1-\2', g)
-            g = re.sub(r'^(LICA|NPSA|IPSA|IICA)-?(\d+)$', r'\1-\2', g)
+            g = re.sub(r'^(LICA|NPSA|IPSA|IICA|SC)-?(\d+)$', r'\1-\2', g)
+            g = re.sub(r'^CST-?(IV|I{1,3}|\d)$', lambda m: 'CST-' + ROMAN.get(m.group(1), m.group(1)), g)
             return g
     return ''
 
 def category_from(grade, title, extra=''):
     t = f'{title} {extra}'.lower()
-    if re.search(r'\binterns?(hip)?s?\b', t): return 'Intern'
+    if re.search(r'\binterns?(hip)?s?\b|stagiai?re|pasant', t): return 'Intern'
+    if grade.startswith('CST'): return 'Consultant'
+    if grade.startswith('SC-'): return 'Service contract'
     if re.search(r'consultan|individual contract|\bic\b', t) or grade.startswith(('IICA', 'LICA', 'IPSA', 'NPSA')):
         return 'Consultant' if 'consult' in t or grade.startswith(('IICA', 'LICA')) else 'Personnel service agreement'
     if re.search(r'volunteer', t): return 'Volunteer'
@@ -207,15 +213,3 @@ def _run(jobs, report, org, full, host, fn, args, limit):
         report.append({'name': f'{org} careers', 'url': host, 'jobs': 0, 'error': str(e)[:200]})
     return jobs, report
 
-
-def discover_oracle_sites(host='https://estm.fa.em2.oraclecloud.com', sites=None):
-    """One-off helper: list which Oracle career sites on a host have open jobs (prints site, count, sample titles)."""
-    for s in sites or [f'CX_{n}' for n in list(range(1, 21)) + list(range(10000, 10011))]:
-        try:
-            d = _req(f'{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true'
-                     f'&finder=findReqs;siteNumber={s},limit=3,offset=0', tries=1)
-            it = (d.get('items') or [{}])[0]
-            print('SITE', s, it.get('TotalJobsCount'), [r.get('Title') for r in it.get('requisitionList') or []])
-        except Exception as e:
-            print('SITE', s, 'error', str(e)[:80])
-        time.sleep(PAUSE)

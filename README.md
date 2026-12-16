@@ -1,6 +1,6 @@
 # UN Jobs Explorer
 
-A free, public dashboard of open UN jobs, refreshed every week: the UN Secretariat (careers.un.org) plus agencies that run their own careers sites (WFP, UNHCR, UNDP, WHO so far).
+A free, public dashboard of open UN jobs, refreshed every week: the UN Secretariat (careers.un.org) plus agencies that run their own careers sites (WFP, UNDP and UNHCR so far).
 
 - **Filter like a Power BI report:** work type (remote, hybrid, on site), region and country, skill area and skill, organization, grade, job network, expiry date, days left and experience.
 - **Match jobs to yourself:** pick your skills and level, or upload a resume (PDF, Word or text). The resume is read inside your browser and is never uploaded or stored.

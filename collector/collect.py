@@ -317,7 +317,6 @@ def write(jobs, sources):
     return meta
 
 if __name__ == '__main__':
-    if os.environ.get('DISCOVER', '1') == '1': agencies.discover_oracle_sites()  # TEMP: remove before merge
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
     raw = fetch_all(limit)
     jobs, unknown = transform(raw)
