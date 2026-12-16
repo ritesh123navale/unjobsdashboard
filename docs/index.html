@@ -228,7 +228,7 @@ const SK_CAT=s=>/python|sql|power bi|excel|sap|javascript|azure|devops|gis|stata
 const DIMS=[["work","Work type (remote / on site)"],["org","Organization"],["cat","Grade category"],["grade","Grade"],["network","Job network"]];
 const TREES=[["country","Region and country"],["skill","Skill area and skill"]];
 const F={};DIMS.concat(TREES).forEach(d=>F[d[0]]=new Set());
-const OPEN=new Set(['work']),SKOPEN=new Set();
+const OPEN=new Set(),SKOPEN=new Set();
 const AREAS={'Data and technology':['Data analysis','Statistics','Research','Information management','GIS','Database management','Excel','Power BI','Tableau','Python','R','SQL','Software development','Cybersecurity','ICT','Umoja/ERP','Machine learning'],
 'Management and coordination':['Project management','Programme management','M&E','Evaluation','Coordination','Capacity building','Risk management','Event management'],
 'Finance and operations':['Budget management','Finance','Accounting','Audit','Procurement','Supply chain','Human resources','Administration','Security management','Engineering'],
@@ -271,7 +271,7 @@ function salTable(){const n=g=>J.filter(j=>salInfo(j).g===g).length;
    ['CON','Consultant / individual contractor','Per contract','Per contract',n('CON')],['I','Intern','Usually unpaid','',n('I')],['LOCAL','UNRWA area staff','UNRWA scale','',n('LOCAL')],['OTHER','Other scales (e.g. technical cooperation, UPU)','See posting','',n('OTHER')]]);
   $('st').innerHTML=rows.map(([g,r,a,b,c])=>`<tr data-g="${g}"><td data-l="Grade"><b>${esc(g)}</b></td><td data-l="Typical role">${esc(r)}</td><td data-l="Step I" class="num">${esc(a)}</td><td data-l="Top step" class="num">${esc(b)}</td><td data-l="Open jobs" class="num">${c}</td></tr>`).join('')}
 const LANGS=['English','French','Spanish','Arabic','Russian','Chinese','Portuguese'];
-let MYLANG=new Set(['English']);
+let MYLANG=new Set();
 const myYears=()=>{const v=$('yrs').value;return v===''?null:+v};
 const score=j=>{const m=mineMap();let got=0,max=0;
   const st=j.skills.map((s,i)=>{const w=i<3?2:1;max+=w;
@@ -283,12 +283,14 @@ const score=j=>{const m=mineMap();let got=0,max=0;
   const y=myYears();let ex=null,flags=[];
   if(y!==null){ex=!j.exp?1:Math.min(1,(y/j.exp)**1.5);if(j.exp&&y<j.exp/2)flags.push(`asks for ${j.exp} years`);if((j.cat==='Intern'&&y>=4)||(j.exp<=2&&y>=j.exp+10)){ex=.5;flags.push(j.cat==='Intern'?'internship':'junior role')}}
   const req=j.langReq||[],des=j.langDes||[];
-  const rq=req.length?req.filter(l=>MYLANG.has(l)).length/req.length:1;
-  const ln=des.length?.85*rq+.15*des.filter(l=>MYLANG.has(l)).length/des.length:rq;
-  req.filter(l=>!MYLANG.has(l)).forEach(l=>flags.push(`needs ${l}`));
-  let pct=ex===null?(.6*sk+.15*ln)/.75:.6*sk+.25*ex+.15*ln;
+  let ln=null;
+  if(MYLANG.size){const rq=req.length?req.filter(l=>MYLANG.has(l)).length/req.length:1;
+    ln=des.length?.85*rq+.15*des.filter(l=>MYLANG.has(l)).length/des.length:rq;
+    req.filter(l=>!MYLANG.has(l)).forEach(l=>flags.push(`needs ${l}`))}
+  const parts=[[.6,sk],[.25,ex],[.15,ln]].filter(x=>x[1]!==null);
+  let pct=parts.reduce((a,[w,v])=>a+w*v,0)/parts.reduce((a,[w])=>a+w,0);
   if(flags.length)pct=Math.min(pct,.6);
-  return {st,pct:Math.round(100*pct),sk:Math.round(100*sk),ex:ex===null?null:Math.round(100*ex),ln:Math.round(100*ln),flags}};
+  return {st,pct:Math.round(100*pct),sk:Math.round(100*sk),ex:ex===null?null:Math.round(100*ex),ln:ln===null?null:Math.round(100*ln),flags}};
 function langBoxes(){$('mylang').innerHTML=LANGS.map(l=>`<label><input type="checkbox" data-lang="${l}" ${MYLANG.has(l)?'checked':''}>${l}</label>`).join('')}
 function mySkills(){
   $('mysk').innerHTML=MY.map(([s,l],i)=>`<span class="my">${esc(s)}${canon(s)!==s?` <small style="color:var(--mute)">= ${esc(canon(s))}</small>`:''}<select data-i="${i}" aria-label="Level for ${esc(s)}">${LV.slice(1).map((n,k)=>`<option value="${k+1}" ${k+1===l?'selected':''}>${n}</option>`).join('')}</select><button data-x="${i}" aria-label="Remove ${esc(s)}">×</button></span>`).join('')||'<div class="start"><b>Start here:</b> add your skills above with your level, or upload your resume, to see how well you match each job. Until then the list shows every job, closing soonest first.</div>';
@@ -381,7 +383,7 @@ function render(){
   cols('c-week',Object.entries(wk));
   skillTree(R);
   const M=R.map(j=>({j,...score(j)})).sort((a,b)=>has?b.pct-a.pct||a.j.days-b.j.days:a.j.days-b.j.days);
-  $('mt').innerHTML=M.length?M.map(({j,st,pct,sk,ex,ln,flags})=>`<tr><td data-l="Match">${!has?'<span class="brk">Add skills to score</span>':`<div><span class="meter"><i><b style="width:${pct}%"></b></i>${pct}%</span><span class="brk">Skills ${sk} · Exp ${ex===null?'–':ex} · Lang ${ln}</span>${flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</div>`}</td><td data-l="Title"><a href="${esc(j.url)}">${esc(j.title)}</a></td><td data-l="Organization">${esc(j.org)}</td><td data-l="Duty station">${esc(j.city)}</td><td data-l="Grade">${esc(j.grade)}</td><td data-l="Salary">${salCell(j)}</td><td data-l="Deadline" class="${j.days<=7?'soon':''}">${fmt(j.deadline)}</td><td data-l="Skills" class="skl">${j.skills.map((s,i)=>`<span class="pill ${has?st[i]:''}" title="${st[i]==='miss'?'You do not have this skill. ':''}Needs ${LV[j.req[i]]}">${esc(s)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No jobs match these filters.</td></tr>';
+  $('mt').innerHTML=M.length?M.map(({j,st,pct,sk,ex,ln,flags})=>`<tr><td data-l="Match">${!has?'<span class="brk">Add skills to score</span>':`<div><span class="meter"><i><b style="width:${pct}%"></b></i>${pct}%</span><span class="brk">Skills ${sk} · Exp ${ex===null?'–':ex} · Lang ${ln===null?'–':ln}</span>${flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</div>`}</td><td data-l="Title"><a href="${esc(j.url)}">${esc(j.title)}</a></td><td data-l="Organization">${esc(j.org)}</td><td data-l="Duty station">${esc(j.city)}</td><td data-l="Grade">${esc(j.grade)}</td><td data-l="Salary">${salCell(j)}</td><td data-l="Deadline" class="${j.days<=7?'soon':''}">${fmt(j.deadline)}</td><td data-l="Skills" class="skl">${j.skills.map((s,i)=>`<span class="pill ${has?st[i]:''}" title="${st[i]==='miss'?'You do not have this skill. ':''}Needs ${LV[j.req[i]]}">${esc(s)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No jobs match these filters.</td></tr>';
   $('jt').innerHTML=R.map(j=>`<tr><td data-l="job_id" class="num">${j.id}</td><td data-l="Title">${esc(j.title)}</td><td data-l="Organization" title="${esc(j.orgFull)}">${esc(j.org)}</td><td data-l="Duty station">${esc(j.city)}</td><td data-l="Country">${esc(j.country)}</td><td data-l="Region">${esc(j.region)}</td><td data-l="Grade">${esc(j.grade)}</td><td data-l="Salary">${salCell(j)}</td><td data-l="Category">${esc(j.cat)}</td><td data-l="Job network">${esc(j.network)}</td><td data-l="Posted" class="num">${j.posted}</td><td data-l="Deadline" class="num">${j.deadline}</td><td data-l="Days left" class="num ${j.days<=7?'soon':''}">${j.days}</td><td data-l="URL"><a href="${esc(j.url)}">careers.un.org</a></td></tr>`).join('');
   $('dt').innerHTML=R.map(j=>`<tr><td data-l="job_id" class="num">${j.id}</td><td data-l="Summary">${esc(j.sum)}</td><td data-l="Education">${esc(j.edu)}</td><td data-l="Years exp." class="num">${j.exp}</td><td data-l="Languages">${esc((j.langReq||[]).join(", ")||"Not stated")}${(j.langDes||[]).length?` <small style="color:var(--mute)">(desirable: ${esc(j.langDes.join(", "))})</small>`:""}</td><td data-l="Skills">${j.skills.map((s,i)=>`<span class="pill" title="${SK_CAT(s)}">${esc(s)} · ${LV[j.req[i]]}</span>`).join('')}</td><td data-l="Apply at"><a href="${esc(j.url)}">Apply on UN Careers</a></td></tr>`).join('');
 }
