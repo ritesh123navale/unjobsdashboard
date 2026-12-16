@@ -1,4 +1,25 @@
 ﻿job_id,skill,required_level,required_level_name
+290488,Supply chain,3,Advanced
+290488,Stakeholder engagement,2,Intermediate
+290488,Education,3,Advanced
+290488,Statistics,2,Intermediate
+290488,Report writing,2,Intermediate
+290488,Accounting,2,Intermediate
+290488,Procurement,2,Intermediate
+290535,Humanitarian affairs,3,Advanced
+290535,Policy analysis,2,Intermediate
+290535,Resource mobilization,1,Beginner
+290535,Communications,1,Beginner
+290535,Report writing,2,Intermediate
+290535,Finance,2,Intermediate
+290535,Stakeholder engagement,1,Beginner
+290239,Finance,3,Advanced
+290239,Budget management,2,Intermediate
+290239,Umoja/ERP,3,Advanced
+290239,Coordination,2,Intermediate
+290239,Accounting,2,Intermediate
+290239,Excel,2,Intermediate
+290239,Human resources,2,Intermediate
 290456,Translation,2,Intermediate
 290456,Trade,2,Intermediate
 290456,Communications,2,Intermediate
@@ -6,17 +27,32 @@
 290456,Media relations,2,Intermediate
 290456,Social media,2,Intermediate
 290456,Editing,2,Intermediate
-288536,Economics,4,Expert
-288536,Policy analysis,4,Expert
-288536,Finance,4,Expert
-288536,Research,4,Expert
-288536,Law,4,Expert
-288536,Resource mobilization,4,Expert
-288536,Capacity building,4,Expert
+290442,Political affairs,1,Beginner
+290442,Education,1,Beginner
+290442,Public health,2,Intermediate
+287627,Human resources,4,Expert
+287627,Umoja/ERP,4,Expert
+287627,Finance,4,Expert
+287627,Accounting,4,Expert
+287627,Law,4,Expert
+287627,Coordination,3,Advanced
+287627,Statistics,3,Advanced
+289784,Translation,3,Advanced
+289784,Economics,1,Beginner
+289784,Data analysis,1,Beginner
+289784,Research,2,Intermediate
+289784,Finance,2,Intermediate
 290475,Supply chain,3,Advanced
 290475,Capacity building,1,Beginner
 290475,Database management,2,Intermediate
 290475,Education,3,Advanced
+289369,Environment,3,Advanced
+289369,Data analysis,1,Beginner
+289369,Policy analysis,3,Advanced
+289369,Stakeholder engagement,2,Intermediate
+289369,Programme management,3,Advanced
+289369,Evaluation,2,Intermediate
+289369,Law,3,Advanced
 289228,Finance,1,Beginner
 289228,Coordination,2,Intermediate
 289228,Environment,2,Intermediate
@@ -24,37 +60,13 @@
 289228,Programme management,2,Intermediate
 289228,Accounting,1,Beginner
 289228,Capacity building,1,Beginner
-290442,Political affairs,1,Beginner
-290442,Education,1,Beginner
-290442,Public health,2,Intermediate
-288979,Statistics,4,Expert
-288979,Economics,4,Expert
-288979,Budget management,4,Expert
-288979,Human resources,4,Expert
-288979,Gender,4,Expert
-288979,Communications,4,Expert
-288979,Coordination,4,Expert
-290324,Climate change,2,Intermediate
-290324,Stakeholder engagement,2,Intermediate
-290324,Engineering,3,Advanced
-289971,Coordination,1,Beginner
-289971,Stakeholder engagement,1,Beginner
-289971,Resource mobilization,1,Beginner
-289971,Sustainable development,1,Beginner
-289971,Finance,1,Beginner
-289971,Education,2,Intermediate
-289971,Research,1,Beginner
-289669,Communications,2,Intermediate
-289669,Social media,1,Beginner
-289669,Excel,1,Beginner
-289669,Education,1,Beginner
-290361,Communications,1,Beginner
-290361,Social media,1,Beginner
-290361,Coordination,1,Beginner
-290361,Sustainable development,1,Beginner
-290361,Stakeholder engagement,1,Beginner
-290361,Education,2,Intermediate
-290361,Report writing,1,Beginner
+290458,Communications,3,Advanced
+290458,Coordination,2,Intermediate
+290458,Budget management,3,Advanced
+290458,Capacity building,3,Advanced
+290458,ICT,3,Advanced
+290458,Human resources,3,Advanced
+290458,Political affairs,3,Advanced
 290466,Trade,2,Intermediate
 290466,Finance,2,Intermediate
 290466,Communications,2,Intermediate
@@ -68,20 +80,20 @@
 290200,Economics,2,Intermediate
 290200,Social media,1,Beginner
 290200,Sustainable development,1,Beginner
-287627,Human resources,4,Expert
-287627,Umoja/ERP,4,Expert
-287627,Finance,4,Expert
-287627,Accounting,4,Expert
-287627,Law,4,Expert
-287627,Coordination,3,Advanced
-287627,Statistics,3,Advanced
-289134,Gender,3,Advanced
-289134,Human rights,2,Intermediate
-289134,Law,2,Intermediate
-289134,Stakeholder engagement,1,Beginner
-289134,Policy analysis,2,Intermediate
-289134,Humanitarian affairs,2,Intermediate
-289134,Economics,2,Intermediate
+290464,Trade,2,Intermediate
+290464,Stakeholder engagement,1,Beginner
+290464,Coordination,2,Intermediate
+290464,Gender,2,Intermediate
+290464,Communications,2,Intermediate
+290464,Economics,2,Intermediate
+290464,Investment,1,Beginner
+288979,Statistics,4,Expert
+288979,Economics,4,Expert
+288979,Budget management,4,Expert
+288979,Human resources,4,Expert
+288979,Gender,4,Expert
+288979,Communications,4,Expert
+288979,Coordination,4,Expert
 289779,Trade,1,Beginner
 289779,Economics,1,Beginner
 289779,Excel,1,Beginner
@@ -96,60 +108,31 @@
 290326,Gender,1,Beginner
 290326,Communications,1,Beginner
 290326,Python,1,Beginner
-289676,Communications,2,Intermediate
-289676,Social media,1,Beginner
-289676,Data analysis,1,Beginner
-289676,Coordination,1,Beginner
-289676,Education,1,Beginner
-289676,Stakeholder engagement,1,Beginner
-290239,Finance,3,Advanced
-290239,Budget management,2,Intermediate
-290239,Umoja/ERP,3,Advanced
-290239,Coordination,2,Intermediate
-290239,Accounting,2,Intermediate
-290239,Excel,2,Intermediate
-290239,Human resources,2,Intermediate
-290495,GIS,2,Intermediate
-290240,Finance,3,Advanced
-290240,Budget management,3,Advanced
-290240,Umoja/ERP,1,Beginner
-290240,Procurement,3,Advanced
-290240,Human resources,3,Advanced
-290240,Stakeholder engagement,1,Beginner
-290240,Coordination,1,Beginner
-290464,Trade,2,Intermediate
-290464,Stakeholder engagement,1,Beginner
-290464,Coordination,2,Intermediate
-290464,Gender,2,Intermediate
-290464,Communications,2,Intermediate
-290464,Economics,2,Intermediate
-290464,Investment,1,Beginner
-289471,Capacity building,2,Intermediate
-289471,Public health,2,Intermediate
-289471,Social media,2,Intermediate
-289471,Resource mobilization,2,Intermediate
-289471,Education,2,Intermediate
-290488,Supply chain,3,Advanced
-290488,Stakeholder engagement,2,Intermediate
-290488,Education,3,Advanced
-290488,Statistics,2,Intermediate
-290488,Report writing,2,Intermediate
-290488,Accounting,2,Intermediate
-290488,Procurement,2,Intermediate
-290445,Translation,2,Intermediate
-290445,Trade,2,Intermediate
-290445,Communications,2,Intermediate
-290445,Gender,2,Intermediate
-290445,Media relations,2,Intermediate
-290445,Social media,2,Intermediate
-290445,Editing,2,Intermediate
-289888,Coordination,3,Advanced
-289888,Supply chain,3,Advanced
-289888,Administration,1,Beginner
-289888,Data analysis,1,Beginner
-289888,Communications,1,Beginner
-289888,Stakeholder engagement,1,Beginner
-289888,Education,3,Advanced
+290169,Evaluation,3,Advanced
+290169,Climate change,2,Intermediate
+290169,Stakeholder engagement,2,Intermediate
+290169,Environment,3,Advanced
+290169,Policy analysis,2,Intermediate
+290169,Coordination,2,Intermediate
+290169,Investment,2,Intermediate
+289971,Coordination,1,Beginner
+289971,Stakeholder engagement,1,Beginner
+289971,Resource mobilization,1,Beginner
+289971,Sustainable development,1,Beginner
+289971,Finance,1,Beginner
+289971,Education,2,Intermediate
+289971,Research,1,Beginner
+289134,Gender,3,Advanced
+289134,Human rights,2,Intermediate
+289134,Law,2,Intermediate
+289134,Stakeholder engagement,1,Beginner
+289134,Policy analysis,2,Intermediate
+289134,Humanitarian affairs,2,Intermediate
+289134,Economics,2,Intermediate
+289669,Communications,2,Intermediate
+289669,Social media,1,Beginner
+289669,Excel,1,Beginner
+289669,Education,1,Beginner
 290461,Social media,1,Beginner
 290461,Communications,1,Beginner
 290461,Software development,1,Beginner
@@ -164,6 +147,33 @@
 289685,Policy analysis,4,Expert
 289685,Communications,4,Expert
 289685,Evaluation,2,Intermediate
+289888,Coordination,3,Advanced
+289888,Supply chain,3,Advanced
+289888,Administration,1,Beginner
+289888,Data analysis,1,Beginner
+289888,Communications,1,Beginner
+289888,Stakeholder engagement,1,Beginner
+289888,Education,3,Advanced
+290463,Supply chain,3,Advanced
+290463,Policy analysis,2,Intermediate
+290463,Coordination,4,Expert
+290463,Programme management,3,Advanced
+290463,Translation,3,Advanced
+290463,Audit,3,Advanced
+290445,Translation,2,Intermediate
+290445,Trade,2,Intermediate
+290445,Communications,2,Intermediate
+290445,Gender,2,Intermediate
+290445,Media relations,2,Intermediate
+290445,Social media,2,Intermediate
+290445,Editing,2,Intermediate
+290361,Communications,1,Beginner
+290361,Social media,1,Beginner
+290361,Coordination,1,Beginner
+290361,Sustainable development,1,Beginner
+290361,Stakeholder engagement,1,Beginner
+290361,Education,2,Intermediate
+290361,Report writing,1,Beginner
 290046,Communications,3,Advanced
 290046,Coordination,1,Beginner
 290046,Economics,2,Intermediate
@@ -171,19 +181,18 @@
 290046,Stakeholder engagement,2,Intermediate
 290046,Media relations,3,Advanced
 290046,Social media,2,Intermediate
-290458,Communications,3,Advanced
-290458,Coordination,2,Intermediate
-290458,Budget management,3,Advanced
-290458,Capacity building,3,Advanced
-290458,ICT,3,Advanced
-290458,Human resources,3,Advanced
-290458,Political affairs,3,Advanced
-290463,Supply chain,3,Advanced
-290463,Policy analysis,2,Intermediate
-290463,Coordination,4,Expert
-290463,Programme management,3,Advanced
-290463,Translation,3,Advanced
-290463,Audit,3,Advanced
+290240,Finance,3,Advanced
+290240,Budget management,3,Advanced
+290240,Umoja/ERP,1,Beginner
+290240,Procurement,3,Advanced
+290240,Human resources,3,Advanced
+290240,Stakeholder engagement,1,Beginner
+290240,Coordination,1,Beginner
+289471,Capacity building,2,Intermediate
+289471,Public health,2,Intermediate
+289471,Social media,2,Intermediate
+289471,Resource mobilization,2,Intermediate
+289471,Education,2,Intermediate
 290340,Human rights,2,Intermediate
 290340,Data analysis,1,Beginner
 290340,Capacity building,3,Advanced
@@ -191,28 +200,16 @@
 290340,Law,2,Intermediate
 290340,Political affairs,2,Intermediate
 290340,Economics,2,Intermediate
-290535,Humanitarian affairs,3,Advanced
-290535,Policy analysis,2,Intermediate
-290535,Resource mobilization,1,Beginner
-290535,Communications,1,Beginner
-290535,Report writing,2,Intermediate
-290535,Finance,2,Intermediate
-290535,Stakeholder engagement,1,Beginner
-288537,Supply chain,3,Advanced
-288537,Stakeholder engagement,2,Intermediate
-288537,Umoja/ERP,1,Beginner
-288537,Data analysis,3,Advanced
-288537,Coordination,2,Intermediate
-288537,Policy analysis,2,Intermediate
-288537,Accounting,2,Intermediate
-289784,Translation,3,Advanced
-289784,Economics,1,Beginner
-289784,Data analysis,1,Beginner
-289784,Research,2,Intermediate
-289784,Finance,2,Intermediate
-290300,Education,3,Advanced
-290300,Stakeholder engagement,2,Intermediate
-290300,Database management,2,Intermediate
+288536,Economics,4,Expert
+288536,Policy analysis,4,Expert
+288536,Finance,4,Expert
+288536,Research,4,Expert
+288536,Law,4,Expert
+288536,Resource mobilization,4,Expert
+288536,Capacity building,4,Expert
+290324,Climate change,2,Intermediate
+290324,Stakeholder engagement,2,Intermediate
+290324,Engineering,3,Advanced
 290267,Disaster risk reduction,3,Advanced
 290267,Statistics,3,Advanced
 290267,Stakeholder engagement,3,Advanced
@@ -234,6 +231,15 @@
 289849,Data analysis,1,Beginner
 289849,Communications,2,Intermediate
 289849,Editing,2,Intermediate
+289676,Communications,2,Intermediate
+289676,Social media,1,Beginner
+289676,Data analysis,1,Beginner
+289676,Coordination,1,Beginner
+289676,Education,1,Beginner
+289676,Stakeholder engagement,1,Beginner
+290300,Education,3,Advanced
+290300,Stakeholder engagement,2,Intermediate
+290300,Database management,2,Intermediate
 290121,Human rights,3,Advanced
 290121,Law,3,Advanced
 290121,Human resources,2,Intermediate
@@ -241,13 +247,7 @@
 290121,Political affairs,3,Advanced
 290121,Coordination,2,Intermediate
 290121,Research,2,Intermediate
-290169,Evaluation,3,Advanced
-290169,Climate change,2,Intermediate
-290169,Stakeholder engagement,2,Intermediate
-290169,Environment,3,Advanced
-290169,Policy analysis,2,Intermediate
-290169,Coordination,2,Intermediate
-290169,Investment,2,Intermediate
+290495,GIS,2,Intermediate
 290507,Budget management,2,Intermediate
 290507,Finance,2,Intermediate
 290507,Stakeholder engagement,2,Intermediate
@@ -255,13 +255,13 @@
 290507,Audit,2,Intermediate
 290507,Tableau,2,Intermediate
 290507,Umoja/ERP,2,Intermediate
-289369,Environment,3,Advanced
-289369,Data analysis,1,Beginner
-289369,Policy analysis,3,Advanced
-289369,Stakeholder engagement,2,Intermediate
-289369,Programme management,3,Advanced
-289369,Evaluation,2,Intermediate
-289369,Law,3,Advanced
+288537,Supply chain,3,Advanced
+288537,Stakeholder engagement,2,Intermediate
+288537,Umoja/ERP,1,Beginner
+288537,Data analysis,3,Advanced
+288537,Coordination,2,Intermediate
+288537,Policy analysis,2,Intermediate
+288537,Accounting,2,Intermediate
 290363,Supply chain,3,Advanced
 290363,Coordination,3,Advanced
 290363,Political affairs,2,Intermediate
@@ -290,13 +290,6 @@
 289472,Software development,3,Advanced
 289472,Education,3,Advanced
 289472,Evaluation,2,Intermediate
-290141,Capacity building,1,Beginner
-290141,Crime prevention,1,Beginner
-290141,Stakeholder engagement,2,Intermediate
-290141,Coordination,2,Intermediate
-290141,Report writing,1,Beginner
-290141,Communications,2,Intermediate
-290141,Evaluation,2,Intermediate
 290217,Finance,2,Intermediate
 290217,Trade,1,Beginner
 290217,Accounting,2,Intermediate
@@ -304,6 +297,13 @@
 290217,Education,2,Intermediate
 290217,Statistics,1,Beginner
 290217,Sustainable development,1,Beginner
+288935,Sustainable development,4,Expert
+288935,Coordination,4,Expert
+288935,Policy analysis,4,Expert
+288935,Stakeholder engagement,4,Expert
+288935,Finance,4,Expert
+288935,Communications,4,Expert
+288935,Economics,4,Expert
 289499,Security management,3,Advanced
 289499,Coordination,2,Intermediate
 289499,Political affairs,3,Advanced
@@ -311,13 +311,6 @@
 289499,Education,3,Advanced
 289499,Policy analysis,2,Intermediate
 289499,Procurement,2,Intermediate
-290342,Budget management,2,Intermediate
-290342,Finance,3,Advanced
-290342,Human resources,3,Advanced
-290342,Umoja/ERP,1,Beginner
-290342,Accounting,3,Advanced
-290342,Excel,3,Advanced
-290342,Administration,3,Advanced
 290247,Education,3,Advanced
 290247,Research,1,Beginner
 290247,Data analysis,1,Beginner
@@ -325,13 +318,13 @@
 290247,Economics,1,Beginner
 290247,Statistics,2,Intermediate
 290247,Supply chain,2,Intermediate
-290227,Trade,1,Beginner
-290227,Research,1,Beginner
-290227,Report writing,2,Intermediate
-290227,Law,2,Intermediate
-290227,Education,2,Intermediate
-290227,Communications,1,Beginner
-290227,Social media,1,Beginner
+290342,Budget management,2,Intermediate
+290342,Finance,3,Advanced
+290342,Human resources,3,Advanced
+290342,Umoja/ERP,1,Beginner
+290342,Accounting,3,Advanced
+290342,Excel,3,Advanced
+290342,Administration,3,Advanced
 288690,Report writing,2,Intermediate
 288690,Education,2,Intermediate
 288690,Political affairs,1,Beginner
@@ -342,6 +335,20 @@
 290290,Excel,2,Intermediate
 290290,Education,2,Intermediate
 290290,Supply chain,1,Beginner
+289671,Education,3,Advanced
+289671,Data analysis,1,Beginner
+289671,Coordination,2,Intermediate
+289671,Event management,3,Advanced
+289671,Statistics,2,Intermediate
+289671,Report writing,2,Intermediate
+289671,Software development,2,Intermediate
+290141,Capacity building,1,Beginner
+290141,Crime prevention,1,Beginner
+290141,Stakeholder engagement,2,Intermediate
+290141,Coordination,2,Intermediate
+290141,Report writing,1,Beginner
+290141,Communications,2,Intermediate
+290141,Evaluation,2,Intermediate
 289734,Coordination,3,Advanced
 289734,Communications,1,Beginner
 289734,Data analysis,1,Beginner
@@ -356,20 +363,6 @@
 290349,Statistics,3,Advanced
 290349,Supply chain,3,Advanced
 290349,Communications,3,Advanced
-288935,Sustainable development,4,Expert
-288935,Coordination,4,Expert
-288935,Policy analysis,4,Expert
-288935,Stakeholder engagement,4,Expert
-288935,Finance,4,Expert
-288935,Communications,4,Expert
-288935,Economics,4,Expert
-289671,Education,3,Advanced
-289671,Data analysis,1,Beginner
-289671,Coordination,2,Intermediate
-289671,Event management,3,Advanced
-289671,Statistics,2,Intermediate
-289671,Report writing,2,Intermediate
-289671,Software development,2,Intermediate
 290223,Trade,1,Beginner
 290223,Law,2,Intermediate
 290223,Environment,2,Intermediate
@@ -379,6 +372,13 @@
 290223,Database management,1,Beginner
 290383,Education,3,Advanced
 290383,Media relations,2,Intermediate
+290291,Policy analysis,4,Expert
+290291,Coordination,3,Advanced
+290291,Budget management,4,Expert
+290291,Stakeholder engagement,3,Advanced
+290291,Economics,3,Advanced
+290291,Research,3,Advanced
+290291,Human resources,3,Advanced
 290370,Supply chain,3,Advanced
 290370,Coordination,3,Advanced
 290370,Political affairs,2,Intermediate
@@ -386,13 +386,6 @@
 290370,Project management,2,Intermediate
 290370,Finance,3,Advanced
 290370,Engineering,3,Advanced
-290332,Budget management,3,Advanced
-290332,Finance,3,Advanced
-290332,Umoja/ERP,3,Advanced
-290332,Data analysis,1,Beginner
-290332,Accounting,3,Advanced
-290332,Excel,1,Beginner
-290332,Political affairs,2,Intermediate
 290318,Human rights,3,Advanced
 290318,Law,2,Intermediate
 290318,Political affairs,3,Advanced
@@ -428,27 +421,6 @@
 290065,Accounting,3,Advanced
 290065,Administration,3,Advanced
 290065,Education,3,Advanced
-290232,Research,3,Advanced
-290232,Political affairs,3,Advanced
-290232,Policy analysis,2,Intermediate
-290232,Law,3,Advanced
-290232,Communications,2,Intermediate
-290232,Media relations,3,Advanced
-290232,Report writing,2,Intermediate
-287323,Accounting,4,Expert
-287323,Finance,3,Advanced
-287323,Audit,3,Advanced
-287323,Budget management,4,Expert
-287323,Report writing,4,Expert
-287323,Human resources,3,Advanced
-287323,Coordination,3,Advanced
-290362,Climate change,2,Intermediate
-290362,Coordination,2,Intermediate
-290362,Stakeholder engagement,2,Intermediate
-290362,Sustainable development,2,Intermediate
-290362,M&E,2,Intermediate
-290362,Evaluation,2,Intermediate
-290362,Policy analysis,2,Intermediate
 289972,Political affairs,1,Beginner
 289972,Policy analysis,1,Beginner
 289972,Law,1,Beginner
@@ -456,74 +428,13 @@
 289972,Education,2,Intermediate
 289972,Research,1,Beginner
 289972,Report writing,1,Beginner
-290389,Supply chain,3,Advanced
-290389,Coordination,1,Beginner
-290389,Data analysis,2,Intermediate
-290389,Law,2,Intermediate
-290389,Humanitarian affairs,1,Beginner
-290389,Engineering,2,Intermediate
-290389,Accounting,2,Intermediate
-290321,Economics,1,Beginner
-290321,Education,2,Intermediate
-290321,M&E,1,Beginner
-290321,Evaluation,1,Beginner
-290321,Social media,1,Beginner
-290321,Coordination,1,Beginner
-290321,Capacity building,1,Beginner
-284198,Software development,3,Advanced
-284198,Education,3,Advanced
-284198,Research,2,Intermediate
-284198,Capacity building,2,Intermediate
-284198,Engineering,2,Intermediate
-290350,Security management,4,Expert
-290350,Coordination,3,Advanced
-290350,Crime prevention,4,Expert
-290350,Risk management,3,Advanced
-290350,Political affairs,4,Expert
-290350,Disaster risk reduction,4,Expert
-290350,Data analysis,2,Intermediate
-290387,Supply chain,3,Advanced
-290387,Coordination,3,Advanced
-290387,Report writing,3,Advanced
-290387,Political affairs,1,Beginner
-290387,Project management,1,Beginner
-290387,Humanitarian affairs,3,Advanced
-290387,Capacity building,1,Beginner
-290306,Research,1,Beginner
-290306,Policy analysis,1,Beginner
-290306,Trade,1,Beginner
-290306,Report writing,1,Beginner
-290306,Education,2,Intermediate
-290306,Social media,1,Beginner
-290306,Sustainable development,1,Beginner
-290409,Climate change,1,Beginner
-290409,Sustainable development,1,Beginner
-290409,Policy analysis,1,Beginner
-290409,Environment,1,Beginner
-290409,Finance,1,Beginner
-290409,Communications,1,Beginner
-290409,Project management,1,Beginner
-290149,Political affairs,4,Expert
-290149,Coordination,4,Expert
-290149,Policy analysis,4,Expert
-290149,Law,4,Expert
-290149,Report writing,4,Expert
-290149,Communications,4,Expert
-290149,Editing,4,Expert
-290263,Crime prevention,3,Advanced
-290263,Law,3,Advanced
-290263,Research,3,Advanced
-290263,Policy analysis,3,Advanced
-290263,Finance,2,Intermediate
-290263,GIS,2,Intermediate
-290263,Trade,2,Intermediate
-290205,Law,1,Beginner
-290205,Research,1,Beginner
-290205,Policy analysis,1,Beginner
-290205,Environment,1,Beginner
-290205,Report writing,1,Beginner
-290205,Communications,1,Beginner
-290205,Editing,1,Beginner
+287323,Accounting,4,Expert
+287323,Finance,3,Advanced
+287323,Audit,3,Advanced
+287323,Budget management,4,Expert
+287323,Report writing,4,Expert
+287323,Human resources,3,Advanced
+287323,Coordination,3,Advanced
 290319,Disaster risk reduction,3,Advanced
 290319,Stakeholder engagement,1,Beginner
 290319,Policy analysis,2,Intermediate
@@ -531,6 +442,123 @@
 290319,Climate change,3,Advanced
 290319,Sustainable development,3,Advanced
 290319,Programme management,3,Advanced
+290389,Supply chain,3,Advanced
+290389,Coordination,1,Beginner
+290389,Data analysis,2,Intermediate
+290389,Law,2,Intermediate
+290389,Humanitarian affairs,1,Beginner
+290389,Engineering,2,Intermediate
+290389,Accounting,2,Intermediate
+290362,Climate change,2,Intermediate
+290362,Coordination,2,Intermediate
+290362,Stakeholder engagement,2,Intermediate
+290362,Sustainable development,2,Intermediate
+290362,M&E,2,Intermediate
+290362,Evaluation,2,Intermediate
+290362,Policy analysis,2,Intermediate
+290321,Economics,1,Beginner
+290321,Education,2,Intermediate
+290321,M&E,1,Beginner
+290321,Evaluation,1,Beginner
+290321,Social media,1,Beginner
+290321,Coordination,1,Beginner
+290321,Capacity building,1,Beginner
+290409,Climate change,1,Beginner
+290409,Sustainable development,1,Beginner
+290409,Policy analysis,1,Beginner
+290409,Environment,1,Beginner
+290409,Finance,1,Beginner
+290409,Communications,1,Beginner
+290409,Project management,1,Beginner
+290350,Security management,4,Expert
+290350,Coordination,3,Advanced
+290350,Crime prevention,4,Expert
+290350,Risk management,3,Advanced
+290350,Political affairs,4,Expert
+290350,Disaster risk reduction,4,Expert
+290350,Data analysis,2,Intermediate
+284198,Software development,3,Advanced
+284198,Education,3,Advanced
+284198,Research,2,Intermediate
+284198,Capacity building,2,Intermediate
+284198,Engineering,2,Intermediate
+290263,Crime prevention,3,Advanced
+290263,Law,3,Advanced
+290263,Research,3,Advanced
+290263,Policy analysis,3,Advanced
+290263,Finance,2,Intermediate
+290263,GIS,2,Intermediate
+290263,Trade,2,Intermediate
+290387,Supply chain,3,Advanced
+290387,Coordination,3,Advanced
+290387,Report writing,3,Advanced
+290387,Political affairs,1,Beginner
+290387,Project management,1,Beginner
+290387,Humanitarian affairs,3,Advanced
+290387,Capacity building,1,Beginner
+290254,Data analysis,2,Intermediate
+290254,Coordination,3,Advanced
+290254,Stakeholder engagement,3,Advanced
+290254,Programme management,4,Expert
+290254,Evaluation,3,Advanced
+290254,Research,3,Advanced
+290254,Budget management,3,Advanced
+290149,Political affairs,4,Expert
+290149,Coordination,4,Expert
+290149,Policy analysis,4,Expert
+290149,Law,4,Expert
+290149,Report writing,4,Expert
+290149,Communications,4,Expert
+290149,Editing,4,Expert
+290306,Research,1,Beginner
+290306,Policy analysis,1,Beginner
+290306,Trade,1,Beginner
+290306,Report writing,1,Beginner
+290306,Education,2,Intermediate
+290306,Social media,1,Beginner
+290306,Sustainable development,1,Beginner
+290232,Research,3,Advanced
+290232,Political affairs,3,Advanced
+290232,Policy analysis,2,Intermediate
+290232,Law,3,Advanced
+290232,Communications,2,Intermediate
+290232,Media relations,3,Advanced
+290232,Report writing,2,Intermediate
+289186,Sustainable development,3,Advanced
+289186,Coordination,4,Expert
+289186,Stakeholder engagement,4,Expert
+289186,Policy analysis,4,Expert
+289186,Finance,4,Expert
+289186,Communications,4,Expert
+289186,Economics,4,Expert
+290341,Security management,3,Advanced
+290341,Crime prevention,3,Advanced
+290341,Data analysis,1,Beginner
+290341,Political affairs,3,Advanced
+290341,Communications,2,Intermediate
+290341,Disaster risk reduction,3,Advanced
+290341,Risk management,2,Intermediate
+290433,Finance,3,Advanced
+290433,Accounting,3,Advanced
+290433,Data analysis,1,Beginner
+290433,Umoja/ERP,1,Beginner
+290433,Administration,3,Advanced
+290433,Education,3,Advanced
+290433,Capacity building,2,Intermediate
+290227,Trade,1,Beginner
+290227,Research,1,Beginner
+290227,Report writing,2,Intermediate
+290227,Law,2,Intermediate
+290227,Education,2,Intermediate
+290227,Communications,1,Beginner
+290227,Social media,1,Beginner
+290205,Law,1,Beginner
+290205,Research,1,Beginner
+290205,Policy analysis,1,Beginner
+290205,Environment,1,Beginner
+290205,Report writing,1,Beginner
+290205,Communications,1,Beginner
+290205,Editing,1,Beginner
 289522,Resource mobilization,3,Advanced
 289522,Human rights,3,Advanced
 289522,Humanitarian affairs,3,Advanced
@@ -545,41 +573,6 @@
 290393,Engineering,3,Advanced
 290393,Education,3,Advanced
 290393,Finance,2,Intermediate
-290341,Security management,3,Advanced
-290341,Crime prevention,3,Advanced
-290341,Data analysis,1,Beginner
-290341,Political affairs,3,Advanced
-290341,Communications,2,Intermediate
-290341,Disaster risk reduction,3,Advanced
-290341,Risk management,2,Intermediate
-289186,Sustainable development,3,Advanced
-289186,Coordination,4,Expert
-289186,Stakeholder engagement,4,Expert
-289186,Policy analysis,4,Expert
-289186,Finance,4,Expert
-289186,Communications,4,Expert
-289186,Economics,4,Expert
-290291,Policy analysis,4,Expert
-290291,Coordination,3,Advanced
-290291,Budget management,4,Expert
-290291,Stakeholder engagement,3,Advanced
-290291,Economics,3,Advanced
-290291,Research,3,Advanced
-290291,Human resources,3,Advanced
-290433,Finance,3,Advanced
-290433,Accounting,3,Advanced
-290433,Data analysis,1,Beginner
-290433,Umoja/ERP,1,Beginner
-290433,Administration,3,Advanced
-290433,Education,3,Advanced
-290433,Capacity building,2,Intermediate
-290254,Data analysis,2,Intermediate
-290254,Coordination,3,Advanced
-290254,Stakeholder engagement,3,Advanced
-290254,Programme management,4,Expert
-290254,Evaluation,3,Advanced
-290254,Research,3,Advanced
-290254,Budget management,3,Advanced
 290088,Policy analysis,3,Advanced
 290088,Economics,3,Advanced
 290088,Data analysis,1,Beginner
@@ -594,6 +587,13 @@
 290330,Audit,2,Intermediate
 290330,Research,1,Beginner
 290330,Budget management,3,Advanced
+290332,Budget management,3,Advanced
+290332,Finance,3,Advanced
+290332,Umoja/ERP,3,Advanced
+290332,Data analysis,1,Beginner
+290332,Accounting,3,Advanced
+290332,Excel,1,Beginner
+290332,Political affairs,2,Intermediate
 290396,Human resources,1,Beginner
 290396,Communications,1,Beginner
 290396,Negotiation,1,Beginner
@@ -615,13 +615,6 @@
 290095,Stakeholder engagement,4,Expert
 290095,Economics,3,Advanced
 290095,Data analysis,3,Advanced
-290298,Human rights,4,Expert
-290298,Coordination,2,Intermediate
-290298,Capacity building,2,Intermediate
-290298,Law,3,Advanced
-290298,Humanitarian affairs,3,Advanced
-290298,Gender,2,Intermediate
-290298,Communications,3,Advanced
 290167,Coordination,4,Expert
 290167,Stakeholder engagement,4,Expert
 290167,Political affairs,4,Expert
@@ -629,6 +622,13 @@
 290167,Human rights,4,Expert
 290167,Programme management,4,Expert
 290167,Budget management,4,Expert
+290298,Human rights,4,Expert
+290298,Coordination,2,Intermediate
+290298,Capacity building,2,Intermediate
+290298,Law,3,Advanced
+290298,Humanitarian affairs,3,Advanced
+290298,Gender,2,Intermediate
+290298,Communications,3,Advanced
 290314,Human rights,4,Expert
 290314,Capacity building,2,Intermediate
 290314,Law,3,Advanced
@@ -657,6 +657,13 @@
 290286,Climate change,3,Advanced
 290286,Finance,2,Intermediate
 290286,Investment,2,Intermediate
+288585,Statistics,3,Advanced
+288585,Economics,3,Advanced
+288585,Data analysis,1,Beginner
+288585,Research,3,Advanced
+288585,Stakeholder engagement,1,Beginner
+288585,Database management,2,Intermediate
+288585,Capacity building,2,Intermediate
 290253,Political affairs,4,Expert
 290253,Law,4,Expert
 290253,Human rights,3,Advanced
@@ -690,27 +697,13 @@
 290090,Excel,1,Beginner
 290090,Education,2,Intermediate
 290090,Report writing,1,Beginner
-287928,Capacity building,1,Beginner
-287928,Education,2,Intermediate
-287928,Research,1,Beginner
-287928,Report writing,1,Beginner
-287928,Human rights,1,Beginner
-287928,Communications,1,Beginner
-287928,Stakeholder engagement,1,Beginner
-290060,Supply chain,1,Beginner
-290060,Umoja/ERP,1,Beginner
-290060,Procurement,3,Advanced
-290060,Coordination,2,Intermediate
-290060,Education,3,Advanced
-290060,Policy analysis,2,Intermediate
-290060,Database management,2,Intermediate
-290192,Security management,3,Advanced
-290192,Coordination,3,Advanced
-290192,Political affairs,3,Advanced
-290192,Education,3,Advanced
-290192,Policy analysis,2,Intermediate
-290192,Procurement,2,Intermediate
-290192,Supply chain,2,Intermediate
+289905,Sustainable development,3,Advanced
+289905,Stakeholder engagement,1,Beginner
+289905,Finance,3,Advanced
+289905,Resource mobilization,1,Beginner
+289905,Data analysis,1,Beginner
+289905,Policy analysis,3,Advanced
+289905,Capacity building,2,Intermediate
 290092,Budget management,2,Intermediate
 290092,Social media,2,Intermediate
 290092,Resource mobilization,2,Intermediate
@@ -732,32 +725,6 @@
 289192,Stakeholder engagement,1,Beginner
 289192,Project management,3,Advanced
 289192,Communications,2,Intermediate
-290190,Finance,2,Intermediate
-290190,Excel,2,Intermediate
-290190,Communications,2,Intermediate
-290190,Stakeholder engagement,2,Intermediate
-290190,Urban planning,2,Intermediate
-290185,Finance,2,Intermediate
-290185,Disaster risk reduction,2,Intermediate
-290185,Policy analysis,2,Intermediate
-290185,Climate change,2,Intermediate
-290185,Risk management,2,Intermediate
-290185,Stakeholder engagement,2,Intermediate
-290185,Economics,2,Intermediate
-290266,Finance,4,Expert
-290266,Supply chain,4,Expert
-290266,Human resources,4,Expert
-290266,Coordination,4,Expert
-290266,Budget management,4,Expert
-290266,ICT,4,Expert
-290266,Risk management,3,Advanced
-288446,Budget management,3,Advanced
-288446,Finance,3,Advanced
-288446,Database management,1,Beginner
-288446,Accounting,3,Advanced
-288446,Excel,1,Beginner
-288446,ICT,1,Beginner
-288446,Umoja/ERP,1,Beginner
 290216,Trade,3,Advanced
 290216,Economics,3,Advanced
 290216,Policy analysis,3,Advanced
@@ -765,20 +732,53 @@
 290216,Capacity building,3,Advanced
 290216,Negotiation,2,Intermediate
 290216,Database management,3,Advanced
-288585,Statistics,3,Advanced
-288585,Economics,3,Advanced
-288585,Data analysis,1,Beginner
-288585,Research,3,Advanced
-288585,Stakeholder engagement,1,Beginner
-288585,Database management,2,Intermediate
-288585,Capacity building,2,Intermediate
-289351,Coordination,3,Advanced
-289351,Engineering,2,Intermediate
-289351,Budget management,2,Intermediate
-289351,Finance,2,Intermediate
-289351,Social media,2,Intermediate
-289351,Resource mobilization,2,Intermediate
-289351,Capacity building,2,Intermediate
+287928,Capacity building,1,Beginner
+287928,Education,2,Intermediate
+287928,Research,1,Beginner
+287928,Report writing,1,Beginner
+287928,Human rights,1,Beginner
+287928,Communications,1,Beginner
+287928,Stakeholder engagement,1,Beginner
+290266,Finance,4,Expert
+290266,Supply chain,4,Expert
+290266,Human resources,4,Expert
+290266,Coordination,4,Expert
+290266,Budget management,4,Expert
+290266,ICT,4,Expert
+290266,Risk management,3,Advanced
+290185,Finance,2,Intermediate
+290185,Disaster risk reduction,2,Intermediate
+290185,Policy analysis,2,Intermediate
+290185,Climate change,2,Intermediate
+290185,Risk management,2,Intermediate
+290185,Stakeholder engagement,2,Intermediate
+290185,Economics,2,Intermediate
+290190,Finance,2,Intermediate
+290190,Excel,2,Intermediate
+290190,Communications,2,Intermediate
+290190,Stakeholder engagement,2,Intermediate
+290190,Urban planning,2,Intermediate
+290192,Security management,3,Advanced
+290192,Coordination,3,Advanced
+290192,Political affairs,3,Advanced
+290192,Education,3,Advanced
+290192,Policy analysis,2,Intermediate
+290192,Procurement,2,Intermediate
+290192,Supply chain,2,Intermediate
+288446,Budget management,3,Advanced
+288446,Finance,3,Advanced
+288446,Database management,1,Beginner
+288446,Accounting,3,Advanced
+288446,Excel,1,Beginner
+288446,ICT,1,Beginner
+288446,Umoja/ERP,1,Beginner
+290060,Supply chain,1,Beginner
+290060,Umoja/ERP,1,Beginner
+290060,Procurement,3,Advanced
+290060,Coordination,2,Intermediate
+290060,Education,3,Advanced
+290060,Policy analysis,2,Intermediate
+290060,Database management,2,Intermediate
 290103,Budget management,2,Intermediate
 290103,Social media,2,Intermediate
 290103,Resource mobilization,2,Intermediate
@@ -793,19 +793,19 @@
 290302,Project management,3,Advanced
 290302,Environment,3,Advanced
 290302,Coordination,2,Intermediate
+289351,Coordination,3,Advanced
+289351,Engineering,2,Intermediate
+289351,Budget management,2,Intermediate
+289351,Finance,2,Intermediate
+289351,Social media,2,Intermediate
+289351,Resource mobilization,2,Intermediate
+289351,Capacity building,2,Intermediate
 289956,Social media,1,Beginner
 289956,Editing,1,Beginner
 289956,Research,1,Beginner
 289956,Communications,1,Beginner
 289956,Stakeholder engagement,1,Beginner
 289956,Education,2,Intermediate
-289905,Sustainable development,3,Advanced
-289905,Stakeholder engagement,1,Beginner
-289905,Finance,3,Advanced
-289905,Resource mobilization,1,Beginner
-289905,Data analysis,1,Beginner
-289905,Policy analysis,3,Advanced
-289905,Capacity building,2,Intermediate
 290327,Economics,3,Advanced
 290327,Climate change,2,Intermediate
 290327,Finance,2,Intermediate
@@ -834,20 +834,6 @@
 290244,Finance,2,Intermediate
 290244,Communications,2,Intermediate
 290244,Stakeholder engagement,2,Intermediate
-289485,Budget management,3,Advanced
-289485,Capacity building,1,Beginner
-289485,Umoja/ERP,1,Beginner
-289485,Procurement,3,Advanced
-289485,Project management,1,Beginner
-289485,Data analysis,1,Beginner
-289485,Coordination,2,Intermediate
-289695,Communications,3,Advanced
-289695,Coordination,1,Beginner
-289695,Environment,1,Beginner
-289695,Media relations,3,Advanced
-289695,Report writing,3,Advanced
-289695,Stakeholder engagement,2,Intermediate
-289695,Social media,2,Intermediate
 289739,Urban planning,1,Beginner
 289739,Policy analysis,1,Beginner
 289739,GIS,1,Beginner
@@ -855,6 +841,13 @@
 289739,Economics,1,Beginner
 289739,Data analysis,1,Beginner
 289739,Research,1,Beginner
+289485,Budget management,3,Advanced
+289485,Capacity building,1,Beginner
+289485,Umoja/ERP,1,Beginner
+289485,Procurement,3,Advanced
+289485,Project management,1,Beginner
+289485,Data analysis,1,Beginner
+289485,Coordination,2,Intermediate
 289687,Statistics,3,Advanced
 289687,Economics,3,Advanced
 289687,Evaluation,2,Intermediate
@@ -921,13 +914,13 @@
 289913,Audit,4,Expert
 289913,Procurement,4,Expert
 289913,Supply chain,4,Expert
-290235,Stakeholder engagement,2,Intermediate
-290235,Coordination,4,Expert
-290235,Public health,3,Advanced
-290235,Capacity building,2,Intermediate
-290235,Data analysis,2,Intermediate
-290235,Communications,3,Advanced
-290235,Report writing,3,Advanced
+290016,Human resources,3,Advanced
+290016,Social media,2,Intermediate
+290016,Resource mobilization,2,Intermediate
+290016,Capacity building,2,Intermediate
+290016,Education,2,Intermediate
+290016,Statistics,2,Intermediate
+290016,Report writing,2,Intermediate
 290163,Supply chain,3,Advanced
 290163,Coordination,1,Beginner
 290163,Database management,2,Intermediate
@@ -953,20 +946,6 @@
 290017,Education,3,Advanced
 290017,Sustainable development,2,Intermediate
 290017,Research,2,Intermediate
-290016,Human resources,3,Advanced
-290016,Social media,2,Intermediate
-290016,Resource mobilization,2,Intermediate
-290016,Capacity building,2,Intermediate
-290016,Education,2,Intermediate
-290016,Statistics,2,Intermediate
-290016,Report writing,2,Intermediate
-290186,Information management,2,Intermediate
-290186,Stakeholder engagement,2,Intermediate
-290186,Capacity building,2,Intermediate
-290186,Evaluation,2,Intermediate
-290186,Budget management,2,Intermediate
-290186,Communications,2,Intermediate
-290186,ICT,2,Intermediate
 290198,Education,2,Intermediate
 290198,Coordination,2,Intermediate
 290198,Excel,2,Intermediate
@@ -974,13 +953,20 @@
 290198,Economics,2,Intermediate
 290198,Programme management,2,Intermediate
 290198,M&E,2,Intermediate
-290188,Trade,2,Intermediate
-290188,Research,2,Intermediate
-290188,Economics,2,Intermediate
-290188,Policy analysis,2,Intermediate
-290188,Coordination,2,Intermediate
-290188,Capacity building,2,Intermediate
-290188,Programme management,3,Advanced
+290186,Information management,2,Intermediate
+290186,Stakeholder engagement,2,Intermediate
+290186,Capacity building,2,Intermediate
+290186,Evaluation,2,Intermediate
+290186,Budget management,2,Intermediate
+290186,Communications,2,Intermediate
+290186,ICT,2,Intermediate
+289695,Communications,3,Advanced
+289695,Coordination,1,Beginner
+289695,Environment,1,Beginner
+289695,Media relations,3,Advanced
+289695,Report writing,3,Advanced
+289695,Stakeholder engagement,2,Intermediate
+289695,Social media,2,Intermediate
 288582,Statistics,4,Expert
 288582,Economics,4,Expert
 288582,Trade,4,Expert
@@ -988,13 +974,6 @@
 288582,Coordination,4,Expert
 288582,Capacity building,4,Expert
 288582,Human resources,4,Expert
-288001,Public health,2,Intermediate
-288001,Coordination,2,Intermediate
-288001,Capacity building,2,Intermediate
-288001,Social media,2,Intermediate
-288001,Resource mobilization,2,Intermediate
-288001,Education,2,Intermediate
-288001,Procurement,2,Intermediate
 288835,Research,1,Beginner
 288835,Education,2,Intermediate
 288835,Economics,1,Beginner
@@ -1023,13 +1002,13 @@
 289619,Capacity building,2,Intermediate
 289619,Excel,3,Advanced
 289619,Education,2,Intermediate
-290018,Urban planning,3,Advanced
-290018,Climate change,1,Beginner
-290018,Environment,2,Intermediate
-290018,Policy analysis,3,Advanced
-290018,Coordination,2,Intermediate
-290018,Communications,2,Intermediate
-290018,Stakeholder engagement,2,Intermediate
+290188,Trade,2,Intermediate
+290188,Research,2,Intermediate
+290188,Economics,2,Intermediate
+290188,Policy analysis,2,Intermediate
+290188,Coordination,2,Intermediate
+290188,Capacity building,2,Intermediate
+290188,Programme management,3,Advanced
 290098,Disaster risk reduction,1,Beginner
 290098,Education,2,Intermediate
 290098,Climate change,2,Intermediate
@@ -1037,6 +1016,13 @@
 290098,Sustainable development,2,Intermediate
 290098,Event management,1,Beginner
 290098,Programme management,1,Beginner
+290018,Urban planning,3,Advanced
+290018,Climate change,1,Beginner
+290018,Environment,2,Intermediate
+290018,Policy analysis,3,Advanced
+290018,Coordination,2,Intermediate
+290018,Communications,2,Intermediate
+290018,Stakeholder engagement,2,Intermediate
 290126,Trade,3,Advanced
 290126,Economics,3,Advanced
 290126,Policy analysis,3,Advanced
@@ -1051,6 +1037,11 @@
 288587,Humanitarian affairs,2,Intermediate
 288587,Gender,2,Intermediate
 288587,Policy analysis,2,Intermediate
+288407,Budget management,3,Advanced
+288407,Finance,3,Advanced
+288407,Umoja/ERP,3,Advanced
+288407,Data analysis,1,Beginner
+288407,Translation,3,Advanced
 288308,Law,3,Advanced
 288308,Database management,2,Intermediate
 288308,Research,3,Advanced
@@ -1058,11 +1049,20 @@
 288308,Capacity building,1,Beginner
 288308,Data analysis,1,Beginner
 288308,Education,3,Advanced
-288407,Budget management,3,Advanced
-288407,Finance,3,Advanced
-288407,Umoja/ERP,3,Advanced
-288407,Data analysis,1,Beginner
-288407,Translation,3,Advanced
+288001,Public health,2,Intermediate
+288001,Coordination,2,Intermediate
+288001,Capacity building,2,Intermediate
+288001,Social media,2,Intermediate
+288001,Resource mobilization,2,Intermediate
+288001,Education,2,Intermediate
+288001,Procurement,2,Intermediate
+290235,Stakeholder engagement,2,Intermediate
+290235,Coordination,4,Expert
+290235,Public health,3,Advanced
+290235,Capacity building,2,Intermediate
+290235,Data analysis,2,Intermediate
+290235,Communications,3,Advanced
+290235,Report writing,3,Advanced
 289832,Communications,4,Expert
 289832,Coordination,3,Advanced
 289832,Stakeholder engagement,3,Advanced
@@ -1115,13 +1115,13 @@
 289902,Education,3,Advanced
 289902,Evaluation,2,Intermediate
 289902,Report writing,2,Intermediate
-290082,Urban planning,2,Intermediate
-290082,Policy analysis,3,Advanced
-290082,Climate change,2,Intermediate
-290082,Stakeholder engagement,2,Intermediate
-290082,Economics,3,Advanced
-290082,Investment,2,Intermediate
-290082,Disaster risk reduction,2,Intermediate
+289468,Climate change,3,Advanced
+289468,Finance,2,Intermediate
+289468,Policy analysis,2,Intermediate
+289468,Environment,3,Advanced
+289468,Data analysis,3,Advanced
+289468,Statistics,1,Beginner
+289468,Research,3,Advanced
 290100,Editing,3,Advanced
 290100,Environment,1,Beginner
 290100,Communications,3,Advanced
@@ -1133,6 +1133,13 @@
 290012,Research,1,Beginner
 290012,Communications,1,Beginner
 290012,Stakeholder engagement,1,Beginner
+290082,Urban planning,2,Intermediate
+290082,Policy analysis,3,Advanced
+290082,Climate change,2,Intermediate
+290082,Stakeholder engagement,2,Intermediate
+290082,Economics,3,Advanced
+290082,Investment,2,Intermediate
+290082,Disaster risk reduction,2,Intermediate
 290049,Political affairs,2,Intermediate
 290049,Law,3,Advanced
 290049,Policy analysis,3,Advanced
@@ -1147,19 +1154,7 @@
 290003,Data analysis,2,Intermediate
 290003,Database management,2,Intermediate
 290003,Translation,2,Intermediate
-290086,Economics,3,Advanced
-290086,Statistics,3,Advanced
-290086,Policy analysis,2,Intermediate
-290086,Finance,2,Intermediate
-290086,Capacity building,2,Intermediate
-290086,Database management,2,Intermediate
-290086,Political affairs,2,Intermediate
-289715,Human rights,1,Beginner
-289715,Gender,1,Beginner
-289715,Law,1,Beginner
-289715,Capacity building,1,Beginner
-289715,Education,2,Intermediate
-289715,Stakeholder engagement,1,Beginner
+290023,Education,3,Advanced
 290048,Statistics,1,Beginner
 290048,Education,2,Intermediate
 290048,Translation,2,Intermediate
@@ -1172,13 +1167,13 @@
 290067,Environment,3,Advanced
 290067,Database management,2,Intermediate
 290067,Policy analysis,3,Advanced
-289011,Finance,2,Intermediate
-289011,Accounting,3,Advanced
-289011,Capacity building,2,Intermediate
-289011,Social media,2,Intermediate
-289011,Resource mobilization,2,Intermediate
-289011,Coordination,2,Intermediate
-289011,Excel,3,Advanced
+289316,Capacity building,3,Advanced
+289316,Coordination,3,Advanced
+289316,Research,3,Advanced
+289316,Database management,2,Intermediate
+289316,Education,3,Advanced
+289316,Communications,3,Advanced
+289316,Economics,3,Advanced
 290053,Budget management,2,Intermediate
 290053,Coordination,2,Intermediate
 290053,Statistics,2,Intermediate
@@ -1186,6 +1181,19 @@
 290053,Humanitarian affairs,3,Advanced
 290053,Capacity building,2,Intermediate
 290053,Database management,2,Intermediate
+290078,Urban planning,2,Intermediate
+290078,Stakeholder engagement,3,Advanced
+290078,Climate change,2,Intermediate
+290078,Communications,3,Advanced
+290078,Investment,2,Intermediate
+290078,Disaster risk reduction,2,Intermediate
+290068,M&E,3,Advanced
+290068,Evaluation,3,Advanced
+290068,Crime prevention,2,Intermediate
+290068,Research,3,Advanced
+290068,Data analysis,3,Advanced
+290068,Statistics,3,Advanced
+290068,Policy analysis,3,Advanced
 288288,Statistics,3,Advanced
 288288,Economics,3,Advanced
 288288,Research,3,Advanced
@@ -1200,26 +1208,6 @@
 289076,Coordination,2,Intermediate
 289076,Evaluation,2,Intermediate
 289076,Humanitarian affairs,2,Intermediate
-289321,Policy analysis,1,Beginner
-289321,Stakeholder engagement,1,Beginner
-289321,Law,1,Beginner
-289321,Communications,1,Beginner
-289321,Coordination,1,Beginner
-289321,Public health,1,Beginner
-289321,Report writing,1,Beginner
-290078,Urban planning,2,Intermediate
-290078,Stakeholder engagement,3,Advanced
-290078,Climate change,2,Intermediate
-290078,Communications,3,Advanced
-290078,Investment,2,Intermediate
-290078,Disaster risk reduction,2,Intermediate
-290068,M&E,3,Advanced
-290068,Evaluation,3,Advanced
-290068,Crime prevention,2,Intermediate
-290068,Research,3,Advanced
-290068,Data analysis,3,Advanced
-290068,Statistics,3,Advanced
-290068,Policy analysis,3,Advanced
 289573,Database management,2,Intermediate
 289573,Excel,2,Intermediate
 289573,Education,3,Advanced
@@ -1230,6 +1218,40 @@
 290164,Coordination,3,Advanced
 290164,Project management,3,Advanced
 290164,Research,3,Advanced
+289321,Policy analysis,1,Beginner
+289321,Stakeholder engagement,1,Beginner
+289321,Law,1,Beginner
+289321,Communications,1,Beginner
+289321,Coordination,1,Beginner
+289321,Public health,1,Beginner
+289321,Report writing,1,Beginner
+290086,Economics,3,Advanced
+290086,Statistics,3,Advanced
+290086,Policy analysis,2,Intermediate
+290086,Finance,2,Intermediate
+290086,Capacity building,2,Intermediate
+290086,Database management,2,Intermediate
+290086,Political affairs,2,Intermediate
+288527,Law,3,Advanced
+288527,Human rights,1,Beginner
+288527,Research,3,Advanced
+288527,Crime prevention,1,Beginner
+288527,Humanitarian affairs,1,Beginner
+288527,Political affairs,1,Beginner
+288527,Policy analysis,2,Intermediate
+289715,Human rights,1,Beginner
+289715,Gender,1,Beginner
+289715,Law,1,Beginner
+289715,Capacity building,1,Beginner
+289715,Education,2,Intermediate
+289715,Stakeholder engagement,1,Beginner
+290104,Translation,3,Advanced
+290104,Environment,1,Beginner
+290104,Communications,3,Advanced
+290104,Media relations,3,Advanced
+290104,Policy analysis,2,Intermediate
+290104,Climate change,2,Intermediate
+290104,Coordination,2,Intermediate
 289068,Law,4,Expert
 289068,Coordination,2,Intermediate
 289068,Political affairs,4,Expert
@@ -1251,20 +1273,13 @@
 288197,Programme management,4,Expert
 288197,Evaluation,3,Advanced
 288197,Human resources,4,Expert
-289468,Climate change,3,Advanced
-289468,Finance,2,Intermediate
-289468,Policy analysis,2,Intermediate
-289468,Environment,3,Advanced
-289468,Data analysis,3,Advanced
-289468,Statistics,1,Beginner
-289468,Research,3,Advanced
-289316,Capacity building,3,Advanced
-289316,Coordination,3,Advanced
-289316,Research,3,Advanced
-289316,Database management,2,Intermediate
-289316,Education,3,Advanced
-289316,Communications,3,Advanced
-289316,Economics,3,Advanced
+289011,Finance,2,Intermediate
+289011,Accounting,3,Advanced
+289011,Capacity building,2,Intermediate
+289011,Social media,2,Intermediate
+289011,Resource mobilization,2,Intermediate
+289011,Coordination,2,Intermediate
+289011,Excel,3,Advanced
 289935,Finance,1,Beginner
 289935,Policy analysis,1,Beginner
 289935,Research,1,Beginner
@@ -1279,7 +1294,6 @@
 290077,Investment,2,Intermediate
 290077,Policy analysis,2,Intermediate
 290077,Disaster risk reduction,2,Intermediate
-290023,Education,3,Advanced
 282844,Social media,3,Advanced
 282844,Communications,3,Advanced
 282844,Capacity building,3,Advanced
@@ -1294,20 +1308,6 @@
 290117,Policy analysis,2,Intermediate
 290117,Climate change,2,Intermediate
 290117,Coordination,2,Intermediate
-288527,Law,3,Advanced
-288527,Human rights,1,Beginner
-288527,Research,3,Advanced
-288527,Crime prevention,1,Beginner
-288527,Humanitarian affairs,1,Beginner
-288527,Political affairs,1,Beginner
-288527,Policy analysis,2,Intermediate
-288965,Data analysis,3,Advanced
-288965,Power BI,3,Advanced
-288965,Capacity building,1,Beginner
-288965,Database management,1,Beginner
-288965,Information management,3,Advanced
-288965,Excel,3,Advanced
-288965,Python,1,Beginner
 288570,Law,4,Expert
 288570,Human rights,4,Expert
 288570,Humanitarian affairs,4,Expert
@@ -1526,114 +1526,10 @@
 289688,Administration,3,Advanced
 289688,Audit,3,Advanced
 289688,Accounting,3,Advanced
-289829,Education,2,Intermediate
-289829,Economics,1,Beginner
-289829,M&E,1,Beginner
-289829,Evaluation,1,Beginner
-289829,Research,1,Beginner
-289829,Social media,1,Beginner
-289829,Coordination,1,Beginner
-289725,Finance,3,Advanced
-289725,Research,3,Advanced
-289725,Law,3,Advanced
-289725,Political affairs,3,Advanced
-289725,Database management,1,Beginner
-289725,Economics,3,Advanced
-289725,Trade,2,Intermediate
-289681,Environment,3,Advanced
-289681,Law,3,Advanced
-289681,Economics,3,Advanced
-289681,Communications,1,Beginner
-289681,Climate change,3,Advanced
-289681,Programme management,2,Intermediate
-289681,Policy analysis,2,Intermediate
-289873,Education,3,Advanced
-289873,Capacity building,2,Intermediate
-289873,Security management,2,Intermediate
-289873,Administration,2,Intermediate
-289873,Supply chain,2,Intermediate
-289873,Coordination,2,Intermediate
-289873,Disaster risk reduction,2,Intermediate
-289872,Urban planning,3,Advanced
-289872,Stakeholder engagement,2,Intermediate
-289872,Coordination,2,Intermediate
-289872,Finance,2,Intermediate
-289872,Climate change,2,Intermediate
-289872,GIS,3,Advanced
-289872,Programme management,2,Intermediate
-289755,Data analysis,3,Advanced
-289755,Statistics,3,Advanced
-289755,Database management,3,Advanced
-289755,Capacity building,2,Intermediate
-289755,Information management,3,Advanced
-289755,Power BI,3,Advanced
-289755,Tableau,3,Advanced
-289754,Capacity building,3,Advanced
-289754,Finance,3,Advanced
-289754,Crime prevention,3,Advanced
-289754,Law,3,Advanced
-289754,Policy analysis,3,Advanced
-289754,Economics,3,Advanced
-287916,Law,3,Advanced
-287916,Human resources,3,Advanced
-287916,Evaluation,2,Intermediate
-287916,Research,3,Advanced
-287916,Data analysis,1,Beginner
-287916,Negotiation,1,Beginner
-287916,Policy analysis,1,Beginner
-289821,Umoja/ERP,1,Beginner
-289821,Finance,3,Advanced
-289821,Accounting,3,Advanced
-289821,Education,3,Advanced
-289796,Education,3,Advanced
-289796,Capacity building,1,Beginner
-289796,Coordination,2,Intermediate
-289796,Evaluation,2,Intermediate
-289796,Human resources,2,Intermediate
-289796,Social media,2,Intermediate
-289796,Administration,2,Intermediate
-289939,Sustainable development,3,Advanced
-289939,Coordination,3,Advanced
-289939,Urban planning,3,Advanced
-289939,Policy analysis,3,Advanced
-289939,Stakeholder engagement,2,Intermediate
-289939,Capacity building,3,Advanced
-289939,Research,1,Beginner
-289691,Procurement,1,Beginner
-289691,Human resources,1,Beginner
-289691,Coordination,1,Beginner
-289691,Education,2,Intermediate
-289691,Finance,1,Beginner
-289691,Sustainable development,1,Beginner
-289691,Evaluation,1,Beginner
 289626,Capacity building,2,Intermediate
 289626,Finance,3,Advanced
 289626,Crime prevention,3,Advanced
 289626,Law,3,Advanced
-289445,Human rights,1,Beginner
-289445,Law,1,Beginner
-289445,Education,2,Intermediate
-289445,Coordination,1,Beginner
-289819,Economics,3,Advanced
-289819,Database management,3,Advanced
-289819,Statistics,3,Advanced
-289819,Policy analysis,3,Advanced
-289819,Research,2,Intermediate
-289819,Stakeholder engagement,2,Intermediate
-289819,GIS,2,Intermediate
-289480,Human rights,1,Beginner
-289480,Law,2,Intermediate
-289480,Social media,1,Beginner
-289480,Education,1,Beginner
-289480,Report writing,1,Beginner
-289480,Stakeholder engagement,1,Beginner
-289926,Communications,2,Intermediate
-289926,Trade,2,Intermediate
-289926,Research,2,Intermediate
-289926,Media relations,2,Intermediate
-289926,Social media,2,Intermediate
-289926,Editing,2,Intermediate
-289926,Translation,2,Intermediate
 289680,GIS,3,Advanced
 289680,Environment,2,Intermediate
 289680,Software development,1,Beginner
@@ -1641,12 +1537,13 @@
 289680,Communications,2,Intermediate
 289680,Translation,2,Intermediate
 289680,Stakeholder engagement,2,Intermediate
-289491,Communications,2,Intermediate
-289491,Engineering,2,Intermediate
-289491,Social media,2,Intermediate
-289491,Resource mobilization,2,Intermediate
-289491,Capacity building,2,Intermediate
-289491,Education,2,Intermediate
+289872,Urban planning,3,Advanced
+289872,Stakeholder engagement,2,Intermediate
+289872,Coordination,2,Intermediate
+289872,Finance,2,Intermediate
+289872,Climate change,2,Intermediate
+289872,GIS,3,Advanced
+289872,Programme management,2,Intermediate
 289874,Engineering,2,Intermediate
 289874,Public health,3,Advanced
 289874,Capacity building,2,Intermediate
@@ -1661,6 +1558,24 @@
 289330,Budget management,2,Intermediate
 289330,Translation,2,Intermediate
 289330,Coordination,2,Intermediate
+289725,Finance,3,Advanced
+289725,Research,3,Advanced
+289725,Law,3,Advanced
+289725,Political affairs,3,Advanced
+289725,Database management,1,Beginner
+289725,Economics,3,Advanced
+289725,Trade,2,Intermediate
+289445,Human rights,1,Beginner
+289445,Law,1,Beginner
+289445,Education,2,Intermediate
+289445,Coordination,1,Beginner
+287916,Law,3,Advanced
+287916,Human resources,3,Advanced
+287916,Evaluation,2,Intermediate
+287916,Research,3,Advanced
+287916,Data analysis,1,Beginner
+287916,Negotiation,1,Beginner
+287916,Policy analysis,1,Beginner
 289969,Human resources,1,Beginner
 289969,Data analysis,1,Beginner
 289969,Communications,1,Beginner
@@ -1668,6 +1583,84 @@
 289969,Coordination,1,Beginner
 289969,Capacity building,1,Beginner
 289969,GIS,1,Beginner
+289821,Umoja/ERP,1,Beginner
+289821,Finance,3,Advanced
+289821,Accounting,3,Advanced
+289821,Education,3,Advanced
+289491,Communications,2,Intermediate
+289491,Engineering,2,Intermediate
+289491,Social media,2,Intermediate
+289491,Resource mobilization,2,Intermediate
+289491,Capacity building,2,Intermediate
+289491,Education,2,Intermediate
+289829,Education,2,Intermediate
+289829,Economics,1,Beginner
+289829,M&E,1,Beginner
+289829,Evaluation,1,Beginner
+289829,Research,1,Beginner
+289829,Social media,1,Beginner
+289829,Coordination,1,Beginner
+289939,Sustainable development,3,Advanced
+289939,Coordination,3,Advanced
+289939,Urban planning,3,Advanced
+289939,Policy analysis,3,Advanced
+289939,Stakeholder engagement,2,Intermediate
+289939,Capacity building,3,Advanced
+289939,Research,1,Beginner
+289681,Environment,3,Advanced
+289681,Law,3,Advanced
+289681,Economics,3,Advanced
+289681,Communications,1,Beginner
+289681,Climate change,3,Advanced
+289681,Programme management,2,Intermediate
+289681,Policy analysis,2,Intermediate
+289754,Capacity building,3,Advanced
+289754,Finance,3,Advanced
+289754,Crime prevention,3,Advanced
+289754,Law,3,Advanced
+289754,Policy analysis,3,Advanced
+289754,Economics,3,Advanced
+289691,Procurement,1,Beginner
+289691,Human resources,1,Beginner
+289691,Coordination,1,Beginner
+289691,Education,2,Intermediate
+289691,Finance,1,Beginner
+289691,Sustainable development,1,Beginner
+289691,Evaluation,1,Beginner
+289480,Human rights,1,Beginner
+289480,Law,2,Intermediate
+289480,Social media,1,Beginner
+289480,Education,1,Beginner
+289480,Report writing,1,Beginner
+289480,Stakeholder engagement,1,Beginner
+289819,Economics,3,Advanced
+289819,Database management,3,Advanced
+289819,Statistics,3,Advanced
+289819,Policy analysis,3,Advanced
+289819,Research,2,Intermediate
+289819,Stakeholder engagement,2,Intermediate
+289819,GIS,2,Intermediate
+289926,Communications,2,Intermediate
+289926,Trade,2,Intermediate
+289926,Research,2,Intermediate
+289926,Media relations,2,Intermediate
+289926,Social media,2,Intermediate
+289926,Editing,2,Intermediate
+289926,Translation,2,Intermediate
+289755,Data analysis,3,Advanced
+289755,Statistics,3,Advanced
+289755,Database management,3,Advanced
+289755,Capacity building,2,Intermediate
+289755,Information management,3,Advanced
+289755,Power BI,3,Advanced
+289755,Tableau,3,Advanced
+289796,Education,3,Advanced
+289796,Capacity building,1,Beginner
+289796,Coordination,2,Intermediate
+289796,Evaluation,2,Intermediate
+289796,Human resources,2,Intermediate
+289796,Social media,2,Intermediate
+289796,Administration,2,Intermediate
 285165,Procurement,4,Expert
 285165,Supply chain,4,Expert
 285165,Policy analysis,4,Expert
@@ -1675,6 +1668,13 @@
 285165,Negotiation,3,Advanced
 285165,Audit,2,Intermediate
 285165,Data analysis,2,Intermediate
+289873,Education,3,Advanced
+289873,Capacity building,2,Intermediate
+289873,Security management,2,Intermediate
+289873,Administration,2,Intermediate
+289873,Supply chain,2,Intermediate
+289873,Coordination,2,Intermediate
+289873,Disaster risk reduction,2,Intermediate
 289780,Environment,3,Advanced
 289780,Climate change,3,Advanced
 289780,Coordination,2,Intermediate
@@ -1688,13 +1688,6 @@
 289606,Information management,1,Beginner
 289606,Translation,1,Beginner
 289606,Stakeholder engagement,1,Beginner
-289861,Urban planning,3,Advanced
-289861,Stakeholder engagement,2,Intermediate
-289861,Coordination,2,Intermediate
-289861,Finance,2,Intermediate
-289861,Climate change,2,Intermediate
-289861,GIS,3,Advanced
-289861,Programme management,2,Intermediate
 289862,Urban planning,2,Intermediate
 289862,Stakeholder engagement,2,Intermediate
 289862,Coordination,2,Intermediate
@@ -1702,93 +1695,13 @@
 289862,Climate change,2,Intermediate
 289862,GIS,3,Advanced
 289862,Programme management,2,Intermediate
-289640,Gender,2,Intermediate
-289640,Environment,2,Intermediate
-289640,Climate change,2,Intermediate
-289640,Stakeholder engagement,1,Beginner
-289640,Trade,2,Intermediate
-289640,Coordination,2,Intermediate
-289640,Human rights,2,Intermediate
-284061,Economics,4,Expert
-284061,Public health,4,Expert
-284061,Policy analysis,4,Expert
-284061,Data analysis,2,Intermediate
-284061,Environment,3,Advanced
-284061,Translation,4,Expert
-284061,Statistics,4,Expert
-287070,Capacity building,1,Beginner
-287070,Education,3,Advanced
-287070,Research,2,Intermediate
-287070,Database management,2,Intermediate
-287787,Communications,4,Expert
-287787,Coordination,2,Intermediate
-287787,ICT,4,Expert
-287787,Engineering,4,Expert
-287787,Data analysis,3,Advanced
-287787,Budget management,3,Advanced
-287787,Finance,3,Advanced
-289534,Human rights,4,Expert
-289534,Economics,4,Expert
-289534,Policy analysis,4,Expert
-289534,Budget management,4,Expert
-289534,Sustainable development,4,Expert
-289534,Evaluation,4,Expert
-289534,Law,4,Expert
-289449,Excel,3,Advanced
-289449,Administration,3,Advanced
-289449,Education,3,Advanced
-289449,Statistics,2,Intermediate
-289449,Policy analysis,2,Intermediate
-289449,Database management,2,Intermediate
-288692,Programme management,3,Advanced
-288692,Budget management,2,Intermediate
-288692,Coordination,2,Intermediate
-288692,Evaluation,2,Intermediate
-288692,Data analysis,2,Intermediate
-288692,Statistics,2,Intermediate
-288692,Research,2,Intermediate
-288601,Law,3,Advanced
-288601,Report writing,3,Advanced
-288601,Political affairs,3,Advanced
-288601,Economics,3,Advanced
-288601,Machine learning,1,Beginner
-288601,Research,2,Intermediate
-288601,Information management,2,Intermediate
-289621,Communications,1,Beginner
-289621,Social media,1,Beginner
-289621,Media relations,1,Beginner
-289621,Stakeholder engagement,1,Beginner
-289621,Report writing,1,Beginner
-289621,Editing,1,Beginner
-289621,Coordination,1,Beginner
-289427,Research,1,Beginner
-289427,Capacity building,1,Beginner
-289427,Policy analysis,1,Beginner
-289427,Education,2,Intermediate
-289427,Sustainable development,1,Beginner
-289427,Machine learning,1,Beginner
-289427,Supply chain,1,Beginner
-289512,Urban planning,1,Beginner
-289512,Communications,1,Beginner
-289512,Social media,2,Intermediate
-289512,Stakeholder engagement,1,Beginner
-289512,Research,1,Beginner
-289512,Finance,1,Beginner
-289512,Climate change,1,Beginner
-289743,Social media,2,Intermediate
-289743,Communications,1,Beginner
-289743,Editing,1,Beginner
-289743,Education,2,Intermediate
-289743,Law,1,Beginner
-289743,Stakeholder engagement,1,Beginner
-289743,Trade,1,Beginner
-289569,Finance,2,Intermediate
-289569,Umoja/ERP,2,Intermediate
-289569,Statistics,2,Intermediate
-289569,Capacity building,2,Intermediate
-289569,Database management,3,Advanced
-289569,SQL,3,Advanced
-289569,Engineering,2,Intermediate
+289861,Urban planning,3,Advanced
+289861,Stakeholder engagement,2,Intermediate
+289861,Coordination,2,Intermediate
+289861,Finance,2,Intermediate
+289861,Climate change,2,Intermediate
+289861,GIS,3,Advanced
+289861,Programme management,2,Intermediate
 289774,Excel,3,Advanced
 289774,Data analysis,1,Beginner
 289774,Human resources,2,Intermediate
@@ -1796,27 +1709,34 @@
 289774,Education,3,Advanced
 289774,Research,2,Intermediate
 289774,Budget management,2,Intermediate
-289760,Communications,1,Beginner
-289760,Disaster risk reduction,1,Beginner
-289760,Stakeholder engagement,1,Beginner
-289760,Social media,1,Beginner
-289760,Editing,1,Beginner
-289760,Translation,1,Beginner
-289760,Education,2,Intermediate
-289009,Budget management,2,Intermediate
-289009,Communications,1,Beginner
-289009,Excel,1,Beginner
-289009,Statistics,2,Intermediate
-289009,Coordination,2,Intermediate
-289009,Capacity building,2,Intermediate
-289009,Database management,2,Intermediate
-288931,Finance,3,Advanced
-288931,Budget management,2,Intermediate
-288931,Accounting,3,Advanced
-288931,Umoja/ERP,1,Beginner
-288931,Data analysis,1,Beginner
-288931,Project management,1,Beginner
-288931,Procurement,2,Intermediate
+289512,Urban planning,1,Beginner
+289512,Communications,1,Beginner
+289512,Social media,2,Intermediate
+289512,Stakeholder engagement,1,Beginner
+289512,Research,1,Beginner
+289512,Finance,1,Beginner
+289512,Climate change,1,Beginner
+289621,Communications,1,Beginner
+289621,Social media,1,Beginner
+289621,Media relations,1,Beginner
+289621,Stakeholder engagement,1,Beginner
+289621,Report writing,1,Beginner
+289621,Editing,1,Beginner
+289621,Coordination,1,Beginner
+289640,Gender,2,Intermediate
+289640,Environment,2,Intermediate
+289640,Climate change,2,Intermediate
+289640,Stakeholder engagement,1,Beginner
+289640,Trade,2,Intermediate
+289640,Coordination,2,Intermediate
+289640,Human rights,2,Intermediate
+289427,Research,1,Beginner
+289427,Capacity building,1,Beginner
+289427,Policy analysis,1,Beginner
+289427,Education,2,Intermediate
+289427,Sustainable development,1,Beginner
+289427,Machine learning,1,Beginner
+289427,Supply chain,1,Beginner
 289205,Policy analysis,3,Advanced
 289205,Stakeholder engagement,3,Advanced
 289205,Economics,3,Advanced
@@ -1824,8 +1744,33 @@
 289205,Human rights,4,Expert
 289205,Coordination,3,Advanced
 289205,Capacity building,2,Intermediate
-288693,Education,3,Advanced
-288693,Economics,2,Intermediate
+289743,Social media,2,Intermediate
+289743,Communications,1,Beginner
+289743,Editing,1,Beginner
+289743,Education,2,Intermediate
+289743,Law,1,Beginner
+289743,Stakeholder engagement,1,Beginner
+289743,Trade,1,Beginner
+288692,Programme management,3,Advanced
+288692,Budget management,2,Intermediate
+288692,Coordination,2,Intermediate
+288692,Evaluation,2,Intermediate
+288692,Data analysis,2,Intermediate
+288692,Statistics,2,Intermediate
+288692,Research,2,Intermediate
+289449,Excel,3,Advanced
+289449,Administration,3,Advanced
+289449,Education,3,Advanced
+289449,Statistics,2,Intermediate
+289449,Policy analysis,2,Intermediate
+289449,Database management,2,Intermediate
+289760,Communications,1,Beginner
+289760,Disaster risk reduction,1,Beginner
+289760,Stakeholder engagement,1,Beginner
+289760,Social media,1,Beginner
+289760,Editing,1,Beginner
+289760,Translation,1,Beginner
+289760,Education,2,Intermediate
 289661,Trade,2,Intermediate
 289661,Law,2,Intermediate
 289661,Economics,2,Intermediate
@@ -1833,6 +1778,40 @@
 289661,Communications,2,Intermediate
 289661,Media relations,2,Intermediate
 289661,Education,2,Intermediate
+289534,Human rights,4,Expert
+289534,Economics,4,Expert
+289534,Policy analysis,4,Expert
+289534,Budget management,4,Expert
+289534,Sustainable development,4,Expert
+289534,Evaluation,4,Expert
+289534,Law,4,Expert
+287787,Communications,4,Expert
+287787,Coordination,2,Intermediate
+287787,ICT,4,Expert
+287787,Engineering,4,Expert
+287787,Data analysis,3,Advanced
+287787,Budget management,3,Advanced
+287787,Finance,3,Advanced
+288931,Finance,3,Advanced
+288931,Budget management,2,Intermediate
+288931,Accounting,3,Advanced
+288931,Umoja/ERP,1,Beginner
+288931,Data analysis,1,Beginner
+288931,Project management,1,Beginner
+288931,Procurement,2,Intermediate
+287070,Capacity building,1,Beginner
+287070,Education,3,Advanced
+287070,Research,2,Intermediate
+287070,Database management,2,Intermediate
+289009,Budget management,2,Intermediate
+289009,Communications,1,Beginner
+289009,Excel,1,Beginner
+289009,Statistics,2,Intermediate
+289009,Coordination,2,Intermediate
+289009,Capacity building,2,Intermediate
+289009,Database management,2,Intermediate
+288693,Education,3,Advanced
+288693,Economics,2,Intermediate
 288596,Law,4,Expert
 288596,Coordination,3,Advanced
 288596,Research,3,Advanced
@@ -1840,6 +1819,27 @@
 288596,Political affairs,4,Expert
 288596,Economics,4,Expert
 288596,Machine learning,2,Intermediate
+289569,Finance,2,Intermediate
+289569,Umoja/ERP,2,Intermediate
+289569,Statistics,2,Intermediate
+289569,Capacity building,2,Intermediate
+289569,Database management,3,Advanced
+289569,SQL,3,Advanced
+289569,Engineering,2,Intermediate
+284061,Economics,4,Expert
+284061,Public health,4,Expert
+284061,Policy analysis,4,Expert
+284061,Data analysis,2,Intermediate
+284061,Environment,3,Advanced
+284061,Translation,4,Expert
+284061,Statistics,4,Expert
+288601,Law,3,Advanced
+288601,Report writing,3,Advanced
+288601,Political affairs,3,Advanced
+288601,Economics,3,Advanced
+288601,Machine learning,1,Beginner
+288601,Research,2,Intermediate
+288601,Information management,2,Intermediate
 289201,Finance,3,Advanced
 289201,Coordination,1,Beginner
 289201,Budget management,2,Intermediate
@@ -1847,48 +1847,6 @@
 289201,Accounting,3,Advanced
 289201,Human resources,3,Advanced
 289201,Procurement,2,Intermediate
-289428,Evaluation,3,Advanced
-289428,Finance,2,Intermediate
-289428,Stakeholder engagement,2,Intermediate
-289428,Climate change,2,Intermediate
-289428,Environment,3,Advanced
-289428,Policy analysis,2,Intermediate
-289428,Coordination,2,Intermediate
-289607,Supply chain,3,Advanced
-289607,Audit,3,Advanced
-289607,Finance,2,Intermediate
-289607,Umoja/ERP,3,Advanced
-289607,Statistics,2,Intermediate
-289607,Policy analysis,2,Intermediate
-289607,Accounting,2,Intermediate
-288604,Law,3,Advanced
-288604,Human rights,3,Advanced
-288604,Research,2,Intermediate
-288604,Policy analysis,2,Intermediate
-288604,Political affairs,3,Advanced
-288604,Sustainable development,2,Intermediate
-288604,Stakeholder engagement,2,Intermediate
-289592,Human resources,2,Intermediate
-289592,Social media,2,Intermediate
-289592,Resource mobilization,2,Intermediate
-289592,Coordination,2,Intermediate
-289592,Capacity building,2,Intermediate
-289592,Education,2,Intermediate
-289592,Statistics,2,Intermediate
-289052,Communications,3,Advanced
-289052,Finance,2,Intermediate
-289052,Climate change,1,Beginner
-289052,Coordination,2,Intermediate
-289052,Programme management,2,Intermediate
-289052,M&E,2,Intermediate
-289052,Evaluation,2,Intermediate
-288590,Social media,1,Beginner
-288590,Education,2,Intermediate
-288590,Report writing,1,Beginner
-288590,Research,1,Beginner
-288590,Communications,1,Beginner
-288590,Media relations,1,Beginner
-288590,Translation,1,Beginner
 289455,Disaster risk reduction,1,Beginner
 289455,Stakeholder engagement,1,Beginner
 289455,Coordination,1,Beginner
@@ -1896,41 +1854,6 @@
 289455,Supply chain,1,Beginner
 289455,Social media,1,Beginner
 289455,Education,2,Intermediate
-288975,Economics,1,Beginner
-288975,Research,1,Beginner
-288975,Finance,1,Beginner
-288975,Database management,1,Beginner
-288975,Education,2,Intermediate
-288975,M&E,1,Beginner
-288975,Evaluation,1,Beginner
-286388,Policy analysis,4,Expert
-286388,Economics,4,Expert
-286388,Stakeholder engagement,3,Advanced
-286388,Finance,2,Intermediate
-286388,Translation,2,Intermediate
-286388,Coordination,2,Intermediate
-286388,Research,4,Expert
-289749,Public health,2,Intermediate
-289749,Climate change,2,Intermediate
-289749,Environment,2,Intermediate
-289749,Translation,3,Advanced
-289749,Policy analysis,1,Beginner
-289749,Communications,2,Intermediate
-289749,Economics,2,Intermediate
-288964,Capacity building,3,Advanced
-288964,Communications,3,Advanced
-288964,Excel,3,Advanced
-288964,Security management,2,Intermediate
-288964,Education,3,Advanced
-288964,Evaluation,2,Intermediate
-288964,Stakeholder engagement,2,Intermediate
-289731,Human resources,4,Expert
-289731,Coordination,3,Advanced
-289731,Data analysis,4,Expert
-289731,Stakeholder engagement,3,Advanced
-289731,Information management,3,Advanced
-289731,Umoja/ERP,3,Advanced
-289731,Statistics,4,Expert
 289405,Coordination,2,Intermediate
 289405,Stakeholder engagement,3,Advanced
 289405,Environment,3,Advanced
@@ -1938,20 +1861,6 @@
 289405,Finance,2,Intermediate
 289405,Climate change,2,Intermediate
 289405,Communications,2,Intermediate
-288154,Data analysis,2,Intermediate
-288154,Evaluation,4,Expert
-288154,Coordination,4,Expert
-288154,Programme management,4,Expert
-288154,M&E,4,Expert
-288154,Budget management,3,Advanced
-288154,Urban planning,2,Intermediate
-288117,Capacity building,2,Intermediate
-288117,Humanitarian affairs,1,Beginner
-288117,Coordination,1,Beginner
-288117,Excel,2,Intermediate
-288117,Education,2,Intermediate
-288117,Research,1,Beginner
-288117,Policy analysis,1,Beginner
 289279,Sustainable development,4,Expert
 289279,Economics,4,Expert
 289279,Finance,4,Expert
@@ -1959,6 +1868,27 @@
 289279,Stakeholder engagement,2,Intermediate
 289279,Data analysis,2,Intermediate
 289279,Coordination,2,Intermediate
+288964,Capacity building,3,Advanced
+288964,Communications,3,Advanced
+288964,Excel,3,Advanced
+288964,Security management,2,Intermediate
+288964,Education,3,Advanced
+288964,Evaluation,2,Intermediate
+288964,Stakeholder engagement,2,Intermediate
+289607,Supply chain,3,Advanced
+289607,Audit,3,Advanced
+289607,Finance,2,Intermediate
+289607,Umoja/ERP,3,Advanced
+289607,Statistics,2,Intermediate
+289607,Policy analysis,2,Intermediate
+289607,Accounting,2,Intermediate
+289592,Human resources,2,Intermediate
+289592,Social media,2,Intermediate
+289592,Resource mobilization,2,Intermediate
+289592,Coordination,2,Intermediate
+289592,Capacity building,2,Intermediate
+289592,Education,2,Intermediate
+289592,Statistics,2,Intermediate
 289065,Budget management,3,Advanced
 289065,Finance,3,Advanced
 289065,Accounting,3,Advanced
@@ -1966,6 +1896,34 @@
 289065,Capacity building,2,Intermediate
 289065,Excel,3,Advanced
 289065,Umoja/ERP,3,Advanced
+288975,Economics,1,Beginner
+288975,Research,1,Beginner
+288975,Finance,1,Beginner
+288975,Database management,1,Beginner
+288975,Education,2,Intermediate
+288975,M&E,1,Beginner
+288975,Evaluation,1,Beginner
+288154,Data analysis,2,Intermediate
+288154,Evaluation,4,Expert
+288154,Coordination,4,Expert
+288154,Programme management,4,Expert
+288154,M&E,4,Expert
+288154,Budget management,3,Advanced
+288154,Urban planning,2,Intermediate
+289749,Public health,2,Intermediate
+289749,Climate change,2,Intermediate
+289749,Environment,2,Intermediate
+289749,Translation,3,Advanced
+289749,Policy analysis,1,Beginner
+289749,Communications,2,Intermediate
+289749,Economics,2,Intermediate
+289428,Evaluation,3,Advanced
+289428,Finance,2,Intermediate
+289428,Stakeholder engagement,2,Intermediate
+289428,Climate change,2,Intermediate
+289428,Environment,3,Advanced
+289428,Policy analysis,2,Intermediate
+289428,Coordination,2,Intermediate
 287439,Data analysis,3,Advanced
 287439,Coordination,4,Expert
 287439,Communications,4,Expert
@@ -1973,62 +1931,48 @@
 287439,Policy analysis,4,Expert
 287439,Statistics,3,Advanced
 287439,Budget management,4,Expert
-288854,Policy analysis,1,Beginner
-288854,Report writing,2,Intermediate
-288854,Stakeholder engagement,1,Beginner
-288854,Communications,1,Beginner
-288854,Finance,1,Beginner
-288854,Climate change,1,Beginner
-288854,Environment,1,Beginner
-289230,Research,1,Beginner
-289230,Communications,1,Beginner
-289230,Economics,1,Beginner
-289230,Report writing,1,Beginner
-289230,Procurement,1,Beginner
-289230,Law,1,Beginner
-289230,Education,2,Intermediate
-289463,Coordination,1,Beginner
-289463,Communications,1,Beginner
-289463,Stakeholder engagement,1,Beginner
-289463,Disaster risk reduction,1,Beginner
-289463,Editing,2,Intermediate
-289463,Social media,2,Intermediate
-289463,Translation,2,Intermediate
-289478,Disaster risk reduction,1,Beginner
-289478,Coordination,1,Beginner
-289478,Stakeholder engagement,1,Beginner
-289478,Information management,1,Beginner
-289478,Excel,1,Beginner
-289478,ICT,1,Beginner
-289478,Education,2,Intermediate
-288957,Stakeholder engagement,1,Beginner
-288957,Policy analysis,1,Beginner
-288957,Law,1,Beginner
-288957,Research,1,Beginner
-288957,Climate change,1,Beginner
-288957,Environment,1,Beginner
-288957,Social media,1,Beginner
-289236,SQL,1,Beginner
-289236,Communications,2,Intermediate
-289236,Coordination,2,Intermediate
-289236,ICT,2,Intermediate
-289236,Supply chain,1,Beginner
-289236,Capacity building,1,Beginner
-289236,Power BI,1,Beginner
-289067,Umoja/ERP,1,Beginner
-289067,Evaluation,1,Beginner
-289067,Power BI,1,Beginner
-289067,Capacity building,1,Beginner
-289067,Data analysis,1,Beginner
-289067,Procurement,3,Advanced
-289067,Supply chain,3,Advanced
-289085,Machine learning,2,Intermediate
-289085,Disaster risk reduction,1,Beginner
-289085,Capacity building,1,Beginner
-289085,Python,1,Beginner
-289085,Software development,1,Beginner
-289085,Education,2,Intermediate
-289085,Data analysis,1,Beginner
+289731,Human resources,4,Expert
+289731,Coordination,3,Advanced
+289731,Data analysis,4,Expert
+289731,Stakeholder engagement,3,Advanced
+289731,Information management,3,Advanced
+289731,Umoja/ERP,3,Advanced
+289731,Statistics,4,Expert
+289052,Communications,3,Advanced
+289052,Finance,2,Intermediate
+289052,Climate change,1,Beginner
+289052,Coordination,2,Intermediate
+289052,Programme management,2,Intermediate
+289052,M&E,2,Intermediate
+289052,Evaluation,2,Intermediate
+288604,Law,3,Advanced
+288604,Human rights,3,Advanced
+288604,Research,2,Intermediate
+288604,Policy analysis,2,Intermediate
+288604,Political affairs,3,Advanced
+288604,Sustainable development,2,Intermediate
+288604,Stakeholder engagement,2,Intermediate
+288590,Social media,1,Beginner
+288590,Education,2,Intermediate
+288590,Report writing,1,Beginner
+288590,Research,1,Beginner
+288590,Communications,1,Beginner
+288590,Media relations,1,Beginner
+288590,Translation,1,Beginner
+288117,Capacity building,2,Intermediate
+288117,Humanitarian affairs,1,Beginner
+288117,Coordination,1,Beginner
+288117,Excel,2,Intermediate
+288117,Education,2,Intermediate
+288117,Research,1,Beginner
+288117,Policy analysis,1,Beginner
+286388,Policy analysis,4,Expert
+286388,Economics,4,Expert
+286388,Stakeholder engagement,3,Advanced
+286388,Finance,2,Intermediate
+286388,Translation,2,Intermediate
+286388,Coordination,2,Intermediate
+286388,Research,4,Expert
 289074,Research,1,Beginner
 289074,Stakeholder engagement,1,Beginner
 289074,Disaster risk reduction,1,Beginner
@@ -2036,6 +1980,69 @@
 289074,Education,2,Intermediate
 289074,Machine learning,1,Beginner
 289074,Coordination,1,Beginner
+289194,Finance,1,Beginner
+289194,Database management,1,Beginner
+289194,Excel,1,Beginner
+289194,Capacity building,1,Beginner
+289194,ICT,1,Beginner
+289194,Engineering,1,Beginner
+289194,Education,1,Beginner
+288854,Policy analysis,1,Beginner
+288854,Report writing,2,Intermediate
+288854,Stakeholder engagement,1,Beginner
+288854,Communications,1,Beginner
+288854,Finance,1,Beginner
+288854,Climate change,1,Beginner
+288854,Environment,1,Beginner
+286559,Audit,4,Expert
+286559,Data analysis,2,Intermediate
+286559,Finance,4,Expert
+286559,Accounting,4,Expert
+286559,Statistics,4,Expert
+286559,Capacity building,3,Advanced
+286559,Excel,4,Expert
+289481,Disaster risk reduction,1,Beginner
+289481,Stakeholder engagement,1,Beginner
+289481,Information management,1,Beginner
+289481,Excel,1,Beginner
+289481,ICT,1,Beginner
+289481,Education,2,Intermediate
+289481,Programme management,1,Beginner
+289230,Research,1,Beginner
+289230,Communications,1,Beginner
+289230,Economics,1,Beginner
+289230,Report writing,1,Beginner
+289230,Procurement,1,Beginner
+289230,Law,1,Beginner
+289230,Education,2,Intermediate
+289236,SQL,1,Beginner
+289236,Communications,2,Intermediate
+289236,Coordination,2,Intermediate
+289236,ICT,2,Intermediate
+289236,Supply chain,1,Beginner
+289236,Capacity building,1,Beginner
+289236,Power BI,1,Beginner
+289590,Data analysis,1,Beginner
+289590,Statistics,1,Beginner
+289590,Policy analysis,1,Beginner
+289590,Environment,1,Beginner
+289590,Engineering,1,Beginner
+289590,Climate change,1,Beginner
+289590,Communications,1,Beginner
+289085,Machine learning,2,Intermediate
+289085,Disaster risk reduction,1,Beginner
+289085,Capacity building,1,Beginner
+289085,Python,1,Beginner
+289085,Software development,1,Beginner
+289085,Education,2,Intermediate
+289085,Data analysis,1,Beginner
+289478,Disaster risk reduction,1,Beginner
+289478,Coordination,1,Beginner
+289478,Stakeholder engagement,1,Beginner
+289478,Information management,1,Beginner
+289478,Excel,1,Beginner
+289478,ICT,1,Beginner
+289478,Education,2,Intermediate
 289237,Law,2,Intermediate
 289237,Research,3,Advanced
 289237,Procurement,2,Intermediate
@@ -2048,20 +2055,6 @@
 289117,Communications,4,Expert
 289117,Policy analysis,4,Expert
 289117,Programme management,4,Expert
-289481,Disaster risk reduction,1,Beginner
-289481,Stakeholder engagement,1,Beginner
-289481,Information management,1,Beginner
-289481,Excel,1,Beginner
-289481,ICT,1,Beginner
-289481,Education,2,Intermediate
-289481,Programme management,1,Beginner
-289194,Finance,1,Beginner
-289194,Database management,1,Beginner
-289194,Excel,1,Beginner
-289194,Capacity building,1,Beginner
-289194,ICT,1,Beginner
-289194,Engineering,1,Beginner
-289194,Education,1,Beginner
 259036,Umoja/ERP,3,Advanced
 259036,Coordination,3,Advanced
 259036,Supply chain,3,Advanced
@@ -2069,20 +2062,27 @@
 259036,Database management,1,Beginner
 259036,Urban planning,3,Advanced
 259036,Education,3,Advanced
-289590,Data analysis,1,Beginner
-289590,Statistics,1,Beginner
-289590,Policy analysis,1,Beginner
-289590,Environment,1,Beginner
-289590,Engineering,1,Beginner
-289590,Climate change,1,Beginner
-289590,Communications,1,Beginner
-286559,Audit,4,Expert
-286559,Data analysis,2,Intermediate
-286559,Finance,4,Expert
-286559,Accounting,4,Expert
-286559,Statistics,4,Expert
-286559,Capacity building,3,Advanced
-286559,Excel,4,Expert
+288957,Stakeholder engagement,1,Beginner
+288957,Policy analysis,1,Beginner
+288957,Law,1,Beginner
+288957,Research,1,Beginner
+288957,Climate change,1,Beginner
+288957,Environment,1,Beginner
+288957,Social media,1,Beginner
+289067,Umoja/ERP,1,Beginner
+289067,Evaluation,1,Beginner
+289067,Power BI,1,Beginner
+289067,Capacity building,1,Beginner
+289067,Data analysis,1,Beginner
+289067,Procurement,3,Advanced
+289067,Supply chain,3,Advanced
+289463,Coordination,1,Beginner
+289463,Communications,1,Beginner
+289463,Stakeholder engagement,1,Beginner
+289463,Disaster risk reduction,1,Beginner
+289463,Editing,2,Intermediate
+289463,Social media,2,Intermediate
+289463,Translation,2,Intermediate
 289538,Investment,2,Intermediate
 289538,Economics,2,Intermediate
 289538,Trade,2,Intermediate
@@ -2090,13 +2090,27 @@
 289538,Environment,2,Intermediate
 289538,Gender,2,Intermediate
 289538,Communications,2,Intermediate
-288617,Budget management,3,Advanced
-288617,Finance,3,Advanced
-288617,Data analysis,1,Beginner
-288617,Report writing,3,Advanced
-288617,Research,2,Intermediate
-288617,Accounting,3,Advanced
-288617,ICT,3,Advanced
+289476,Policy analysis,3,Advanced
+289476,Capacity building,3,Advanced
+289476,Research,1,Beginner
+289476,Stakeholder engagement,1,Beginner
+289476,Communications,2,Intermediate
+289476,Coordination,2,Intermediate
+289476,Education,2,Intermediate
+289367,Communications,3,Advanced
+289367,Information management,3,Advanced
+289367,Database management,3,Advanced
+289367,Environment,2,Intermediate
+289367,Stakeholder engagement,2,Intermediate
+289367,Policy analysis,1,Beginner
+289367,Sustainable development,1,Beginner
+289216,Finance,3,Advanced
+289216,Economics,3,Advanced
+289216,Coordination,2,Intermediate
+289216,Policy analysis,2,Intermediate
+289216,Climate change,2,Intermediate
+289216,Stakeholder engagement,2,Intermediate
+289216,Sustainable development,2,Intermediate
 289267,Finance,1,Beginner
 289267,Economics,1,Beginner
 289267,Policy analysis,1,Beginner
@@ -2111,43 +2125,6 @@
 289549,Economics,2,Intermediate
 289549,Investment,2,Intermediate
 289549,Gender,2,Intermediate
-289487,Machine learning,3,Advanced
-289487,Capacity building,1,Beginner
-289487,Cybersecurity,2,Intermediate
-289487,Engineering,2,Intermediate
-289487,Economics,2,Intermediate
-289487,Risk management,2,Intermediate
-289476,Policy analysis,3,Advanced
-289476,Capacity building,3,Advanced
-289476,Research,1,Beginner
-289476,Stakeholder engagement,1,Beginner
-289476,Communications,2,Intermediate
-289476,Coordination,2,Intermediate
-289476,Education,2,Intermediate
-288846,Law,2,Intermediate
-288846,Research,1,Beginner
-288846,Capacity building,1,Beginner
-288846,Education,2,Intermediate
-288846,Report writing,1,Beginner
-288846,Social media,1,Beginner
-287468,Statistics,1,Beginner
-287468,Database management,1,Beginner
-287468,Research,1,Beginner
-287468,Urban planning,1,Beginner
-287468,Excel,1,Beginner
-287468,Software development,1,Beginner
-287468,Education,2,Intermediate
-289367,Communications,3,Advanced
-289367,Information management,3,Advanced
-289367,Database management,3,Advanced
-289367,Environment,2,Intermediate
-289367,Stakeholder engagement,2,Intermediate
-289367,Policy analysis,1,Beginner
-289367,Sustainable development,1,Beginner
-288315,Budget management,3,Advanced
-288315,Finance,3,Advanced
-288315,Data analysis,1,Beginner
-288315,Umoja/ERP,3,Advanced
 288950,Policy analysis,4,Expert
 288950,Humanitarian affairs,3,Advanced
 288950,Gender,4,Expert
@@ -2155,34 +2132,6 @@
 288950,Negotiation,3,Advanced
 288950,Economics,4,Expert
 288950,Programme management,4,Expert
-289216,Finance,3,Advanced
-289216,Economics,3,Advanced
-289216,Coordination,2,Intermediate
-289216,Policy analysis,2,Intermediate
-289216,Climate change,2,Intermediate
-289216,Stakeholder engagement,2,Intermediate
-289216,Sustainable development,2,Intermediate
-289397,Stakeholder engagement,1,Beginner
-289397,Communications,2,Intermediate
-289397,Report writing,1,Beginner
-289397,Social media,1,Beginner
-289397,Editing,1,Beginner
-289397,ICT,2,Intermediate
-289397,Education,2,Intermediate
-289497,Research,2,Intermediate
-289497,Report writing,2,Intermediate
-289497,Engineering,2,Intermediate
-289497,Climate change,1,Beginner
-289497,Environment,1,Beginner
-289497,Coordination,1,Beginner
-289497,Capacity building,1,Beginner
-289532,Coordination,3,Advanced
-289532,Supply chain,1,Beginner
-289532,Stakeholder engagement,3,Advanced
-289532,Data analysis,1,Beginner
-289532,Research,3,Advanced
-289532,Finance,1,Beginner
-289532,Law,1,Beginner
 289398,Machine learning,1,Beginner
 289398,Budget management,1,Beginner
 289398,Finance,1,Beginner
@@ -2190,6 +2139,57 @@
 289398,Procurement,1,Beginner
 289398,Research,1,Beginner
 289398,Excel,1,Beginner
+288315,Budget management,3,Advanced
+288315,Finance,3,Advanced
+288315,Data analysis,1,Beginner
+288315,Umoja/ERP,3,Advanced
+289532,Coordination,3,Advanced
+289532,Supply chain,1,Beginner
+289532,Stakeholder engagement,3,Advanced
+289532,Data analysis,1,Beginner
+289532,Research,3,Advanced
+289532,Finance,1,Beginner
+289532,Law,1,Beginner
+289497,Research,2,Intermediate
+289497,Report writing,2,Intermediate
+289497,Engineering,2,Intermediate
+289497,Climate change,1,Beginner
+289497,Environment,1,Beginner
+289497,Coordination,1,Beginner
+289497,Capacity building,1,Beginner
+287468,Statistics,1,Beginner
+287468,Database management,1,Beginner
+287468,Research,1,Beginner
+287468,Urban planning,1,Beginner
+287468,Excel,1,Beginner
+287468,Software development,1,Beginner
+287468,Education,2,Intermediate
+288617,Budget management,3,Advanced
+288617,Finance,3,Advanced
+288617,Data analysis,1,Beginner
+288617,Report writing,3,Advanced
+288617,Research,2,Intermediate
+288617,Accounting,3,Advanced
+288617,ICT,3,Advanced
+289487,Machine learning,3,Advanced
+289487,Capacity building,1,Beginner
+289487,Cybersecurity,2,Intermediate
+289487,Engineering,2,Intermediate
+289487,Economics,2,Intermediate
+289487,Risk management,2,Intermediate
+288846,Law,2,Intermediate
+288846,Research,1,Beginner
+288846,Capacity building,1,Beginner
+288846,Education,2,Intermediate
+288846,Report writing,1,Beginner
+288846,Social media,1,Beginner
+289397,Stakeholder engagement,1,Beginner
+289397,Communications,2,Intermediate
+289397,Report writing,1,Beginner
+289397,Social media,1,Beginner
+289397,Editing,1,Beginner
+289397,ICT,2,Intermediate
+289397,Education,2,Intermediate
 288906,Programme management,3,Advanced
 288906,Evaluation,4,Expert
 288906,M&E,4,Expert
@@ -2204,13 +2204,6 @@
 286852,Human rights,1,Beginner
 286852,Coordination,1,Beginner
 286852,Project management,3,Advanced
-288792,Aviation,4,Expert
-288792,Coordination,3,Advanced
-288792,Policy analysis,4,Expert
-288792,Stakeholder engagement,4,Expert
-288792,Negotiation,4,Expert
-288792,Capacity building,4,Expert
-288792,Economics,4,Expert
 289003,Humanitarian affairs,4,Expert
 289003,Finance,4,Expert
 289003,Policy analysis,4,Expert
@@ -2225,6 +2218,13 @@
 288959,Education,3,Advanced
 288959,Evaluation,2,Intermediate
 288959,Stakeholder engagement,2,Intermediate
+289086,Policy analysis,1,Beginner
+289086,Social media,1,Beginner
+289086,Law,1,Beginner
+289086,Public health,2,Intermediate
+289086,Data analysis,1,Beginner
+289086,Report writing,1,Beginner
+289086,Environment,1,Beginner
 288790,Aviation,4,Expert
 288790,Stakeholder engagement,4,Expert
 288790,Coordination,4,Expert
@@ -2239,19 +2239,13 @@
 289242,GIS,3,Advanced
 289242,Evaluation,2,Intermediate
 289242,Data analysis,2,Intermediate
-289086,Policy analysis,1,Beginner
-289086,Social media,1,Beginner
-289086,Law,1,Beginner
-289086,Public health,2,Intermediate
-289086,Data analysis,1,Beginner
-289086,Report writing,1,Beginner
-289086,Environment,1,Beginner
-289017,Economics,4,Expert
-289017,Policy analysis,4,Expert
-289017,Supply chain,4,Expert
-289017,Coordination,4,Expert
-289017,Engineering,4,Expert
-289017,Negotiation,4,Expert
+288792,Aviation,4,Expert
+288792,Coordination,3,Advanced
+288792,Policy analysis,4,Expert
+288792,Stakeholder engagement,4,Expert
+288792,Negotiation,4,Expert
+288792,Capacity building,4,Expert
+288792,Economics,4,Expert
 289143,Aviation,4,Expert
 289143,Policy analysis,4,Expert
 289143,Economics,4,Expert
@@ -2259,6 +2253,12 @@
 289143,Coordination,4,Expert
 289143,Budget management,4,Expert
 289143,Negotiation,4,Expert
+289017,Economics,4,Expert
+289017,Policy analysis,4,Expert
+289017,Supply chain,4,Expert
+289017,Coordination,4,Expert
+289017,Engineering,4,Expert
+289017,Negotiation,4,Expert
 289229,Urban planning,2,Intermediate
 289229,Translation,2,Intermediate
 289229,Capacity building,3,Advanced
@@ -2266,27 +2266,6 @@
 289229,Finance,2,Intermediate
 289229,Project management,1,Beginner
 289229,Climate change,2,Intermediate
-289035,Data analysis,4,Expert
-289035,Statistics,3,Advanced
-289035,Translation,2,Intermediate
-289035,Database management,4,Expert
-289035,Stakeholder engagement,3,Advanced
-289035,Coordination,3,Advanced
-289035,Capacity building,3,Advanced
-288416,Crime prevention,4,Expert
-288416,Coordination,2,Intermediate
-288416,Capacity building,4,Expert
-288416,Programme management,4,Expert
-288416,Data analysis,2,Intermediate
-288416,Research,2,Intermediate
-288416,Policy analysis,2,Intermediate
-288856,Data analysis,2,Intermediate
-288856,Evaluation,2,Intermediate
-288856,Budget management,3,Advanced
-288856,Finance,3,Advanced
-288856,Policy analysis,3,Advanced
-288856,Stakeholder engagement,3,Advanced
-288856,Programme management,2,Intermediate
 289106,Budget management,2,Intermediate
 289106,Coordination,3,Advanced
 289106,Umoja/ERP,1,Beginner
@@ -2294,27 +2273,41 @@
 289106,Translation,2,Intermediate
 289106,Capacity building,1,Beginner
 289106,Project management,3,Advanced
-289061,Urban planning,3,Advanced
-289061,Finance,2,Intermediate
-289061,Project management,1,Beginner
-289061,Communications,2,Intermediate
-289061,Stakeholder engagement,2,Intermediate
-289061,Education,3,Advanced
-289061,Sustainable development,2,Intermediate
-288043,Climate change,4,Expert
-288043,Policy analysis,4,Expert
-288043,Budget management,4,Expert
-288043,Research,4,Expert
-288043,Economics,4,Expert
-288043,Evaluation,4,Expert
-288043,Data analysis,3,Advanced
-288458,Disaster risk reduction,1,Beginner
-288458,Education,2,Intermediate
-288458,Stakeholder engagement,1,Beginner
-288458,Report writing,1,Beginner
-288458,Policy analysis,1,Beginner
-288458,Climate change,1,Beginner
-288458,Excel,2,Intermediate
+289035,Data analysis,4,Expert
+289035,Statistics,3,Advanced
+289035,Translation,2,Intermediate
+289035,Database management,4,Expert
+289035,Stakeholder engagement,3,Advanced
+289035,Coordination,3,Advanced
+289035,Capacity building,3,Advanced
+288856,Data analysis,2,Intermediate
+288856,Evaluation,2,Intermediate
+288856,Budget management,3,Advanced
+288856,Finance,3,Advanced
+288856,Policy analysis,3,Advanced
+288856,Stakeholder engagement,3,Advanced
+288856,Programme management,2,Intermediate
+288416,Crime prevention,4,Expert
+288416,Coordination,2,Intermediate
+288416,Capacity building,4,Expert
+288416,Programme management,4,Expert
+288416,Data analysis,2,Intermediate
+288416,Research,2,Intermediate
+288416,Policy analysis,2,Intermediate
+287983,Policy analysis,3,Advanced
+287983,Human resources,3,Advanced
+287983,Law,3,Advanced
+287983,Translation,3,Advanced
+287983,Research,2,Intermediate
+287983,Report writing,2,Intermediate
+287983,Capacity building,2,Intermediate
+287990,Human resources,3,Advanced
+287990,Policy analysis,3,Advanced
+287990,Law,3,Advanced
+287990,Translation,3,Advanced
+287990,Research,2,Intermediate
+287990,Gender,2,Intermediate
+287990,Stakeholder engagement,2,Intermediate
 285746,Budget management,4,Expert
 285746,Coordination,4,Expert
 285746,Policy analysis,4,Expert
@@ -2329,20 +2322,20 @@
 286815,Python,1,Beginner
 286815,R,1,Beginner
 286815,Education,2,Intermediate
-288406,Budget management,2,Intermediate
-288406,Coordination,3,Advanced
-288406,Umoja/ERP,1,Beginner
-288406,Procurement,1,Beginner
-288406,Data analysis,1,Beginner
-288406,Capacity building,2,Intermediate
-288406,Education,3,Advanced
-287990,Human resources,3,Advanced
-287990,Policy analysis,3,Advanced
-287990,Law,3,Advanced
-287990,Translation,3,Advanced
-287990,Research,2,Intermediate
-287990,Gender,2,Intermediate
-287990,Stakeholder engagement,2,Intermediate
+289061,Urban planning,3,Advanced
+289061,Finance,2,Intermediate
+289061,Project management,1,Beginner
+289061,Communications,2,Intermediate
+289061,Stakeholder engagement,2,Intermediate
+289061,Education,3,Advanced
+289061,Sustainable development,2,Intermediate
+288458,Disaster risk reduction,1,Beginner
+288458,Education,2,Intermediate
+288458,Stakeholder engagement,1,Beginner
+288458,Report writing,1,Beginner
+288458,Policy analysis,1,Beginner
+288458,Climate change,1,Beginner
+288458,Excel,2,Intermediate
 286827,Coordination,2,Intermediate
 286827,Law,3,Advanced
 286827,Stakeholder engagement,2,Intermediate
@@ -2350,13 +2343,20 @@
 286827,Evaluation,2,Intermediate
 286827,Policy analysis,2,Intermediate
 286827,Humanitarian affairs,2,Intermediate
-287983,Policy analysis,3,Advanced
-287983,Human resources,3,Advanced
-287983,Law,3,Advanced
-287983,Translation,3,Advanced
-287983,Research,2,Intermediate
-287983,Report writing,2,Intermediate
-287983,Capacity building,2,Intermediate
+288043,Climate change,4,Expert
+288043,Policy analysis,4,Expert
+288043,Budget management,4,Expert
+288043,Research,4,Expert
+288043,Economics,4,Expert
+288043,Evaluation,4,Expert
+288043,Data analysis,3,Advanced
+288406,Budget management,2,Intermediate
+288406,Coordination,3,Advanced
+288406,Umoja/ERP,1,Beginner
+288406,Procurement,1,Beginner
+288406,Data analysis,1,Beginner
+288406,Capacity building,2,Intermediate
+288406,Education,3,Advanced
 287899,Human resources,3,Advanced
 287899,Law,3,Advanced
 287899,Translation,3,Advanced
@@ -2377,13 +2377,6 @@
 287343,Policy analysis,2,Intermediate
 287343,Budget management,2,Intermediate
 287343,Finance,2,Intermediate
-288039,Urban planning,4,Expert
-288039,Policy analysis,4,Expert
-288039,Stakeholder engagement,4,Expert
-288039,Resource mobilization,4,Expert
-288039,Programme management,4,Expert
-288039,Budget management,4,Expert
-288039,Finance,4,Expert
 288763,Policy analysis,3,Advanced
 288763,Sustainable development,3,Advanced
 288763,Economics,3,Advanced
@@ -2391,13 +2384,20 @@
 288763,Stakeholder engagement,3,Advanced
 288763,Coordination,3,Advanced
 288763,Research,3,Advanced
-288058,Supply chain,4,Expert
-288058,Coordination,4,Expert
-288058,Budget management,4,Expert
-288058,Evaluation,4,Expert
-288058,Data analysis,3,Advanced
-288058,Policy analysis,4,Expert
-288058,Humanitarian affairs,3,Advanced
+288039,Urban planning,4,Expert
+288039,Policy analysis,4,Expert
+288039,Stakeholder engagement,4,Expert
+288039,Resource mobilization,4,Expert
+288039,Programme management,4,Expert
+288039,Budget management,4,Expert
+288039,Finance,4,Expert
+288019,Human rights,3,Advanced
+288019,Economics,2,Intermediate
+288019,Finance,3,Advanced
+288019,Policy analysis,3,Advanced
+288019,Law,2,Intermediate
+288019,Data analysis,1,Beginner
+288019,Research,3,Advanced
 284442,Umoja/ERP,3,Advanced
 284442,Human resources,3,Advanced
 284442,Capacity building,2,Intermediate
@@ -2405,6 +2405,13 @@
 284442,Communications,2,Intermediate
 284442,Stakeholder engagement,2,Intermediate
 284442,Administration,3,Advanced
+288058,Supply chain,4,Expert
+288058,Coordination,4,Expert
+288058,Budget management,4,Expert
+288058,Evaluation,4,Expert
+288058,Data analysis,3,Advanced
+288058,Policy analysis,4,Expert
+288058,Humanitarian affairs,3,Advanced
 288018,Disaster risk reduction,3,Advanced
 288018,Public health,3,Advanced
 288018,Capacity building,1,Beginner
@@ -2419,13 +2426,6 @@
 288773,Policy analysis,4,Expert
 288773,Resource mobilization,4,Expert
 288773,Capacity building,4,Expert
-288019,Human rights,3,Advanced
-288019,Economics,2,Intermediate
-288019,Finance,3,Advanced
-288019,Policy analysis,3,Advanced
-288019,Law,2,Intermediate
-288019,Data analysis,1,Beginner
-288019,Research,3,Advanced
 287105,Data analysis,3,Advanced
 287105,Statistics,3,Advanced
 287105,Engineering,3,Advanced
@@ -2461,13 +2461,6 @@
 287900,Budget management,2,Intermediate
 287900,Gender,3,Advanced
 287900,Political affairs,4,Expert
-287730,Policy analysis,4,Expert
-287730,Budget management,4,Expert
-287730,Political affairs,4,Expert
-287730,Evaluation,3,Advanced
-287730,Human rights,4,Expert
-287730,Stakeholder engagement,4,Expert
-287730,Resource mobilization,4,Expert
 287747,Media relations,2,Intermediate
 287747,Report writing,3,Advanced
 287747,Editing,3,Advanced
@@ -2475,17 +2468,6 @@
 287747,Communications,2,Intermediate
 287747,Social media,1,Beginner
 287747,Coordination,2,Intermediate
-287058,Economics,2,Intermediate
-287058,Policy analysis,2,Intermediate
-287058,Data analysis,1,Beginner
-287058,Stakeholder engagement,1,Beginner
-287058,Capacity building,3,Advanced
-287058,Research,3,Advanced
-287058,Finance,2,Intermediate
-288608,Human resources,1,Beginner
-288608,Administration,2,Intermediate
-288608,Education,2,Intermediate
-288608,Law,1,Beginner
 287216,Coordination,3,Advanced
 287216,Finance,3,Advanced
 287216,Translation,1,Beginner
@@ -2493,6 +2475,24 @@
 287216,Sustainable development,3,Advanced
 287216,Data analysis,1,Beginner
 287216,Machine learning,3,Advanced
+288608,Human resources,1,Beginner
+288608,Administration,2,Intermediate
+288608,Education,2,Intermediate
+288608,Law,1,Beginner
+287058,Economics,2,Intermediate
+287058,Policy analysis,2,Intermediate
+287058,Data analysis,1,Beginner
+287058,Stakeholder engagement,1,Beginner
+287058,Capacity building,3,Advanced
+287058,Research,3,Advanced
+287058,Finance,2,Intermediate
+287730,Policy analysis,4,Expert
+287730,Budget management,4,Expert
+287730,Political affairs,4,Expert
+287730,Evaluation,3,Advanced
+287730,Human rights,4,Expert
+287730,Stakeholder engagement,4,Expert
+287730,Resource mobilization,4,Expert
 288538,Aviation,3,Advanced
 288538,Environment,3,Advanced
 288538,Capacity building,2,Intermediate
@@ -2507,6 +2507,13 @@
 288191,Law,2,Intermediate
 288191,Python,3,Advanced
 288191,Software development,3,Advanced
+288196,Law,2,Intermediate
+288196,Political affairs,2,Intermediate
+288196,Research,1,Beginner
+288196,Human rights,2,Intermediate
+288196,Humanitarian affairs,2,Intermediate
+288196,Gender,2,Intermediate
+288196,Social media,2,Intermediate
 287792,Finance,3,Advanced
 287792,Accounting,3,Advanced
 287792,Human resources,3,Advanced
@@ -2521,13 +2528,6 @@
 283364,Research,2,Intermediate
 283364,Law,2,Intermediate
 283364,Coordination,2,Intermediate
-288196,Law,2,Intermediate
-288196,Political affairs,2,Intermediate
-288196,Research,1,Beginner
-288196,Human rights,2,Intermediate
-288196,Humanitarian affairs,2,Intermediate
-288196,Gender,2,Intermediate
-288196,Social media,2,Intermediate
 288296,Communications,1,Beginner
 288296,Social media,1,Beginner
 288296,Education,2,Intermediate
@@ -2542,13 +2542,6 @@
 286292,Capacity building,1,Beginner
 286292,Data analysis,1,Beginner
 286292,ICT,1,Beginner
-287625,Procurement,2,Intermediate
-287625,Stakeholder engagement,1,Beginner
-287625,Data analysis,3,Advanced
-287625,Human resources,2,Intermediate
-287625,Evaluation,1,Beginner
-287625,Supply chain,1,Beginner
-287625,Law,2,Intermediate
 287901,Political affairs,3,Advanced
 287901,Resource mobilization,4,Expert
 287901,Budget management,4,Expert
@@ -2556,6 +2549,13 @@
 287901,Coordination,4,Expert
 287901,Policy analysis,4,Expert
 287901,Finance,4,Expert
+287625,Procurement,2,Intermediate
+287625,Stakeholder engagement,1,Beginner
+287625,Data analysis,3,Advanced
+287625,Human resources,2,Intermediate
+287625,Evaluation,1,Beginner
+287625,Supply chain,1,Beginner
+287625,Law,2,Intermediate
 287574,Excel,1,Beginner
 287574,Power BI,1,Beginner
 287574,Capacity building,1,Beginner
@@ -2570,20 +2570,6 @@
 288065,Coordination,3,Advanced
 288065,Economics,3,Advanced
 288065,Project management,4,Expert
-287134,Budget management,4,Expert
-287134,Coordination,4,Expert
-287134,Finance,4,Expert
-287134,Data analysis,2,Intermediate
-287134,Accounting,4,Expert
-287134,Human resources,4,Expert
-287134,Machine learning,4,Expert
-286817,Procurement,3,Advanced
-286817,Supply chain,3,Advanced
-286817,Communications,3,Advanced
-286817,Umoja/ERP,3,Advanced
-286817,Evaluation,3,Advanced
-286817,Research,2,Intermediate
-286817,Law,3,Advanced
 288152,Economics,3,Advanced
 288152,Policy analysis,4,Expert
 288152,Research,4,Expert
@@ -2598,13 +2584,20 @@
 283933,Sustainable development,1,Beginner
 283933,Project management,2,Intermediate
 283933,Programme management,2,Intermediate
-288185,Investment,3,Advanced
-288185,Risk management,3,Advanced
-288185,Finance,4,Expert
-288185,Python,2,Intermediate
-288185,Economics,4,Expert
-288185,Policy analysis,3,Advanced
-288185,Coordination,3,Advanced
+287134,Budget management,4,Expert
+287134,Coordination,4,Expert
+287134,Finance,4,Expert
+287134,Data analysis,2,Intermediate
+287134,Accounting,4,Expert
+287134,Human resources,4,Expert
+287134,Machine learning,4,Expert
+286817,Procurement,3,Advanced
+286817,Supply chain,3,Advanced
+286817,Communications,3,Advanced
+286817,Umoja/ERP,3,Advanced
+286817,Evaluation,3,Advanced
+286817,Research,2,Intermediate
+286817,Law,3,Advanced
 286951,Evaluation,4,Expert
 286951,Stakeholder engagement,4,Expert
 286951,Data analysis,3,Advanced
@@ -2612,6 +2605,13 @@
 286951,Economics,4,Expert
 286951,Machine learning,3,Advanced
 286951,Budget management,4,Expert
+288185,Investment,3,Advanced
+288185,Risk management,3,Advanced
+288185,Finance,4,Expert
+288185,Python,2,Intermediate
+288185,Economics,4,Expert
+288185,Policy analysis,3,Advanced
+288185,Coordination,3,Advanced
 285604,Audit,4,Expert
 285604,Finance,4,Expert
 285604,Data analysis,3,Advanced
@@ -2633,15 +2633,6 @@
 285247,Finance,4,Expert
 285247,Stakeholder engagement,3,Advanced
 285247,Information management,3,Advanced
-269175,Data analysis,1,Beginner
-269175,Law,3,Advanced
-269175,Gender,2,Intermediate
-286649,Human resources,4,Expert
-286649,Data analysis,4,Expert
-286649,Capacity building,4,Expert
-286649,Stakeholder engagement,4,Expert
-286649,Coordination,4,Expert
-286649,Information management,4,Expert
 287275,Communications,2,Intermediate
 287275,Social media,3,Advanced
 287275,Stakeholder engagement,2,Intermediate
@@ -2649,13 +2640,6 @@
 287275,Media relations,2,Intermediate
 287275,Political affairs,1,Beginner
 287275,Capacity building,2,Intermediate
-287680,Finance,4,Expert
-287680,Human resources,4,Expert
-287680,Administration,3,Advanced
-287680,Data analysis,3,Advanced
-287680,Budget management,4,Expert
-287680,Evaluation,3,Advanced
-287680,Supply chain,4,Expert
 285317,Economics,4,Expert
 285317,Finance,3,Advanced
 285317,Policy analysis,4,Expert
@@ -2663,13 +2647,22 @@
 285317,Budget management,4,Expert
 285317,Stakeholder engagement,4,Expert
 285317,Evaluation,4,Expert
-287472,Budget management,4,Expert
-287472,Finance,4,Expert
-287472,Umoja/ERP,4,Expert
-287472,Data analysis,2,Intermediate
-287472,Research,3,Advanced
-287472,Report writing,3,Advanced
-287472,Translation,3,Advanced
+269175,Data analysis,1,Beginner
+269175,Law,3,Advanced
+269175,Gender,2,Intermediate
+287680,Finance,4,Expert
+287680,Human resources,4,Expert
+287680,Administration,3,Advanced
+287680,Data analysis,3,Advanced
+287680,Budget management,4,Expert
+287680,Evaluation,3,Advanced
+287680,Supply chain,4,Expert
+286649,Human resources,4,Expert
+286649,Data analysis,4,Expert
+286649,Capacity building,4,Expert
+286649,Stakeholder engagement,4,Expert
+286649,Coordination,4,Expert
+286649,Information management,4,Expert
 287486,Statistics,1,Beginner
 287486,Report writing,1,Beginner
 287486,Capacity building,1,Beginner
@@ -2684,6 +2677,13 @@
 286063,Coordination,3,Advanced
 286063,Umoja/ERP,3,Advanced
 286063,Evaluation,4,Expert
+287472,Budget management,4,Expert
+287472,Finance,4,Expert
+287472,Umoja/ERP,4,Expert
+287472,Data analysis,2,Intermediate
+287472,Research,3,Advanced
+287472,Report writing,3,Advanced
+287472,Translation,3,Advanced
 269154,Law,4,Expert
 269154,Data analysis,2,Intermediate
 269154,Policy analysis,3,Advanced
@@ -2743,6 +2743,15 @@
 279794,Machine learning,1,Beginner
 279794,Communications,1,Beginner
 279794,Data analysis,1,Beginner
+277810,Communications,3,Advanced
+277810,Education,3,Advanced
+277810,Capacity building,1,Beginner
+277810,Social media,1,Beginner
+277810,Budget management,2,Intermediate
+277994,Communications,3,Advanced
+277994,Education,3,Advanced
+277994,Capacity building,1,Beginner
+277994,Budget management,2,Intermediate
 277998,Communications,3,Advanced
 277998,Education,3,Advanced
 277998,Capacity building,1,Beginner
@@ -2751,20 +2760,11 @@
 278000,Communications,3,Advanced
 278000,Capacity building,1,Beginner
 278000,Budget management,2,Intermediate
-277810,Communications,3,Advanced
-277810,Education,3,Advanced
-277810,Capacity building,1,Beginner
-277810,Social media,1,Beginner
-277810,Budget management,2,Intermediate
 278001,Communications,3,Advanced
 278001,Education,3,Advanced
 278001,Capacity building,1,Beginner
 278001,Social media,1,Beginner
 278001,Budget management,2,Intermediate
-277994,Communications,3,Advanced
-277994,Education,3,Advanced
-277994,Capacity building,1,Beginner
-277994,Budget management,2,Intermediate
 276487,Research,1,Beginner
 276487,Policy analysis,1,Beginner
 276487,Data analysis,1,Beginner
