@@ -1,11 +1,27 @@
 {
  "updated": "2026-12-16",
- "jobs": 424,
+ "jobs": 607,
  "sources": [
   {
    "name": "UN Careers",
    "url": "https://careers.un.org",
    "jobs": 424
+  },
+  {
+   "name": "WFP careers",
+   "url": "https://wd3.myworkdaysite.com",
+   "jobs": 65
+  },
+  {
+   "name": "UNHCR careers",
+   "url": "https://unhcr.wd3.myworkdayjobs.com",
+   "jobs": 0,
+   "error": "could not fetch https://unhcr.wd3.myworkdayjobs.com/wday/cxs/unhcr/External/jobs"
+  },
+  {
+   "name": "UNDP careers",
+   "url": "https://estm.fa.em2.oraclecloud.com",
+   "jobs": 118
   }
  ]
 }
