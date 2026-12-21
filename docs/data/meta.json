@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-20",
- "jobs": 666,
+ "updated": "2026-12-21",
+ "jobs": 636,
  "sources": [
   {
    "name": "UN Careers",
    "url": "https://careers.un.org",
-   "jobs": 459
+   "jobs": 423
   },
   {
    "name": "WFP careers",
    "url": "https://wd3.myworkdaysite.com",
-   "jobs": 89
+   "jobs": 88
   },
   {
    "name": "UNHCR careers",
@@ -21,7 +21,7 @@
   {
    "name": "UNDP careers",
    "url": "https://estm.fa.em2.oraclecloud.com",
-   "jobs": 118
+   "jobs": 125
   }
  ]
 }
